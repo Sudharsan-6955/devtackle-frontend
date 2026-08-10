@@ -20,10 +20,12 @@ import {
   setToken,
   clearToken,
 } from "../utils/tokenStorage";
-
+import { useQueryClient } from "@tanstack/react-query";
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
+
   const [user, setUser] = useState(null);
   const [accessToken, setAccessToken] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -90,8 +92,13 @@ export function AuthProvider({ children }) {
         setToken(refresh.accessToken);
 
         const me = await getMeApi();
-
         setUser(me.user);
+
+        // Refresh all cached problems
+        await queryClient.refetchQueries({
+          queryKey: ["problems"],
+        });
+
       } catch (error) {
         clearToken();
         setAccessToken(null);

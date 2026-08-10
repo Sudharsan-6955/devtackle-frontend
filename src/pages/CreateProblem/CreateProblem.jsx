@@ -123,11 +123,7 @@ export default function CreateProblem() {
     if (!validate()) return;
     setSubmitting(true);
 
-    // Mock submit: wait then navigate to dashboard
-    setTimeout(() => {
-      setSubmitting(false);
-      navigate("/dashboard");
-    }, 700);
+    
   };
 
   return (

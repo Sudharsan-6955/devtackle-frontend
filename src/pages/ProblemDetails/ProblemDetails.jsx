@@ -86,7 +86,7 @@ function SolutionCard({ solution, onAccept }) {
             className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${liked ? "bg-indigo-600 text-white" : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"}`}
           >
             <Heart size={16} className={liked ? "fill-white text-white" : "text-indigo-600"} />
-            {likes}
+            {problem.likes}
           </button>
 
           <button
@@ -112,7 +112,7 @@ const buildSolutions = (problem) => {
     return [];
   }
 
-  if (problem.id === 1) {
+  if (problem._id === 1) {
     return [
       {
         id: 1,
@@ -293,7 +293,7 @@ const ProblemDetails = () => {
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold text-slate-900 sm:text-base">{problem.author.name}</p>
+                      <p className="text-sm font-semibold text-slate-900 sm:text-base">{problem.author?.name || "Unknown User"}</p>
                       <p className="flex items-center gap-2 text-xs text-slate-500 sm:text-sm">
                         <Clock3 size={14} />
                         {problem.timeAgo}
@@ -377,7 +377,7 @@ const ProblemDetails = () => {
               </div>
 
               <pre className="overflow-x-auto whitespace-pre-wrap wrap-break-word rounded-2xl bg-slate-900/80 p-4 text-xs leading-6 text-slate-100 sm:p-5 sm:text-sm sm:leading-7">
-{problem.id === 1
+{problem._id === 1
   ? "queryClient.invalidateQueries({ queryKey: ['todos'] })\n// Expected: fresh data fetched\n// Actual: stale data persists"
   : `// ${problem.title}\n// Capture the smallest reproducible case.\n// Include the exact code path, inputs, and runtime environment.`}
               </pre>

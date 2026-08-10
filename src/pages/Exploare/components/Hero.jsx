@@ -18,7 +18,7 @@ const stats = [
     icon: Users,
   },
   {
-    title: "Solved",
+    title: "solved",
     value: "9.1K+",
     icon: CheckCircle2,
   },

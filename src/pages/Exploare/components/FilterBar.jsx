@@ -2,17 +2,19 @@ import { Filter, ChevronDown } from "lucide-react";
 
 const categories = [
     "All",
-    "Frontend",
-    "Backend",
-    "DevOps",
-    "Database",
-    "Security",
+    "education",
+    "technology",
+    "health",
+    "career",
+    "environment",
+    "social",
+    "other",
 ];
 
 const statusOptions = [
     "All",
     "Open",
-    "Solved",
+    "solved",
 ];
 
 const sortOptions = [

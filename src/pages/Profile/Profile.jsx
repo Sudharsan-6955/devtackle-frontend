@@ -19,7 +19,7 @@ const TABS = ["Problems", "Solutions", "Bookmarks", "Activity"];
 
 const PROBLEMS = [
   { category: "Frontend", categoryTint: "bg-indigo-50 text-indigo-600", status: "Open", statusTint: "bg-slate-100 text-slate-500", title: "React Query cache invalidation not working after mutation", time: "2h ago", likes: 42, comments: 7 },
-  { category: "Database", categoryTint: "bg-emerald-50 text-emerald-600", status: "Solved", statusTint: "bg-emerald-50 text-emerald-600", title: "PostgreSQL connection pooling with Prisma causing timeout errors", time: "5h ago", likes: 31, comments: 4 },
+  { category: "Database", categoryTint: "bg-emerald-50 text-emerald-600", status: "solved", statusTint: "bg-emerald-50 text-emerald-600", title: "PostgreSQL connection pooling with Prisma causing timeout errors", time: "5h ago", likes: 31, comments: 4 },
   { category: "DevOps", categoryTint: "bg-cyan-50 text-cyan-600", status: "Open", statusTint: "bg-slate-100 text-slate-500", title: "Docker container memory leak in Node.js microservice", time: "1d ago", likes: 58, comments: 12 },
 ];
 
