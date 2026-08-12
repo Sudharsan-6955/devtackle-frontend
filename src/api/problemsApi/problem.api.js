@@ -76,12 +76,3 @@ export const getTrendingProblemsApi = async (limit = 10) => {
   return data;
 };
 
-/* -------------------------------------------------------------------------- */
-/* Toggle Problem Like                                                        */
-/* -------------------------------------------------------------------------- */
-
-export const toggleProblemLikeApi = async (problemId) => {
-  const { data } = await api.post(`/votes/problems/${problemId}/like`);
-
-  return data;
-};

@@ -257,21 +257,18 @@ const ProblemCard = ({ problem }) => {
                             onClick={handleLike}
                             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-50 px-3 py-2 transition hover:bg-indigo-50 hover:text-indigo-600 sm:flex-initial"
                         >
-
                             <Heart
                                 size={16}
                                 className={
-                                    problem.isLiked
+                                    problem.liked
                                         ? "fill-indigo-600 text-indigo-600"
                                         : "text-indigo-600"
                                 }
                             />
+
                             <span className="text-sm font-semibold text-slate-700">
-
-                                {problem.likes}
-
+                                {problem.likes ?? 0}
                             </span>
-
                         </button>
 
                         {/* Comments */}

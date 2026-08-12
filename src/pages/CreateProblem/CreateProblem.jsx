@@ -1,103 +1,32 @@
-// import { useState } from "react";
-// import { motion } from "framer-motion";
 
-// import Hero from "./components/Hero";
-
-
-// const CreateProblem = () => {
-//   const [formData, setFormData] = useState({
-//     title: "",
-//     category: "",
-//     difficulty: "",
-//     tags: [],
-//     description: "",
-//     attachments: [],
-//   });
-
-//   const [errors, setErrors] = useState({});
-//   const [previewMode, setPreviewMode] = useState(false);
-
-//   const updateField = (field, value) => {
-//     setFormData((prev) => ({
-//       ...prev,
-//       [field]: value,
-//     }));
-//   };
-
-//   return (
-//     <main className="min-h-screen bg-gradient-to-b from-slate-50 via-indigo-50/40 to-white">
-
-//       {/* Hero */}
-
-//       <Hero />
-
-//       {/* Content */}
-
-//       <section className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-
-//         <motion.div
-//           initial={{
-//             opacity: 0,
-//             y: 25,
-//           }}
-//           animate={{
-//             opacity: 1,
-//             y: 0,
-//           }}
-//           transition={{
-//             duration: .5,
-//           }}
-//           className="grid gap-8 xl:grid-cols-[2fr_380px]"
-//         >
-
-//           {/* Left */}
-
-//           <ProblemForm
-//             formData={formData}
-//             updateField={updateField}
-//             errors={errors}
-//             previewMode={previewMode}
-//             setPreviewMode={setPreviewMode}
-//           />
-
-//           {/* Right */}
-
-//           <div className="space-y-6">
-
-//             <FormSidebar
-//               formData={formData}
-//             />
-
-//           </div>
-
-//         </motion.div>
-
-//       </section>
-
-//       {/* Footer */}
-
-//       <PublishFooter />
-
-//     </main>
-//   );
-// };
-
-// export default CreateProblem;
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useCreateProblem } from "./hooks/useCreateProblem";
 
-const CATEGORIES = ["Frontend", "Backend", "Database", "DevOps", "Security"];
+const CATEGORIES = [
+  { value: "technology", label: "Technology" },
+  { value: "education", label: "Education" },
+  { value: "health", label: "Health" },
+  { value: "career", label: "Career" },
+  { value: "environment", label: "Environment" },
+  { value: "social", label: "Social" },
+  { value: "other", label: "Other" },
+];
 
 export default function CreateProblem() {
   const navigate = useNavigate();
+  const {
+    mutateAsync: createProblem,
+    isPending,
+  } = useCreateProblem();
+
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState(CATEGORIES[0]);
+  const [category, setCategory] = useState("");
   const [tags, setTags] = useState([]);
   const [tagInput, setTagInput] = useState("");
   const [description, setDescription] = useState("");
   const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
 
   const addTag = () => {
     const t = tagInput.trim();
@@ -112,18 +41,51 @@ export default function CreateProblem() {
 
   const validate = () => {
     const e = {};
-    if (!title.trim()) e.title = "Title is required";
-    if (!description.trim()) e.description = "Description is required";
+
+    if (!title.trim()) {
+      e.title = "Title is required";
+    } else if (title.trim().length < 5) {
+      e.title = "Title must be at least 5 characters";
+    } else if (title.trim().length > 150) {
+      e.title = "Title cannot exceed 150 characters";
+    }
+
+    if (!description.trim()) {
+      e.description = "Description is required";
+    } else if (description.trim().length < 20) {
+      e.description = "Description must be at least 20 characters";
+    } else if (description.trim().length > 5000) {
+      e.description = "Description cannot exceed 5000 characters";
+    }
+
+    if (!category) {
+      e.category = "Category is required";
+    }
+
     setErrors(e);
+
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = (ev) => {
+  const handleSubmit = async (ev) => {
     ev.preventDefault();
-    if (!validate()) return;
-    setSubmitting(true);
 
-    
+    if (!validate()) return;
+
+    try {
+      const response = await createProblem({
+        title: title.trim(),
+        description: description.trim(),
+        category,
+        tags,
+      });
+
+      console.log("Problem created:", response);
+
+      navigate("/explore");
+    } catch (error) {
+      console.error("Create problem failed:", error);
+    }
   };
 
   return (
@@ -169,10 +131,10 @@ export default function CreateProblem() {
             <div className="flex items-center gap-3">
               <button
                 type="submit"
-                disabled={submitting}
-                className="flex-1 h-12 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold"
+                disabled={isPending}
+                className="flex-1 h-12 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold disabled:opacity-60"
               >
-                {submitting ? "Posting..." : "Post Problem"}
+                {isPending ? "Posting..." : "Post Problem"}
               </button>
               <button
                 type="button"
@@ -194,8 +156,15 @@ export default function CreateProblem() {
                   onChange={(e) => setCategory(e.target.value)}
                   className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none"
                 >
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                  <option value="">Select category</option>
+
+                  {CATEGORIES.map((category) => (
+                    <option
+                      key={category.value}
+                      value={category.value}
+                    >
+                      {category.label}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -234,7 +203,7 @@ export default function CreateProblem() {
             </div>
           </aside>
         </div>
-      </div>
-    </main>
+      </div >
+    </main >
   );
 }
