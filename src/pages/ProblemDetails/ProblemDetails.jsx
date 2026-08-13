@@ -13,7 +13,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
@@ -23,7 +23,7 @@ import {
   acceptSolutionApi,
 } from "../../api/solutionsApi/solution.api";
 import { useAuth } from "../../context/AuthContext";
-
+import { useBookmark } from "../Bookmarks/hooks/useBookmark";
 // Problem APIs
 import {
   getProblemApi,
@@ -231,7 +231,7 @@ function SolutionCard({
               onClick={() => onAccept(solution)}
               disabled={!canAccept && !solution.isAccepted}
               className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${solution.isAccepted
-                ? "bg-emerald-100 text-emerald-700"
+                ? "bg-emerald-100 text-emerald-700 hover:bg-rose-50 hover:text-rose-600"
                 : canAccept
                   ? "bg-slate-100 text-slate-500 hover:bg-emerald-50 hover:text-emerald-700"
                   : "cursor-not-allowed bg-slate-100 text-slate-400"
@@ -239,9 +239,7 @@ function SolutionCard({
             >
               <CheckCircle2 size={16} />
 
-              {solution.isAccepted
-                ? "Accepted"
-                : "Accept"}
+              {solution.isAccepted ? "Accepted" : "Accept"}
             </button>
           )}
 
@@ -274,7 +272,10 @@ const ProblemDetails = () => {
   const queryClient = useQueryClient();
 
   const { user } = useAuth();
-
+  const {
+    toggleBookmarkAsync,
+    isBookmarking,
+  } = useBookmark();
   const [problem, setProblem] = useState(null);
   const [solutions, setSolutions] = useState([]);
 
@@ -298,53 +299,60 @@ const ProblemDetails = () => {
 
   const [error, setError] = useState("");
 
-  const syncProblemInCache = (updatedProblem) => {
-    queryClient.setQueriesData(
-      { queryKey: ["problems"] },
-      (oldData) => {
-        if (!oldData) return oldData;
+  const syncProblemInCache = useCallback(
+    (updatedProblem) => {
+      queryClient.setQueriesData(
+        { queryKey: ["problems"] },
+        (oldData) => {
+          if (!oldData) return oldData;
 
-        // If API returns an array directly
-        if (Array.isArray(oldData)) {
-          return oldData.map((item) =>
-            item._id === updatedProblem._id
-              ? {
-                ...item,
-                likes: updatedProblem.likes,
-                liked: updatedProblem.liked,
-                solutionCount: updatedProblem.solutionCount,
-              }
-              : item
-          );
-        }
-
-        // If API response is { data: [...] }
-        if (Array.isArray(oldData.data)) {
-          return {
-            ...oldData,
-            data: oldData.data.map((item) =>
+          if (Array.isArray(oldData)) {
+            return oldData.map((item) =>
               item._id === updatedProblem._id
                 ? {
                   ...item,
                   likes: updatedProblem.likes,
                   liked: updatedProblem.liked,
-                  solutionCount: updatedProblem.solutionCount,
+                  solutionCount:
+                    updatedProblem.solutionCount,
+                  bookmarked:
+                    updatedProblem.bookmarked,
                 }
                 : item
-            ),
-          };
-        }
+            );
+          }
 
-        return oldData;
-      }
-    );
-  };
+          if (Array.isArray(oldData.data)) {
+            return {
+              ...oldData,
+              data: oldData.data.map((item) =>
+                item._id === updatedProblem._id
+                  ? {
+                    ...item,
+                    likes: updatedProblem.likes,
+                    liked: updatedProblem.liked,
+                    solutionCount:
+                      updatedProblem.solutionCount,
+                    bookmarked:
+                      updatedProblem.bookmarked,
+                  }
+                  : item
+              ),
+            };
+          }
+
+          return oldData;
+        }
+      );
+    },
+    [queryClient]
+  );
 
   /* =========================================================
      FETCH PROBLEM
   ========================================================= */
 
-  const fetchProblem = async () => {
+  const fetchProblem = useCallback(async () => {
     try {
       setLoadingProblem(true);
       setError("");
@@ -353,7 +361,6 @@ const ProblemDetails = () => {
 
       setProblem(response.data);
 
-      // Sync this problem with Explore cache
       syncProblemInCache(response.data);
     } catch (error) {
       console.error("Failed to fetch problem:", error);
@@ -365,18 +372,17 @@ const ProblemDetails = () => {
     } finally {
       setLoadingProblem(false);
     }
-  };
+  }, [problemId, syncProblemInCache]);
 
   /* =========================================================
      FETCH SOLUTIONS
   ========================================================= */
 
-  const fetchSolutions = async () => {
+  const fetchSolutions = useCallback(async () => {
     try {
       setLoadingSolutions(true);
 
-      const response =
-        await getSolutionsApi(problemId);
+      const response = await getSolutionsApi(problemId);
 
       setSolutions(response.data || []);
     } catch (error) {
@@ -387,16 +393,27 @@ const ProblemDetails = () => {
     } finally {
       setLoadingSolutions(false);
     }
-  };
+  }, [problemId]);
 
   /* =========================================================
      INITIAL LOAD
   ========================================================= */
 
   useEffect(() => {
-    fetchProblem();
-    fetchSolutions();
-  }, [problemId, user?._id, user?.id]);
+    const loadProblemDetails = async () => {
+      await Promise.all([
+        fetchProblem(),
+        fetchSolutions(),
+      ]);
+    };
+
+    loadProblemDetails();
+  }, [
+    fetchProblem,
+    fetchSolutions,
+    user?._id,
+    user?.id,
+  ]);
 
   /* =========================================================
      PROBLEM LIKE
@@ -429,6 +446,39 @@ const ProblemDetails = () => {
     }
   };
 
+
+  const handleBookmark = async () => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    const currentBookmarked = Boolean(problem?.bookmarked);
+
+    try {
+      await toggleBookmarkAsync({
+        problemId,
+        bookmarked: currentBookmarked,
+      });
+
+      // Update ProblemDetails local state immediately
+      setProblem((current) => {
+        if (!current) return current;
+
+        return {
+          ...current,
+          bookmarked: !currentBookmarked,
+        };
+      });
+    } catch (error) {
+      console.error("Bookmark failed:", error);
+
+      toast.error(
+        error?.response?.data?.message ||
+        "Failed to update bookmark"
+      );
+    }
+  };
   /* =========================================================
      SOLUTION UPVOTE
   ========================================================= */
@@ -467,35 +517,43 @@ const ProblemDetails = () => {
      ACCEPT SOLUTION
   ========================================================= */
 
-  const handleAcceptSolution = async (
-    solution
-  ) => {
-    try {
-      const response =
-        await acceptSolutionApi(
-          solution._id
-        );
+  const handleAcceptSolution = async (solution) => {
+    if (!user) {
+      return;
+    }
 
-      const acceptedSolution =
-        response.data;
+    try {
+      const response = await acceptSolutionApi(solution._id);
+
+      console.log("ACCEPT RESPONSE:", response.data);
+
+      const updatedSolution = response.data;
 
       setSolutions((currentSolutions) =>
         currentSolutions.map((item) => ({
           ...item,
           isAccepted:
-            item._id === acceptedSolution._id,
+            String(item._id) === String(updatedSolution._id)
+              ? updatedSolution.isAccepted
+              : false,
         }))
       );
 
-      // Refresh problem so status becomes solved
       await fetchProblem();
+
+      await queryClient.invalidateQueries({
+        queryKey: ["problems"],
+      });
     } catch (error) {
-      console.error(
-        "Accept solution failed:",
-        error
+      console.error("Accept solution failed:", error);
+
+      toast.error(
+        error?.response?.data?.message ||
+        "Failed to update accepted solution"
       );
     }
   };
+
   const handleDeleteSolution = async (solution) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this solution?"
@@ -662,9 +720,9 @@ const ProblemDetails = () => {
   const problemAuthorId =
     problem.author?._id || problem.author;
 
-  const isProblemOwner =
-    String(problemAuthorId) ===
-    String(user?._id || user?.id);
+  // const isProblemOwner =
+  //   String(problemAuthorId) ===
+  //   String(user?._id || user?.id);
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -865,10 +923,28 @@ const ProblemDetails = () => {
 
               <button
                 type="button"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-50 px-3 py-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:px-5 sm:text-sm"
+                disabled={isBookmarking}
+                onClick={handleBookmark}
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm ${problem.bookmarked
+                  ? "bg-indigo-600 text-white hover:bg-indigo-700"
+                  : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                  } ${isBookmarking
+                    ? "cursor-not-allowed opacity-60"
+                    : ""
+
+                  }`}
               >
-                <Bookmark size={18} />
-                Save
+                <Bookmark
+                  size={18}
+                  className={
+                    problem.bookmarked
+                      ? "fill-current"
+                      : ""
+
+                  }
+                />
+
+                {problem.bookmarked ? "Saved" : "Save"}
               </button>
 
               {/* SHARE */}

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useBookmark } from "../../Bookmarks/hooks/useBookmark";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
 import { formatDistanceToNow } from "date-fns";
@@ -36,30 +36,51 @@ const categoryStyles = {
     other: "bg-slate-100 text-slate-700",
 };
 
-function BookmarkButton({ initial = false }) {
-    const [bookmarked, setBookmarked] = useState(!!initial);
+function BookmarkButton({ problemId, bookmarked = false }) {
     const { user } = useAuth();
     const navigate = useNavigate();
 
+    const {
+        toggleBookmark,
+        isBookmarking,
+    } = useBookmark();
+
     const handleToggle = (e) => {
         e.stopPropagation();
+
         if (!user) {
-            // send user to login if not authenticated
-            navigate('/login');
+            navigate("/login");
             return;
         }
-        // locally toggle bookmarked state; in real app call API
-        setBookmarked((v) => !v);
+
+        toggleBookmark({
+            problemId,
+            bookmarked,
+        });
     };
 
     return (
         <motion.button
+            type="button"
             onClick={handleToggle}
+            disabled={isBookmarking}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
-            className="flex h-11 w-11 items-center justify-center transition-all duration-300 hover:text-indigo-600"
+            className="flex h-11 w-11 items-center justify-center transition-all duration-300 hover:text-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+            aria-label={
+                bookmarked
+                    ? "Remove bookmark"
+                    : "Bookmark problem"
+            }
         >
-            <Bookmark size={20} className={bookmarked ? 'fill-indigo-600 text-indigo-600' : 'text-slate-500'} />
+            <Bookmark
+                size={20}
+                className={
+                    bookmarked
+                        ? "fill-indigo-600 text-indigo-600"
+                        : "text-slate-500"
+                }
+            />
         </motion.button>
     );
 }
@@ -190,8 +211,11 @@ const ProblemCard = ({ problem }) => {
 
                         {/* Bookmark */}
 
-                        <BookmarkButton initial={problem.bookmarked} />
-
+                        <BookmarkButton
+                            problemId={problem._id}
+                            bookmarked={problem.bookmarked}
+                            
+                        />
                     </div>
                 </div>
 
