@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../../context/useAuth";
-import { useProfile } from "../profile/hooks/useProfile";
+import { useProfile } from "../Profile/hooks/useProfile";
 import { useRecentActivity } from "../Profile/hooks/useRecentActivity";
 import { useNotifications } from "../Notifications/hooks/useNotifications";
 
