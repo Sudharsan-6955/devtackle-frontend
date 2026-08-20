@@ -17,11 +17,11 @@ const api = axios.create({
 
 // Retry all waiting requests after refresh
 const processQueue = (error, token = null) => {
-  failedQueue.forEach((promise) => {
+  failedQueue.forEach(({ resolve, reject }) => {
     if (error) {
-      promise.reject(error);
+      reject(error);
     } else {
-      promise.resolve(token);
+      resolve(token);
     }
   });
 
@@ -35,8 +35,8 @@ api.interceptors.request.use(
   (config) => {
     const token = getToken();
 
-    // Attach access token if available
     if (token) {
+      config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${token}`;
     }
 
@@ -54,67 +54,92 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    // Ignore requests that are not eligible for refresh
+    if (!originalRequest) {
+      return Promise.reject(error);
+    }
+
+    const requestUrl = originalRequest.url || "";
+
+    // Do not refresh for:
+    // - non-401 errors
+    // - already retried requests
+    // - refresh request itself
     if (
       error.response?.status !== 401 ||
       originalRequest._retry ||
-      originalRequest.url.includes("/auth/refresh")
+      requestUrl.includes("/auth/refresh")
     ) {
       return Promise.reject(error);
     }
 
     originalRequest._retry = true;
 
-    // If refresh is already running, wait for it
+    // --------------------------------
+    // Refresh already in progress
+    // --------------------------------
     if (isRefreshing) {
       return new Promise((resolve, reject) => {
-        failedQueue.push({ resolve, reject });
+        failedQueue.push({
+          resolve,
+          reject,
+        });
       })
         .then((token) => {
+          originalRequest.headers =
+            originalRequest.headers || {};
+
           originalRequest.headers.Authorization = `Bearer ${token}`;
+
           return api(originalRequest);
         })
-        .catch((err) => Promise.reject(err));
+        .catch((queueError) => {
+          return Promise.reject(queueError);
+        });
     }
 
+    // --------------------------------
     // Start refresh
+    // --------------------------------
     isRefreshing = true;
 
     try {
-      // Request a new access token
       const response = await api.post("/auth/refresh");
 
       const newAccessToken = response.data.accessToken;
 
-      // Save new access token
+      if (!newAccessToken) {
+        throw new Error("Refresh response did not contain an access token");
+      }
+
+      // Save new token
       setToken(newAccessToken);
 
-      // Retry all waiting requests
+      // Resolve all waiting requests
       processQueue(null, newAccessToken);
 
       // Retry current request
+      originalRequest.headers =
+        originalRequest.headers || {};
+
       originalRequest.headers.Authorization =
         `Bearer ${newAccessToken}`;
 
       return api(originalRequest);
-
     } catch (refreshError) {
-
       // Reject all waiting requests
       processQueue(refreshError);
 
-      // Clear token
+      // Clear invalid/expired token
       clearToken();
 
-      // Redirect to login
+      // Redirect user to login
       if (window.location.pathname !== "/login") {
         window.location.replace("/login");
       }
 
       return Promise.reject(refreshError);
-
     } finally {
-      // Allow future refresh requests
+      // Always release refresh lock
       isRefreshing = false;
     }
   }

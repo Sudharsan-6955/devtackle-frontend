@@ -1,15 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Bookmark, Clock3, Trash2 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { getBookmarksApi } from "../../api/bookmarksApi/bookmark.api";
 import { useBookmark } from "./hooks/useBookmark";
 
 const Bookmarks = () => {
   const { user } = useAuth();
-  const navigate = useNavigate();
 
   const {
     toggleBookmark,
@@ -136,13 +135,8 @@ const Bookmarks = () => {
                   className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-lg sm:p-6"
                 >
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigate(
-                          `/problems/${problem._id}`
-                        )
-                      }
+                    <Link
+                      to={`/problems/${problem._id}`}
                       className="min-w-0 text-left"
                     >
                       <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -150,13 +144,11 @@ const Bookmarks = () => {
 
                         {problem.createdAt
                           ? formatDistanceToNow(
-                              new Date(
-                                problem.createdAt
-                              ),
-                              {
-                                addSuffix: true,
-                              }
-                            )
+                            new Date(problem.createdAt),
+                            {
+                              addSuffix: true,
+                            }
+                          )
                           : "Recently"}
                       </div>
 
@@ -186,7 +178,7 @@ const Bookmarks = () => {
                             </span>
                           ))}
                       </div>
-                    </button>
+                    </Link>
 
                     <button
                       type="button"

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -5,150 +6,466 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
-import { ChevronLeft, Camera, Globe, Code2, Briefcase, GraduationCap, Loader2 } from "lucide-react";
+
+import {
+  ChevronLeft,
+  Camera,
+  Globe,
+  Code2,
+  Briefcase,
+  GraduationCap,
+  Loader2,
+  Trash2,
+} from "lucide-react";
+
+import { useProfile } from "./hooks/useProfile";
+
 const schema = z.object({
   name: z.string().min(2, "Enter your name"),
-  username: z.string().min(3, "At least 3 characters").regex(/^[a-z0-9_]+$/i, "Letters, numbers, underscores only"),
-  bio: z.string().max(280, "Keep it under 280 characters").optional(),
-  website: z.string().url("Enter a full URL").optional().or(z.literal("")),
+
+  username: z
+    .string()
+    .min(3, "At least 3 characters")
+    .regex(
+      /^[a-z0-9_]+$/i,
+      "Letters, numbers, underscores only"
+    ),
+
+  bio: z
+    .string()
+    .max(280, "Keep it under 280 characters")
+    .optional(),
+
+  website: z
+    .string()
+    .url("Enter a full URL")
+    .optional()
+    .or(z.literal("")),
+
   github: z.string().optional(),
+
   linkedin: z.string().optional(),
+
   college: z.string().optional(),
 });
 
+const DEFAULT_VALUES = {
+  name: "",
+  username: "",
+  bio: "",
+  website: "",
+  github: "",
+  linkedin: "",
+  college: "",
+};
+
 const LINK_FIELDS = [
-  { name: "website", label: "Website", icon: Globe, placeholder: "https://yourdomain.dev" },
-  { name: "github", label: "GitHub", icon: Code2, placeholder: "github.com/username" },
-  { name: "linkedin", label: "LinkedIn", icon: Briefcase, placeholder: "linkedin.com/in/username" },
-  { name: "college", label: "College / University", icon: GraduationCap, placeholder: "e.g. MIT" },
+  {
+    name: "website",
+    label: "Website",
+    icon: Globe,
+    placeholder: "https://yourdomain.dev",
+  },
+  {
+    name: "github",
+    label: "GitHub",
+    icon: Code2,
+    placeholder: "github.com/username",
+  },
+  {
+    name: "linkedin",
+    label: "LinkedIn",
+    icon: Briefcase,
+    placeholder: "linkedin.com/in/username",
+  },
+  {
+    name: "college",
+    label: "College / University",
+    icon: GraduationCap,
+    placeholder: "e.g. MIT",
+  },
 ];
+
+const getInitials = (name = "") =>
+  name
+    .trim()
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase() || "U";
 
 export default function EditProfile() {
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+
+  const {
+    profile,
+    isLoading,
+    updateProfile,
+    uploadAvatar,
+    removeAvatar,
+    isUpdating,
+    isUploadingAvatar,
+    isRemovingAvatar,
+  } = useProfile();
+
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    reset,
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: {
-      name: "Sarah Chen",
-      username: "sarahchen",
-      bio: "Senior Frontend Engineer passionate about React, TypeScript, and developer tooling. Building great UIs one component at a time. 🚀",
-      website: "https://sarahchen.dev",
-      github: "github.com/sarahchen",
-      linkedin: "linkedin.com/in/sarahchen",
-      college: "MIT",
-    },
+    defaultValues: DEFAULT_VALUES,
   });
 
+  // Sync profile data with the form.
+  useEffect(() => {
+    if (!profile) return;
+
+    reset({
+      name: profile.name || "",
+      username: profile.username || "",
+      bio: profile.bio || "",
+      website: profile.website || "",
+      github: profile.github || "",
+      linkedin: profile.linkedin || "",
+      college: profile.college || "",
+    });
+  }, [profile, reset]);
+
   const onSubmit = async (data) => {
-    // TODO: wire to your PATCH /users/me endpoint
-    await new Promise((r) => setTimeout(r, 600));
-    toast.success("Profile updated.");
-    navigate("/profile");
+    try {
+      await updateProfile(data);
+
+      toast.success("Profile updated successfully");
+      navigate("/profile");
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to update profile"
+      );
+    }
   };
+
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleAvatarChange = async (event) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image must be smaller than 2MB");
+      event.target.value = "";
+      return;
+    }
+
+    try {
+      await uploadAvatar(file);
+      toast.success("Profile photo updated");
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to upload profile photo"
+      );
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  const handleRemoveAvatar = async () => {
+    if (!profile?.avatar?.url) return;
+
+    try {
+      await removeAvatar();
+      toast.success("Profile photo removed");
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to remove profile photo"
+      );
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <>
+        <Helmet>
+          <title>Edit Profile — DevSolve</title>
+        </Helmet>
+
+        <div className="mx-auto max-w-xl">
+          <div className="mb-5 h-5 w-32 animate-pulse rounded bg-slate-200" />
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="space-y-5">
+              <div className="h-16 w-16 animate-pulse rounded-2xl bg-slate-200" />
+
+              <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
+
+              <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
+
+              <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className="mx-auto max-w-xl py-10 text-center">
+        <p className="text-sm text-slate-500">
+          Unable to load your profile.
+        </p>
+
+        <Link
+          to="/profile"
+          className="mt-3 inline-block text-sm font-medium text-indigo-600"
+        >
+          Back to Profile
+        </Link>
+      </div>
+    );
+  }
+
+  const avatarUrl = profile.avatar?.url;
+  const initials = getInitials(profile.name);
 
   return (
     <>
-      <Helmet><title>Edit Profile — DevSolve</title></Helmet>
+      <Helmet>
+        <title>Edit Profile — DevSolve</title>
+      </Helmet>
 
-      <div className="max-w-xl mx-auto">
-        <Link to="/profile" className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700 mb-3 w-fit">
-          <ChevronLeft size={15} /> Back to Profile
+      <div className="mx-auto max-w-xl">
+        <Link
+          to="/profile"
+          className="mb-3 flex w-fit items-center gap-1 text-sm text-slate-500 hover:text-slate-700"
+        >
+          <ChevronLeft size={15} />
+          Back to Profile
         </Link>
-        <h1 className="text-xl font-semibold text-slate-900 mb-5">Edit Profile</h1>
+
+        <h1 className="mb-5 text-xl font-semibold text-slate-900">
+          Edit Profile
+        </h1>
 
         <motion.form
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           onSubmit={handleSubmit(onSubmit)}
-          className="rounded-2xl bg-white border border-slate-200/70 shadow-sm p-6 space-y-5"
+          className="space-y-5 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
           noValidate
         >
+          {/* Avatar */}
+
           <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 shrink-0">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 grid place-items-center text-white font-semibold text-lg">
-                SC
-              </div>
+            <div className="relative h-16 w-16 shrink-0">
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={profile.name}
+                  width="64"
+                  height="64"
+                  decoding="async"
+                  className="h-16 w-16 rounded-2xl object-cover"
+                />
+              ) : (
+                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-lg font-semibold text-white">
+                  {initials}
+                </div>
+              )}
+
               <button
                 type="button"
-                className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-indigo-600 grid place-items-center text-white border-2 border-white hover:bg-indigo-700 active:scale-90 transition-all"
+                onClick={handleAvatarClick}
+                disabled={isUploadingAvatar || isRemovingAvatar}
+                className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-indigo-600 text-white transition-all hover:bg-indigo-700 active:scale-90 disabled:opacity-60"
                 aria-label="Change profile photo"
               >
-                <Camera size={11} />
+                {isUploadingAvatar ? (
+                  <Loader2 size={11} className="animate-spin" />
+                ) : (
+                  <Camera size={11} />
+                )}
               </button>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                onChange={handleAvatarChange}
+                className="hidden"
+              />
             </div>
-            <div>
-              <p className="text-sm font-medium text-slate-700">Profile Photo</p>
-              <p className="text-xs text-slate-400">JPG, PNG or GIF. Max 2MB.</p>
+
+            <div className="flex-1">
+              <p className="text-sm font-medium text-slate-700">
+                Profile Photo
+              </p>
+
+              <p className="text-xs text-slate-400">
+                JPG, PNG, GIF or WebP. Max 2MB.
+              </p>
+
+              {avatarUrl && (
+                <button
+                  type="button"
+                  onClick={handleRemoveAvatar}
+                  disabled={isUploadingAvatar || isRemovingAvatar}
+                  className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-500 hover:text-rose-600 disabled:opacity-50"
+                >
+                  {isRemovingAvatar ? (
+                    <Loader2 size={12} className="animate-spin" />
+                  ) : (
+                    <Trash2 size={12} />
+                  )}
+
+                  Remove photo
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          {/* Name + Username */}
+
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className="block text-sm text-slate-600 mb-1.5">Full Name</label>
+              <label
+                htmlFor="name"
+                className="mb-1.5 block text-sm text-slate-600"
+              >
+                Full Name
+              </label>
+
               <input
                 id="name"
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white outline-none transition-colors"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
                 {...register("name")}
               />
-              {errors.name && <p className="mt-1 text-xs text-rose-500">{errors.name.message}</p>}
+
+              {errors.name && (
+                <p className="mt-1 text-xs text-rose-500">
+                  {errors.name.message}
+                </p>
+              )}
             </div>
+
             <div>
-              <label htmlFor="username" className="block text-sm text-slate-600 mb-1.5">Username</label>
+              <label
+                htmlFor="username"
+                className="mb-1.5 block text-sm text-slate-600"
+              >
+                Username
+              </label>
+
               <input
                 id="username"
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white outline-none transition-colors"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
                 {...register("username")}
               />
-              {errors.username && <p className="mt-1 text-xs text-rose-500">{errors.username.message}</p>}
+
+              {errors.username && (
+                <p className="mt-1 text-xs text-rose-500">
+                  {errors.username.message}
+                </p>
+              )}
             </div>
           </div>
 
+          {/* Bio */}
+
           <div>
-            <label htmlFor="bio" className="block text-sm text-slate-600 mb-1.5">Bio</label>
+            <label
+              htmlFor="bio"
+              className="mb-1.5 block text-sm text-slate-600"
+            >
+              Bio
+            </label>
+
             <textarea
               id="bio"
               rows={3}
-              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white outline-none transition-colors resize-none"
+              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
               {...register("bio")}
             />
-            {errors.bio && <p className="mt-1 text-xs text-rose-500">{errors.bio.message}</p>}
+
+            {errors.bio && (
+              <p className="mt-1 text-xs text-rose-500">
+                {errors.bio.message}
+              </p>
+            )}
           </div>
 
-          {LINK_FIELDS.map(({ name, label, icon: Icon, placeholder }) => (
-            <div key={name}>
-              <label htmlFor={name} className="block text-sm text-slate-600 mb-1.5">{label}</label>
-              <div className="relative">
-                <Icon size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  id={name}
-                  placeholder={placeholder}
-                  className="w-full rounded-xl bg-slate-50 border border-slate-200 pl-10 pr-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white outline-none transition-colors"
-                  {...register(name)}
-                />
+          {/* Other fields */}
+
+          {LINK_FIELDS.map(
+            ({ name, label, icon: Icon, placeholder }) => (
+              <div key={name}>
+                <label
+                  htmlFor={name}
+                  className="mb-1.5 block text-sm text-slate-600"
+                >
+                  {label}
+                </label>
+
+                <div className="relative">
+                  <Icon
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+
+                  <input
+                    id={name}
+                    placeholder={placeholder}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
+                    {...register(name)}
+                  />
+                </div>
+
+                {errors[name] && (
+                  <p className="mt-1 text-xs text-rose-500">
+                    {errors[name].message}
+                  </p>
+                )}
               </div>
-              {errors[name] && <p className="mt-1 text-xs text-rose-500">{errors[name].message}</p>}
-            </div>
-          ))}
+            )
+          )}
+
+          {/* Actions */}
 
           <div className="flex items-center gap-3 pt-2">
             <motion.button
               type="submit"
               whileTap={{ scale: 0.97 }}
-              disabled={isSubmitting}
-              className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-medium py-2.5 transition-colors shadow-sm shadow-indigo-200"
+              disabled={isUpdating}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 font-medium text-white shadow-sm shadow-indigo-200 transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting && <Loader2 size={15} className="animate-spin" />}
-              {isSubmitting ? "Saving…" : "Save Changes"}
+              {isUpdating && (
+                <Loader2 size={15} className="animate-spin" />
+              )}
+
+              {isUpdating ? "Saving..." : "Save Changes"}
             </motion.button>
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => navigate("/profile")}
-              className="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium px-5 py-2.5 transition-colors"
+              className="rounded-xl bg-slate-100 px-5 py-2.5 font-medium text-slate-600 transition-colors hover:bg-slate-200"
             >
               Cancel
             </motion.button>

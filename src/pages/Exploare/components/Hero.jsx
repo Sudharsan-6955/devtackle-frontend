@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   Sparkles,
   TrendingUp,
@@ -42,12 +41,9 @@ const Hero = () => {
 
         <div className="py-24 md:py-32">
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: .7 }}
-            className="max-w-3xl"
-          >
+          {/* Hero Content */}
+
+          <div className="explore-hero-enter max-w-3xl">
 
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-white backdrop-blur">
 
@@ -60,6 +56,7 @@ const Hero = () => {
             <h1 className="mt-7 text-5xl font-black leading-tight text-white md:text-7xl">
 
               Explore
+
               <span className="block bg-gradient-to-r from-cyan-300 to-yellow-300 bg-clip-text text-transparent">
                 Developer Problems
               </span>
@@ -74,42 +71,38 @@ const Hero = () => {
 
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className=" explore-hero-enter mt-10 flex flex-wrap gap-4">
 
-              <button className="rounded-xl bg-white px-7 py-4 font-semibold text-indigo-700 transition hover:scale-105">
-
+              <button
+                type="button"
+                className="rounded-xl bg-white px-7 py-4 font-semibold text-indigo-700 transition hover:scale-105"
+              >
                 Browse Problems
-
               </button>
 
-              <button className="rounded-xl border border-white/30 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur transition hover:bg-white/20">
-
+              <button
+                type="button"
+                className="explore-hero-enter rounded-xl border border-white/30 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              >
                 Post a Problem
-
               </button>
 
             </div>
 
-          </motion.div>
+          </div>
 
           {/* Stats */}
 
           <div className="mt-20 grid gap-5 sm:grid-cols-3">
 
-            {stats.map((item, index) => {
+            {stats.map((item) => {
 
               const Icon = item.icon;
 
               return (
-
-                <motion.div
+                <div
                   key={item.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: index * .15,
-                  }}
-                  className="rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-xl"
+                  className="explore-hero-enter rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-xl"
                 >
 
                   <div className="flex items-center justify-between">
@@ -117,20 +110,16 @@ const Hero = () => {
                     <div>
 
                       <p className="text-indigo-100">
-
                         {item.title}
-
                       </p>
 
                       <h2 className="mt-2 text-4xl font-black text-white">
-
                         {item.value}
-
                       </h2>
 
                     </div>
 
-                    <div className="rounded-2xl bg-white/20 p-4">
+                    <div className="explore-hero-enter rounded-2xl bg-white/20 p-4">
 
                       <Icon
                         size={30}
@@ -141,10 +130,8 @@ const Hero = () => {
 
                   </div>
 
-                </motion.div>
-
+                </div>
               );
-
             })}
 
           </div>

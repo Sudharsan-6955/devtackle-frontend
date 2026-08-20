@@ -16,8 +16,8 @@ const NavLinks = ({ mobile = false, onClick }) => {
               `
               flex items-center gap-2
               rounded-full
-              transition-all
-              duration-300
+              transition-colors
+              duration-200
               font-medium
 
               ${
@@ -35,7 +35,6 @@ const NavLinks = ({ mobile = false, onClick }) => {
             }
           >
             <Icon size={mobile ? 18 : 16} />
-
             {item.title}
           </NavLink>
         );

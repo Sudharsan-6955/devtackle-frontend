@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -27,7 +26,10 @@ const Pagination = ({
     }
 
     const start = Math.max(2, currentPage - 1);
-    const end = Math.min(totalPages - 1, currentPage + 1);
+    const end = Math.min(
+      totalPages - 1,
+      currentPage + 1
+    );
 
     for (let i = start; i <= end; i++) {
       pages.push(i);
@@ -52,7 +54,6 @@ const Pagination = ({
       {/* Results */}
 
       <p className="text-sm text-slate-500">
-
         Page
 
         <span className="mx-2 font-bold text-indigo-600">
@@ -64,7 +65,6 @@ const Pagination = ({
         <span className="ml-2 font-bold text-slate-800">
           {totalPages}
         </span>
-
       </p>
 
       {/* Pagination */}
@@ -73,25 +73,20 @@ const Pagination = ({
 
         {/* Previous */}
 
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: .95 }}
+        <button
+          type="button"
           disabled={currentPage === 1}
           onClick={() =>
             onPageChange(currentPage - 1)
           }
-          className={`flex h-11 w-11 items-center justify-center rounded-xl border transition
-
-          ${
+          className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-150 active:scale-95 ${
             currentPage === 1
               ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-300"
-              : "border-slate-200 bg-white text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
-          }
-
-          `}
+              : "border-slate-200 bg-white text-slate-700 hover:scale-105 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
+          }`}
         >
           <ChevronLeft size={18} />
-        </motion.button>
+        </button>
 
         {/* Pages */}
 
@@ -113,68 +108,49 @@ const Pagination = ({
           const active = page === currentPage;
 
           return (
-            <motion.button
+            <button
+              type="button"
               key={page}
-              whileHover={{
-                scale: 1.08,
-              }}
-              whileTap={{
-                scale: .94,
-              }}
-              onClick={() =>
-                onPageChange(page)
+              onClick={() => onPageChange(page)}
+              aria-current={
+                active ? "page" : undefined
               }
-              className={`h-11 w-11 rounded-xl text-sm font-semibold transition
-
-              ${
+              className={`h-11 w-11 rounded-xl text-sm font-semibold transition-transform duration-150 active:scale-95 ${
                 active
                   ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg"
-                  : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
-              }
-
-              `}
+                  : "border border-slate-200 bg-white text-slate-700 hover:scale-105 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
+              }`}
             >
               {page}
-            </motion.button>
+            </button>
           );
         })}
 
         {/* Next */}
 
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: .95 }}
+        <button
+          type="button"
           disabled={currentPage === totalPages}
           onClick={() =>
             onPageChange(currentPage + 1)
           }
-          className={`flex h-11 w-11 items-center justify-center rounded-xl border transition
-
-          ${
+          className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-150 active:scale-95 ${
             currentPage === totalPages
               ? "cursor-not-allowed border-slate-200 bg-slate-100 text-slate-300"
-              : "border-slate-200 bg-white text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
-          }
-
-          `}
+              : "border-slate-200 bg-white text-slate-700 hover:scale-105 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
+          }`}
         >
           <ChevronRight size={18} />
-        </motion.button>
-
+        </button>
       </div>
 
       {/* Mobile Indicator */}
 
       <div className="sm:hidden">
-
         <div className="rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-600">
-
           {currentPage} / {totalPages}
-
         </div>
-
       </div>
-
     </nav>
   );
 };

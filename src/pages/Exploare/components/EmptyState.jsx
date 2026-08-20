@@ -1,20 +1,8 @@
-import { motion } from "framer-motion";
 import { SearchX, RefreshCw } from "lucide-react";
 
 const EmptyState = () => {
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y: 20,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 0.5,
-      }}
+    <div
       className="mt-16 flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center shadow-sm"
     >
       {/* Icon */}
@@ -78,7 +66,7 @@ const EmptyState = () => {
 
       </div>
 
-    </motion.div>
+    </div>
   );
 };
 

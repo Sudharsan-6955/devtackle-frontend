@@ -1,27 +1,63 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
+
 import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home/Home";
-import Explore from "../pages/Exploare/Explore";
-import Login from "../pages/Login/Login";
-import Register from "../pages/Register/Register";
-import NotFound from "../pages/NotFound/NotFound";
-import CreateProblem from "../pages/CreateProblem/CreateProblem";
 import RequireAuth from "../components/auth/RequireAuth";
-import Notifications from "../pages/Notifications/Notifications";
-import Profile from "../pages/Profile/Profile";
-import EditProfile from "../pages/Profile/EditProfile";
-import Bookmarks from "../pages/Bookmarks/Bookmarks";
-import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
-import ProblemDetails from "../pages/ProblemDetails/ProblemDetails";
-import VerifyEmail from "../pages/VerifyEmail/VerifyEmail";
 import PageLoader from "../components/common/PageLoader";
 
+// Lazy loaded pages
+const Explore = lazy(() =>
+  import("../pages/Exploare/Explore")
+);
+
+const ProblemDetails = lazy(() =>
+  import("../pages/ProblemDetails/ProblemDetails")
+);
+
+const Login = lazy(() =>
+  import("../pages/Login/Login")
+);
+
+const Register = lazy(() =>
+  import("../pages/Register/Register")
+);
+
+const ForgotPassword = lazy(() =>
+  import("../pages/ForgotPassword/ForgotPassword")
+);
+
+const VerifyEmail = lazy(() =>
+  import("../pages/VerifyEmail/VerifyEmail")
+);
+
+const CreateProblem = lazy(() =>
+  import("../pages/CreateProblem/CreateProblem")
+);
 
 const Dashboard = lazy(() =>
   import("../pages/Dashboard/Dashboard")
 );
 
+const Notifications = lazy(() =>
+  import("../pages/Notifications/Notifications")
+);
+
+const Profile = lazy(() =>
+  import("../pages/Profile/Profile")
+);
+
+const EditProfile = lazy(() =>
+  import("../pages/Profile/EditProfile")
+);
+
+const Bookmarks = lazy(() =>
+  import("../pages/Bookmarks/Bookmarks")
+);
+
+const NotFound = lazy(() =>
+  import("../pages/NotFound/NotFound")
+);
 
 const AppRoutes = () => {
   return (
@@ -31,10 +67,14 @@ const AppRoutes = () => {
 
           <Route element={<MainLayout />}>
 
+            {/* Home - eagerly loaded */}
             <Route path="/" element={<Home />} />
 
             {/* Public */}
-            <Route path="/explore" element={<Explore />} />
+            <Route
+              path="/explore"
+              element={<Explore />}
+            />
 
             <Route
               path="/forgotpassword"
@@ -117,9 +157,13 @@ const AppRoutes = () => {
             />
 
             {/* 404 */}
-            <Route path="*" element={<NotFound />} />
+            <Route
+              path="*"
+              element={<NotFound />}
+            />
 
           </Route>
+
         </Routes>
       </Suspense>
     </BrowserRouter>

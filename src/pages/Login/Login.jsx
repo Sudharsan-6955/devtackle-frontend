@@ -1,7 +1,7 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import ForgotPassword from "../ForgotPassword/ForgotPassword";
 
 function LoginForm() {

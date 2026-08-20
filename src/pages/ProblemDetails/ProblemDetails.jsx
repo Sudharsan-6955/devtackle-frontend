@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import {
   ArrowLeft,
@@ -22,7 +21,7 @@ import {
   deleteSolutionApi,
   acceptSolutionApi,
 } from "../../api/solutionsApi/solution.api";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { useBookmark } from "../Bookmarks/hooks/useBookmark";
 // Problem APIs
 import {
@@ -38,33 +37,7 @@ import {
   toggleSolutionUpvoteApi,
 } from "../../api/votesApi/vote.api";
 
-const containerVariants = {
-  hidden: {
-    opacity: 0,
-    y: 24,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.45,
-    },
-  },
-};
 
-const rowVariants = {
-  hidden: {
-    opacity: 0,
-    y: 18,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.35,
-    },
-  },
-};
 
 
 
@@ -138,14 +111,8 @@ function SolutionCard({
 
 
   return (
-    <motion.article
-      variants={rowVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.2,
-      }}
+    <article
+
       className={`rounded-3xl border bg-white p-4 shadow-[0_18px_60px_rgba(15,23,42,0.05)] sm:p-6 ${solution.isAccepted
         ? "border-emerald-300 ring-1 ring-emerald-200"
         : "border-slate-200"
@@ -258,7 +225,7 @@ function SolutionCard({
 
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -420,27 +387,157 @@ const ProblemDetails = () => {
   ========================================================= */
 
   const handleProblemLike = async () => {
-    if (!user || isLiking) {
+    if (!user || isLiking || !problem) {
       return;
     }
+
+    const previousProblem = problem;
+    const wasLiked = Boolean(problem.liked);
+
+    const optimisticProblem = {
+      ...problem,
+      liked: !wasLiked,
+      likes: Math.max(
+        0,
+        (problem.likes ?? 0) + (wasLiked ? -1 : 1)
+      ),
+    };
+
+    // 1. Update Problem Details immediately
+    setProblem(optimisticProblem);
+
+    // 2. Update Explore / ProblemCard cache immediately
+    queryClient.setQueriesData(
+      { queryKey: ["problems"] },
+      (oldData) => {
+        if (!oldData) return oldData;
+
+        if (Array.isArray(oldData)) {
+          return oldData.map((item) =>
+            item._id === problemId
+              ? {
+                ...item,
+                likes: optimisticProblem.likes,
+                liked: optimisticProblem.liked,
+              }
+              : item
+          );
+        }
+
+        if (Array.isArray(oldData.data)) {
+          return {
+            ...oldData,
+            data: oldData.data.map((item) =>
+              item._id === problemId
+                ? {
+                  ...item,
+                  likes: optimisticProblem.likes,
+                  liked: optimisticProblem.liked,
+                }
+                : item
+            ),
+          };
+        }
+
+        return oldData;
+      }
+    );
 
     try {
       setIsLiking(true);
 
       const response = await toggleProblemLikeApi(problemId);
 
+      // 3. Confirm with actual backend result
       setProblem((current) => ({
         ...current,
         likes: response.likes,
         liked: response.liked,
       }));
 
-      // Keep Explore page cache in sync
-      await queryClient.invalidateQueries({
-        queryKey: ["problems"],
-      });
+      // 4. Sync Explore / ProblemCard with backend result
+      queryClient.setQueriesData(
+        { queryKey: ["problems"] },
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          if (Array.isArray(oldData)) {
+            return oldData.map((item) =>
+              item._id === problemId
+                ? {
+                  ...item,
+                  likes: response.likes,
+                  liked: response.liked,
+                }
+                : item
+            );
+          }
+
+          if (Array.isArray(oldData.data)) {
+            return {
+              ...oldData,
+              data: oldData.data.map((item) =>
+                item._id === problemId
+                  ? {
+                    ...item,
+                    likes: response.likes,
+                    liked: response.liked,
+                  }
+                  : item
+              ),
+            };
+          }
+
+          return oldData;
+        }
+      );
     } catch (error) {
       console.error("Problem like failed:", error);
+
+      // 5. Rollback Problem Details
+      setProblem(previousProblem);
+
+      // 6. Rollback Explore / ProblemCard cache
+      queryClient.setQueriesData(
+        { queryKey: ["problems"] },
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          if (Array.isArray(oldData)) {
+            return oldData.map((item) =>
+              item._id === problemId
+                ? {
+                  ...item,
+                  likes: previousProblem.likes,
+                  liked: previousProblem.liked,
+                }
+                : item
+            );
+          }
+
+          if (Array.isArray(oldData.data)) {
+            return {
+              ...oldData,
+              data: oldData.data.map((item) =>
+                item._id === problemId
+                  ? {
+                    ...item,
+                    likes: previousProblem.likes,
+                    liked: previousProblem.liked,
+                  }
+                  : item
+              ),
+            };
+          }
+
+          return oldData;
+        }
+      );
+
+      toast.error(
+        error?.response?.data?.message ||
+        "Failed to update like"
+      );
     } finally {
       setIsLiking(false);
     }
@@ -759,10 +856,7 @@ const ProblemDetails = () => {
             PART A — PROBLEM
         ================================================= */}
 
-        <motion.section
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+        <section
           className="overflow-hidden rounded-[28px] border border-slate-200 bg-white/95 shadow-[0_28px_80px_rgba(15,23,42,0.08)] backdrop-blur"
         >
           <div className="flex flex-col gap-6 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 sm:pt-7 lg:flex-row lg:items-start lg:justify-between lg:px-8">
@@ -978,7 +1072,7 @@ const ProblemDetails = () => {
               </pre>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* =================================================
             PART B — SOLUTIONS
@@ -1044,14 +1138,7 @@ const ProblemDetails = () => {
         ================================================= */}
 
         {user && problem.status !== "solved" && (
-          <motion.section
-            variants={rowVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{
-              once: true,
-              amount: 0.25,
-            }}
+          <section
             className="mt-8 overflow-hidden rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_18px_60px_rgba(15,23,42,0.05)] sm:mt-10 sm:p-6"
           >
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -1110,7 +1197,7 @@ const ProblemDetails = () => {
                 </button>
               </div>
             </form>
-          </motion.section>
+          </section>
         )}
 
         {/* Solved message */}

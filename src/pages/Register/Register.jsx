@@ -1,8 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Lock, Mail, User, UserRound } from "lucide-react";
 import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
-
+import { useAuth } from "../../context/useAuth";
 const Register = () => {
   return (
     <section className="min-h-screen bg-[radial-gradient(circle_at_top,_#eef2ff_0%,_#f8fbff_45%,_#ffffff_100%)] px-4 py-10 sm:px-6 lg:px-8">

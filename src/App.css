@@ -1,0 +1,409 @@
+/* =========================================================
+   DevSolve Home CSS Animations
+   Replaces Framer Motion animations on Home.
+   ========================================================= */
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+.home-page {
+  --home-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   HERO FADE UP
+   ========================================================= */
+
+@keyframes home-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-fade-up {
+  opacity: 0;
+}
+
+.home-fade-up.home-visible {
+  animation: home-fade-up 0.65s var(--home-ease) forwards;
+}
+
+
+/* =========================================================
+   HERO DELAYS
+   ========================================================= */
+
+.home-delay-1.home-visible {
+  animation-delay: 0.08s;
+}
+
+.home-delay-2.home-visible {
+  animation-delay: 0.14s;
+}
+
+.home-delay-3.home-visible {
+  animation-delay: 0.20s;
+}
+
+
+/* =========================================================
+   HERO CTA STAGGER
+   ========================================================= */
+
+@keyframes home-stagger-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-stagger-item {
+  opacity: 0;
+}
+
+.home-visible .home-stagger-item:nth-child(1) {
+  animation: home-stagger-up 0.58s var(--home-ease) 0.20s forwards;
+}
+
+.home-visible .home-stagger-item:nth-child(2) {
+  animation: home-stagger-up 0.58s var(--home-ease) 0.32s forwards;
+}
+
+
+/* =========================================================
+   FLOATING CARDS
+   ========================================================= */
+
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(2px, -12px, 0) rotate(0.5deg);
+  }
+
+  50% {
+    transform: translate3d(-1px, -4px, 0) rotate(0deg);
+  }
+
+  75% {
+    transform: translate3d(1px, -10px, 0) rotate(-0.5deg);
+  }
+}
+
+.animate-float-card {
+  animation-name: home-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.home-float-1 {
+  animation-duration: 7.2s;
+  animation-delay: 0s;
+}
+
+.home-float-2 {
+  animation-duration: 8.1s;
+  animation-delay: 0.6s;
+}
+
+.home-float-3 {
+  animation-duration: 6.9s;
+  animation-delay: 0.8s;
+}
+
+.home-float-4 {
+  animation-duration: 7.6s;
+  animation-delay: 1s;
+}
+
+
+/* =========================================================
+   FLOATING CARD ENTRANCE
+   ========================================================= */
+
+@keyframes home-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 80px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-card-enter {
+  opacity: 0;
+}
+
+.home-card-enter.home-visible {
+  animation: home-card-enter 0.65s var(--home-ease) forwards;
+}
+
+
+/* Card entrance delays */
+
+.home-delay-card-1.home-visible {
+  animation-delay: 0.05s;
+}
+
+.home-delay-card-2.home-visible {
+  animation-delay: 0.15s;
+}
+
+.home-delay-card-3.home-visible {
+  animation-delay: 0.25s;
+}
+
+.home-delay-card-4.home-visible {
+  animation-delay: 0.35s;
+}
+
+
+/* =========================================================
+   SECTION REVEAL
+   ========================================================= */
+
+@keyframes home-section-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-section-fade {
+  opacity: 0;
+}
+
+.home-section-fade.home-visible {
+  animation: home-section-fade 0.58s var(--home-ease) forwards;
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+@keyframes home-stat-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-stat-item {
+  opacity: 0;
+}
+
+.home-stat-item.home-visible {
+  animation: home-stat-reveal 0.58s var(--home-ease) forwards;
+}
+
+.home-stat-1.home-visible {
+  animation-delay: 0.05s;
+}
+
+.home-stat-2.home-visible {
+  animation-delay: 0.17s;
+}
+
+.home-stat-3.home-visible {
+  animation-delay: 0.29s;
+}
+
+.home-stat-4.home-visible {
+  animation-delay: 0.41s;
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+   ========================================================= */
+
+@keyframes home-card-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-card-reveal {
+  opacity: 0;
+}
+
+.home-card-reveal.home-visible {
+  animation: home-card-reveal 0.58s var(--home-ease) forwards;
+}
+
+.home-feature-1.home-visible {
+  animation-delay: 0.05s;
+}
+
+.home-feature-2.home-visible {
+  animation-delay: 0.17s;
+}
+
+.home-feature-3.home-visible {
+  animation-delay: 0.29s;
+}
+
+.home-feature-4.home-visible {
+  animation-delay: 0.41s;
+}
+
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+
+.home-step-reveal {
+  opacity: 0;
+}
+
+.home-step-reveal.home-visible {
+  animation: home-card-reveal 0.58s var(--home-ease) forwards;
+}
+
+.home-step-1.home-visible {
+  animation-delay: 0.05s;
+}
+
+.home-step-2.home-visible {
+  animation-delay: 0.17s;
+}
+
+.home-step-3.home-visible {
+  animation-delay: 0.29s;
+}
+
+
+/* =========================================================
+   TESTIMONIALS
+   ========================================================= */
+
+.home-testimonial-reveal {
+  opacity: 0;
+}
+
+.home-testimonial-reveal.home-visible {
+  animation: home-card-reveal 0.58s var(--home-ease) forwards;
+}
+
+.home-testimonial-1.home-visible {
+  animation-delay: 0.05s;
+}
+
+.home-testimonial-2.home-visible {
+  animation-delay: 0.17s;
+}
+
+.home-testimonial-3.home-visible {
+  animation-delay: 0.29s;
+}
+
+
+/* =========================================================
+   FINAL CTA
+   ========================================================= */
+
+@keyframes home-cta-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.home-cta-fade {
+  opacity: 0;
+}
+
+.home-cta-fade.home-visible {
+  animation: home-cta-fade 0.58s var(--home-ease) forwards;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-fade-up,
+  .home-stagger-item,
+  .home-card-enter,
+  .home-section-fade,
+  .home-stat-item,
+  .home-card-reveal,
+  .home-step-reveal,
+  .home-testimonial-reveal,
+  .home-cta-fade,
+  .animate-float-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes explore-hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.explore-hero-enter {
+  animation: explore-hero-enter 0.65s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-hero-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
