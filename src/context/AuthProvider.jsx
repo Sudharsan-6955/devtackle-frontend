@@ -95,15 +95,15 @@ export function AuthProvider({ children }) {
       try {
         const refresh = await refreshTokenApi();
 
-        setAccessToken(refresh.accessToken);
+        // 1. First sync token directly to memory/storage
         setToken(refresh.accessToken);
+        setAccessToken(refresh.accessToken);
 
+        // 2. Fetch user data (Axios now has token)
         const me = await getMeApi();
-
         setUser(me.user);
       } catch {
         clearToken();
-
         setAccessToken(null);
         setUser(null);
       } finally {
