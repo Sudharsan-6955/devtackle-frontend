@@ -1,1 +1,112 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #fbfbfa;
+    color: #18181b;
+  }
+
+  html.dark {
+    background-color: #090b11;
+    color: #f1f5f9;
+  }
+
+  body {
+    background-color: inherit;
+    color: inherit;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(245, 158, 11, 0.28);
+    color: #fef3c7;
+  }
+}
+
+/* =========================================================
+   GPU-ACCELERATED UNIFIED VIEW TRANSITIONS
+   Transitions the entire viewport as one cohesive texture.
+   Eliminates element-by-element cascading and lag in Hero sections.
+   ========================================================= */
+
+::view-transition-group(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: devtackle-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: devtackle-fade-in;
+}
+
+@keyframes devtackle-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes devtackle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* While view transition captures snapshots, disable element transitions to avoid intermediate stalls */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+@layer utilities {
+  .solar-gradient-text {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .solar-hero-text {
+    background: linear-gradient(135deg, #ffffff 0%, #fde68a 45%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .solar-glow-sm {
+    box-shadow: 0 4px 20px -2px rgba(245, 158, 11, 0.3), 0 2px 8px -2px rgba(234, 88, 12, 0.2);
+  }
+
+  .solar-glow-md {
+    box-shadow: 0 8px 30px -4px rgba(245, 158, 11, 0.45), 0 4px 14px -2px rgba(16, 185, 129, 0.25);
+  }
+
+  .mint-glow-sm {
+    box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.3);
+  }
+}

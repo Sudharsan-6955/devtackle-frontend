@@ -16,7 +16,7 @@ const SearchBar = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search by title, tags, technologies..."
-        className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-14 pr-5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:h-16 sm:text-lg lg:h-[68px]"
+        className="h-14 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 pl-14 pr-5 text-base text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-4 focus:ring-amber-500/15 sm:h-16 sm:text-lg lg:h-[68px]"
       />
 
       

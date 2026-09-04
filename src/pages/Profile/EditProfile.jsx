@@ -201,7 +201,7 @@ export default function EditProfile() {
     return (
       <>
         <Helmet>
-          <title>Edit Profile — DevSolve</title>
+          <title>Edit Profile — DevTackle</title>
         </Helmet>
 
         <div className="mx-auto max-w-xl">
@@ -232,7 +232,7 @@ export default function EditProfile() {
 
         <Link
           to="/profile"
-          className="mt-3 inline-block text-sm font-medium text-indigo-600"
+          className="mt-3 inline-block text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
         >
           Back to Profile
         </Link>
@@ -246,19 +246,19 @@ export default function EditProfile() {
   return (
     <>
       <Helmet>
-        <title>Edit Profile — DevSolve</title>
+        <title>Edit Profile — DevTackle</title>
       </Helmet>
 
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
         <Link
           to="/profile"
-          className="mb-3 flex w-fit items-center gap-1 text-sm text-slate-500 hover:text-slate-700"
+          className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-stone-600 dark:text-slate-300 shadow-sm transition hover:border-amber-500/50 hover:text-amber-500"
         >
           <ChevronLeft size={15} />
           Back to Profile
         </Link>
 
-        <h1 className="mb-5 text-xl font-semibold text-slate-900">
+        <h1 className="mb-5 text-2xl font-extrabold tracking-tight text-stone-950 dark:text-white">
           Edit Profile
         </h1>
 
@@ -267,7 +267,7 @@ export default function EditProfile() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-5 rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm"
+          className="space-y-5 rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-6 shadow-sm"
           noValidate
         >
           {/* Avatar */}
@@ -284,7 +284,7 @@ export default function EditProfile() {
                   className="h-16 w-16 rounded-2xl object-cover"
                 />
               ) : (
-                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-lg font-semibold text-white">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-lg font-bold text-stone-950">
                   {initials}
                 </div>
               )}
@@ -293,7 +293,7 @@ export default function EditProfile() {
                 type="button"
                 onClick={handleAvatarClick}
                 disabled={isUploadingAvatar || isRemovingAvatar}
-                className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-indigo-600 text-white transition-all hover:bg-indigo-700 active:scale-90 disabled:opacity-60"
+                className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-white dark:border-slate-900 bg-amber-500 text-stone-950 transition-all hover:bg-amber-400 active:scale-90 disabled:opacity-60"
                 aria-label="Change profile photo"
               >
                 {isUploadingAvatar ? (
@@ -313,11 +313,11 @@ export default function EditProfile() {
             </div>
 
             <div className="flex-1">
-              <p className="text-sm font-medium text-slate-700">
+              <p className="text-sm font-semibold text-stone-700 dark:text-slate-300">
                 Profile Photo
               </p>
 
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400 dark:text-slate-500">
                 JPG, PNG, GIF or WebP. Max 2MB.
               </p>
 
@@ -326,7 +326,7 @@ export default function EditProfile() {
                   type="button"
                   onClick={handleRemoveAvatar}
                   disabled={isUploadingAvatar || isRemovingAvatar}
-                  className="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-500 hover:text-rose-600 disabled:opacity-50"
+                  className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-rose-500 hover:text-rose-600 disabled:opacity-50"
                 >
                   {isRemovingAvatar ? (
                     <Loader2 size={12} className="animate-spin" />
@@ -346,14 +346,14 @@ export default function EditProfile() {
             <div>
               <label
                 htmlFor="name"
-                className="mb-1.5 block text-sm text-slate-600"
+                className="mb-1.5 block text-sm font-semibold text-stone-700 dark:text-slate-300"
               >
                 Full Name
               </label>
 
               <input
                 id="name"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
+                className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-3.5 py-2.5 text-sm text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                 {...register("name")}
               />
 
@@ -367,14 +367,14 @@ export default function EditProfile() {
             <div>
               <label
                 htmlFor="username"
-                className="mb-1.5 block text-sm text-slate-600"
+                className="mb-1.5 block text-sm font-semibold text-stone-700 dark:text-slate-300"
               >
                 Username
               </label>
 
               <input
                 id="username"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
+                className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-3.5 py-2.5 text-sm text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                 {...register("username")}
               />
 
@@ -391,7 +391,7 @@ export default function EditProfile() {
           <div>
             <label
               htmlFor="bio"
-              className="mb-1.5 block text-sm text-slate-600"
+              className="mb-1.5 block text-sm font-semibold text-stone-700 dark:text-slate-300"
             >
               Bio
             </label>
@@ -399,7 +399,7 @@ export default function EditProfile() {
             <textarea
               id="bio"
               rows={3}
-              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
+              className="w-full resize-none rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-3.5 py-2.5 text-sm text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
               {...register("bio")}
             />
 
@@ -417,7 +417,7 @@ export default function EditProfile() {
               <div key={name}>
                 <label
                   htmlFor={name}
-                  className="mb-1.5 block text-sm text-slate-600"
+                  className="mb-1.5 block text-sm font-semibold text-stone-700 dark:text-slate-300"
                 >
                   {label}
                 </label>
@@ -425,13 +425,13 @@ export default function EditProfile() {
                 <div className="relative">
                   <Icon
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
                   />
 
                   <input
                     id={name}
                     placeholder={placeholder}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-400 focus:bg-white"
+                    className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 py-2.5 pl-10 pr-3.5 text-sm text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                     {...register(name)}
                   />
                 </div>
@@ -452,7 +452,7 @@ export default function EditProfile() {
               type="submit"
               whileTap={{ scale: 0.97 }}
               disabled={isUpdating}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 font-medium text-white shadow-sm shadow-indigo-200 transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 py-3 font-bold text-stone-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isUpdating && (
                 <Loader2 size={15} className="animate-spin" />
@@ -465,7 +465,7 @@ export default function EditProfile() {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => navigate("/profile")}
-              className="rounded-xl bg-slate-100 px-5 py-2.5 font-medium text-slate-600 transition-colors hover:bg-slate-200"
+              className="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800 px-6 py-3 font-semibold text-stone-700 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700"
             >
               Cancel
             </motion.button>

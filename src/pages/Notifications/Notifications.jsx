@@ -15,7 +15,7 @@ import { useNotifications } from "./hooks/useNotifications";
 const ICONS = {
   solution_added: {
     icon: MessageSquare,
-    color: "text-indigo-500",
+    color: "text-amber-500",
   },
 
   problem_liked: {
@@ -25,7 +25,7 @@ const ICONS = {
 
   solution_upvoted: {
     icon: ArrowUp,
-    color: "text-indigo-500",
+    color: "text-amber-500",
   },
 
   solution_accepted: {
@@ -183,19 +183,19 @@ export default function Notifications() {
   return (
     <>
       <Helmet>
-        <title>Notifications — DevSolve</title>
+        <title>Notifications — DevTackle</title>
       </Helmet>
 
       <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* HEADER */}
         <div className="mb-1 flex items-center justify-between">
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-            <Bell size={20} />
+          <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight text-stone-950 dark:text-white">
+            <Bell size={22} className="text-amber-500" />
 
             Notifications
 
             {unreadCount > 0 && (
-              <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-xs font-medium text-white">
+              <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
                 {unreadCount}
               </span>
             )}
@@ -206,7 +206,7 @@ export default function Notifications() {
               whileTap={{ scale: 0.95 }}
               onClick={() => markAllAsRead()}
               disabled={isMarkingAllAsRead}
-              className="text-sm font-medium text-indigo-600 hover:text-indigo-700 disabled:opacity-50"
+              className="text-sm font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 disabled:opacity-50"
             >
               {isMarkingAllAsRead
                 ? "Marking..."
@@ -215,7 +215,7 @@ export default function Notifications() {
           )}
         </div>
 
-        <p className="mb-6 text-sm text-slate-500">
+        <p className="mb-6 text-sm text-stone-500 dark:text-slate-400">
           {unreadCount} unread
         </p>
 
@@ -225,7 +225,7 @@ export default function Notifications() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-20 animate-pulse rounded-xl bg-white"
+                className="h-20 animate-pulse rounded-2xl bg-stone-200 dark:bg-slate-800"
               />
             ))}
           </div>
@@ -233,8 +233,8 @@ export default function Notifications() {
 
         {/* ERROR */}
         {isError && (
-          <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-center">
-            <p className="font-medium text-rose-700">
+          <div className="rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 p-6 text-center">
+            <p className="font-medium text-rose-600 dark:text-rose-400">
               Failed to load notifications.
             </p>
           </div>
@@ -244,17 +244,17 @@ export default function Notifications() {
         {!isLoading &&
           !isError &&
           notifications.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+            <div className="rounded-3xl border border-dashed border-stone-300 dark:border-slate-800 bg-white/95 dark:bg-[#0f1420]/95 p-12 text-center">
               <Inbox
                 size={40}
-                className="mx-auto text-slate-300"
+                className="mx-auto text-stone-300 dark:text-slate-600"
               />
 
-              <h2 className="mt-4 text-lg font-bold text-slate-900">
+              <h2 className="mt-4 text-lg font-bold text-stone-950 dark:text-white">
                 No notifications yet
               </h2>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-stone-500 dark:text-slate-400">
                 You'll see activity related to your
                 problems and solutions here.
               </p>
@@ -280,7 +280,7 @@ export default function Notifications() {
                 key={group}
                 className="mb-6"
               >
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
                   {group}
                 </p>
 
@@ -323,10 +323,10 @@ export default function Notifications() {
                                 notification
                               )
                             }
-                            className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                            className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
                               !notification.isRead
-                                ? "border-indigo-100 bg-indigo-50/60 hover:bg-indigo-50"
-                                : "border-slate-200/70 bg-white hover:bg-slate-50"
+                                ? "border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/15"
+                                : "border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 hover:bg-stone-50 dark:hover:bg-slate-800/60"
                             }`}
                           >
                             <span
@@ -336,20 +336,20 @@ export default function Notifications() {
                             </span>
 
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm text-slate-800">
-                                <span className="font-medium">
+                              <p className="text-sm text-stone-800 dark:text-slate-200">
+                                <span className="font-semibold text-stone-950 dark:text-white">
                                   {message.who}
                                 </span>{" "}
                                 {message.text}
                               </p>
 
-                              <p className="truncate text-sm text-indigo-600">
+                              <p className="truncate text-sm font-semibold text-amber-600 dark:text-amber-400">
                                 {getNotificationDetail(
                                   notification
                                 )}
                               </p>
 
-                              <p className="mt-0.5 text-xs text-slate-400">
+                              <p className="mt-0.5 text-xs text-stone-400 dark:text-slate-500">
                                 {getTimeAgo(
                                   notification.createdAt
                                 )}
@@ -357,7 +357,7 @@ export default function Notifications() {
                             </div>
 
                             {!notification.isRead && (
-                              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500" />
+                              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500 shadow-sm shadow-amber-500/50" />
                             )}
                           </motion.button>
                         );

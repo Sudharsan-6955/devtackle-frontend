@@ -89,57 +89,57 @@ export default function CreateProblem() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 py-10">
+    <main className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] text-stone-900 dark:text-slate-100 py-10 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold text-slate-900 mb-3">Create a Problem</h1>
-        <p className="text-sm text-slate-500 mb-6">Describe your challenge clearly to get the best solutions from the community.</p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-stone-950 dark:text-white mb-2">Create a Problem</h1>
+        <p className="text-sm text-stone-500 dark:text-slate-400 mb-8">Describe your challenge clearly to get the best solutions from the community.</p>
 
         <div className="grid gap-8 xl:grid-cols-[1fr_360px]">
           {/* Left form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="rounded-xl bg-white border border-slate-200 p-5">
+            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1420]/95 border border-stone-200/80 dark:border-slate-800/80 p-6 shadow-sm">
               <label className="block">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-semibold text-slate-700">Problem Title *</span>
-                  <span className="text-xs text-slate-400">0/150 — Be specific and concise</span>
+                  <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Problem Title *</span>
+                  <span className="text-xs text-stone-400 dark:text-slate-500">0/150 — Be specific and concise</span>
                 </div>
                 <input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. React Query cache not invalidating after mutation"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none"
+                  className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-4 py-3 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                 />
-                {errors.title && <p className="mt-2 text-xs text-rose-600">{errors.title}</p>}
+                {errors.title && <p className="mt-2 text-xs text-rose-500">{errors.title}</p>}
               </label>
             </div>
 
-            <div className="rounded-xl bg-white border border-slate-200 p-5">
+            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1420]/95 border border-stone-200/80 dark:border-slate-800/80 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-slate-700">Description *</span>
-                <div className="text-sm text-slate-400">0/5,000 — Markdown supported</div>
+                <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Description *</span>
+                <div className="text-sm text-stone-400 dark:text-slate-500">0/5,000 — Markdown supported</div>
               </div>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={`Describe your problem:\n\n• What are you trying to do?\n• What have you tried?\n• What error are you seeing?\n• Include relevant code snippets`}
                 rows={10}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800 outline-none"
+                className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 p-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 font-mono"
               />
-              {errors.description && <p className="mt-2 text-xs text-rose-600">{errors.description}</p>}
+              {errors.description && <p className="mt-2 text-xs text-rose-500">{errors.description}</p>}
             </div>
 
             <div className="flex items-center gap-3">
               <button
                 type="submit"
                 disabled={isPending}
-                className="flex-1 h-12 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold disabled:opacity-60"
+                className="flex-1 h-12 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/25 transition hover:scale-[1.01] active:scale-[0.98] disabled:opacity-60"
               >
                 {isPending ? "Posting..." : "Post Problem"}
               </button>
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="h-12 rounded-xl bg-slate-100 text-slate-700 px-6"
+                className="h-12 rounded-2xl bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-300 px-6 font-semibold transition hover:bg-stone-200 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
@@ -148,20 +148,21 @@ export default function CreateProblem() {
 
           {/* Right sidebar */}
           <aside className="space-y-6">
-            <div className="rounded-xl bg-white border border-slate-200 p-4">
+            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1420]/95 border border-stone-200/80 dark:border-slate-800/80 p-5 shadow-sm">
               <label className="block">
-                <span className="text-sm font-semibold text-slate-700">Category *</span>
+                <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Category *</span>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none"
+                  className="mt-2 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-4 py-3 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                 >
-                  <option value="">Select category</option>
+                  <option value="" className="bg-white dark:bg-slate-900">Select category</option>
 
                   {CATEGORIES.map((category) => (
                     <option
                       key={category.value}
                       value={category.value}
+                      className="bg-white dark:bg-slate-900"
                     >
                       {category.label}
                     </option>
@@ -170,13 +171,13 @@ export default function CreateProblem() {
               </label>
             </div>
 
-            <div className="rounded-xl bg-white border border-slate-200 p-4">
-              <span className="text-sm font-semibold text-slate-700">Tags</span>
+            <div className="rounded-3xl bg-white/95 dark:bg-[#0f1420]/95 border border-stone-200/80 dark:border-slate-800/80 p-5 shadow-sm">
+              <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Tags</span>
               <div className="mt-3 flex items-center gap-2 flex-wrap">
                 {tags.map((t) => (
-                  <span key={t} className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-sm text-indigo-700">
+                  <span key={t} className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
                     #{t}
-                    <button onClick={() => removeTag(t)} className="text-xs text-indigo-500">×</button>
+                    <button onClick={() => removeTag(t)} className="text-xs text-amber-500 hover:text-amber-700">×</button>
                   </span>
                 ))}
               </div>
@@ -185,16 +186,16 @@ export default function CreateProblem() {
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   placeholder="Add tag..."
-                  className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none"
+                  className="flex-1 rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-3 py-2 text-sm text-stone-900 dark:text-slate-100 outline-none transition focus:border-amber-500"
                 />
-                <button type="button" onClick={addTag} className="rounded-full bg-indigo-600 text-white px-3">+</button>
+                <button type="button" onClick={addTag} className="rounded-2xl bg-amber-500 text-stone-950 font-bold px-4 py-2 hover:bg-amber-400">+</button>
               </div>
-              <p className="mt-2 text-xs text-slate-400">{tags.length}/5 tags</p>
+              <p className="mt-2 text-xs text-stone-400 dark:text-slate-500">{tags.length}/5 tags</p>
             </div>
 
-            <div className="rounded-xl bg-yellow-50 border border-yellow-200 p-4">
-              <h3 className="text-sm font-semibold text-amber-700">Tips for a great post</h3>
-              <ul className="mt-2 text-sm text-amber-800 list-disc list-inside space-y-1">
+            <div className="rounded-3xl bg-amber-500/10 border border-amber-500/20 p-5">
+              <h3 className="text-sm font-bold text-amber-700 dark:text-amber-400">Tips for a great post</h3>
+              <ul className="mt-2 text-sm text-stone-700 dark:text-slate-300 list-disc list-inside space-y-1">
                 <li>Be specific about the problem</li>
                 <li>Include exact error messages</li>
                 <li>Show what you've already tried</li>
@@ -203,7 +204,7 @@ export default function CreateProblem() {
             </div>
           </aside>
         </div>
-      </div >
-    </main >
+      </div>
+    </main>
   );
 }

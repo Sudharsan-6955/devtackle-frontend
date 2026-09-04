@@ -6,7 +6,7 @@ const MainLayout = () => {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-slate-50 py-">
+      <main className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] text-stone-900 dark:text-slate-100 transition-colors duration-300">
         <Outlet />
       </main>
     </>

@@ -7,6 +7,7 @@ import "./index.css";
 import "./App.css";
 
 import { AuthProvider } from "./context/AuthProvider";
+import { ThemeProvider } from "./context/ThemeProvider";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -21,12 +22,14 @@ const queryClient = new QueryClient({
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <QueryClientProvider client={queryClient}>
-    <AuthProvider>
-      <Toaster position="top-right" />
-      <App />
-      {import.meta.env.DEV && (
-        <ReactQueryDevtools initialIsOpen={false} />
-      )}
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Toaster position="top-right" />
+        <App />
+        {import.meta.env.DEV && (
+          <ReactQueryDevtools initialIsOpen={false} />
+        )}
+      </AuthProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );

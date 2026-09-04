@@ -60,14 +60,22 @@ api.interceptors.response.use(
 
     const requestUrl = originalRequest.url || "";
 
+    const isAuthEndpoint =
+      requestUrl.includes("/auth/login") ||
+      requestUrl.includes("/auth/register") ||
+      requestUrl.includes("/auth/refresh") ||
+      requestUrl.includes("/auth/forgotpassword") ||
+      requestUrl.includes("/auth/verify-email") ||
+      requestUrl.includes("/auth/logout");
+
     // Do not refresh for:
     // - non-401 errors
     // - already retried requests
-    // - refresh request itself
+    // - auth endpoints (login, register, etc.)
     if (
       error.response?.status !== 401 ||
       originalRequest._retry ||
-      requestUrl.includes("/auth/refresh")
+      isAuthEndpoint
     ) {
       return Promise.reject(error);
     }
@@ -131,11 +139,6 @@ api.interceptors.response.use(
 
       // Clear invalid/expired token
       clearToken();
-
-      // Redirect user to login
-      if (window.location.pathname !== "/login") {
-        window.location.replace("/login");
-      }
 
       return Promise.reject(refreshError);
     } finally {

@@ -16,6 +16,7 @@ import {
   Bookmark,
   LogOut,
   ExternalLink,
+  Flame,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -87,32 +88,32 @@ const getOptimizedCloudinaryUrl = (
 const getCategoryClasses = (category) => {
   switch (category) {
     case "Frontend":
-      return "bg-indigo-50 text-indigo-600";
+      return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20";
 
     case "Backend":
-      return "bg-emerald-50 text-emerald-600";
+      return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20";
 
     case "Database":
-      return "bg-amber-50 text-amber-600";
+      return "bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/20";
 
     case "DevOps":
-      return "bg-cyan-50 text-cyan-600";
+      return "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20";
 
     case "Mobile":
-      return "bg-violet-50 text-violet-600";
+      return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20";
 
     case "Security":
-      return "bg-rose-50 text-rose-600";
+      return "bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20";
 
     default:
-      return "bg-slate-100 text-slate-600";
+      return "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300";
   }
 };
 
 const getStatusClasses = (status) =>
   status === "solved"
-    ? "bg-emerald-50 text-emerald-600"
-    : "bg-slate-100 text-slate-500";
+    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+    : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-400";
 
 const getActivityIcon = (type) => {
   switch (type) {
@@ -120,48 +121,48 @@ const getActivityIcon = (type) => {
     case "created_problem":
       return {
         icon: Plus,
-        classes: "bg-indigo-50 text-indigo-500",
+        classes: "bg-amber-500/10 text-amber-500",
       };
 
     case "solution_added":
     case "submitted_solution":
       return {
         icon: MessageSquare,
-        classes: "bg-cyan-50 text-cyan-500",
+        classes: "bg-orange-500/10 text-orange-500",
       };
 
     case "solution_accepted":
     case "accepted_solution":
       return {
         icon: CheckCircle2,
-        classes: "bg-emerald-50 text-emerald-500",
+        classes: "bg-emerald-500/10 text-emerald-500",
       };
 
     case "problem_liked":
     case "liked_problem":
       return {
         icon: Heart,
-        classes: "bg-rose-50 text-rose-500",
+        classes: "bg-rose-500/10 text-rose-500",
       };
 
     case "solution_upvoted":
     case "upvoted_solution":
       return {
         icon: ArrowUp,
-        classes: "bg-amber-50 text-amber-500",
+        classes: "bg-amber-500/10 text-amber-500",
       };
 
     case "bookmark_added":
     case "bookmarked_problem":
       return {
         icon: Bookmark,
-        classes: "bg-violet-50 text-violet-500",
+        classes: "bg-amber-500/10 text-amber-500",
       };
 
     default:
       return {
         icon: Plus,
-        classes: "bg-slate-100 text-slate-500",
+        classes: "bg-stone-100 dark:bg-slate-800 text-stone-500 dark:text-slate-400",
       };
   }
 };
@@ -204,11 +205,11 @@ const getActivityLabel = (type) => {
 
 function LoadingCard() {
   return (
-    <div className="rounded-xl border border-slate-200/70 bg-white p-5 ">
+    <div className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-5 shadow-sm">
       <div className="animate-pulse space-y-3">
-        <div className="h-4 w-32 rounded bg-slate-200" />
-        <div className="h-4 w-3/4 rounded bg-slate-200" />
-        <div className="h-3 w-24 rounded bg-slate-100" />
+        <div className="h-4 w-32 rounded bg-stone-200 dark:bg-slate-800" />
+        <div className="h-4 w-3/4 rounded bg-stone-200 dark:bg-slate-800" />
+        <div className="h-3 w-24 rounded bg-stone-100 dark:bg-slate-800/60" />
       </div>
     </div>
   );
@@ -220,12 +221,12 @@ function LoadingCard() {
 
 function EmptyState({ title, description }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-200 bg-white p-10 text-center">
-      <p className="text-sm font-medium text-slate-700">
+    <div className="rounded-2xl border border-dashed border-stone-300 dark:border-slate-800 bg-white/95 dark:bg-[#0f1420]/95 p-10 text-center">
+      <p className="text-sm font-semibold text-stone-900 dark:text-white">
         {title}
       </p>
 
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-stone-500 dark:text-slate-400">
         {description}
       </p>
     </div>
@@ -275,7 +276,7 @@ function ProblemCard({ problem, index }) {
           }
       }
       whileHover={{ y: -2 }}
-      className="rounded-xl border border-slate-200/70 bg-white p-4 transition-shadow hover:shadow-md"
+      className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="mb-2 flex items-center gap-2">
         {problem.category && (
@@ -302,29 +303,29 @@ function ProblemCard({ problem, index }) {
       {problemId ? (
         <Link
           to={`/problems/${problemId}`}
-          className="text-sm font-medium text-indigo-700 hover:underline"
+          className="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
         >
           {problem.title}
         </Link>
       ) : (
-        <p className="text-sm font-medium text-slate-800">
+        <p className="text-sm font-semibold text-stone-900 dark:text-white">
           {problem.title}
         </p>
       )}
 
       <div className="mt-2 flex items-center justify-between">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-stone-400 dark:text-slate-500">
           {formatTimeAgo(problem.createdAt)}
         </p>
 
-        <div className="flex items-center gap-3 text-xs text-slate-400">
+        <div className="flex items-center gap-3 text-xs text-stone-400 dark:text-slate-500">
           <span className="flex items-center gap-1">
-            <Heart size={12} />
+            <Heart size={12} className="text-rose-500" />
             {problem.likes ?? problem.voteCount ?? 0}
           </span>
 
           <span className="flex items-center gap-1">
-            <MessageSquare size={12} />
+            <MessageSquare size={12} className="text-amber-500" />
             {problem.solutionCount ?? problem.comments ?? 0}
           </span>
         </div>
@@ -378,23 +379,23 @@ function SolutionCard({ solution, index }) {
             delay: Math.min(index * 0.05, 0.2),
           }
       }
-      className="rounded-xl border border-slate-200/70 bg-white p-4"
+      className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm"
     >
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-stone-400 dark:text-slate-500">
           {formatTimeAgo(solution.createdAt)}
         </p>
 
         <div className="flex items-center gap-3">
           {solution.isAccepted && (
-            <span className="flex items-center gap-1 text-xs font-medium text-emerald-600">
+            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 size={13} />
               Accepted
             </span>
           )}
 
-          <span className="flex items-center gap-1 text-xs text-slate-400">
-            <ArrowUp size={12} />
+          <span className="flex items-center gap-1 text-xs text-stone-400 dark:text-slate-500">
+            <ArrowUp size={12} className="text-amber-500" />
             {solution.voteCount ?? solution.upvotes ?? 0}
           </span>
         </div>
@@ -403,13 +404,13 @@ function SolutionCard({ solution, index }) {
       {problemId ? (
         <Link
           to={`/problems/${problemId}`}
-          className="mb-2 block text-xs font-medium text-indigo-600 hover:underline"
+          className="mb-2 block text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
         >
           View problem
         </Link>
       ) : null}
 
-      <p className="line-clamp-3 text-sm leading-relaxed text-slate-700">
+      <p className="line-clamp-3 text-sm leading-relaxed text-stone-700 dark:text-slate-300">
         {solution.content}
       </p>
     </motion.div>
@@ -459,12 +460,12 @@ function ActivityItem({ activity, index }) {
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-slate-800">
+        <p className="text-sm font-semibold text-stone-900 dark:text-white">
           {activityLabel}
         </p>
 
         {activity.detail && (
-          <p className="truncate text-xs text-slate-500">
+          <p className="truncate text-xs text-stone-500 dark:text-slate-400">
             {activity.detail}
           </p>
         )}
@@ -472,14 +473,14 @@ function ActivityItem({ activity, index }) {
         {activity.problem?.title && problemId && (
           <Link
             to={`/problems/${problemId}`}
-            className="truncate text-xs text-indigo-600 hover:underline"
+            className="truncate text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
           >
             {activity.problem.title}
           </Link>
         )}
       </div>
 
-      <p className="ml-auto shrink-0 text-xs text-slate-400">
+      <p className="ml-auto shrink-0 text-xs text-stone-400 dark:text-slate-500">
         {formatTimeAgo(activity.createdAt)}
       </p>
     </motion.div>
@@ -524,6 +525,7 @@ export default function Profile() {
     isLoadingMoreBookmarks,
     hasMoreBookmarks,
     loadMoreBookmarks,
+    prefetchTab,
   } = useProfile(tab);
 
   const handleLogout = async () => {
@@ -543,27 +545,27 @@ export default function Profile() {
     return (
       <>
         <Helmet>
-          <title>Profile — DevSolve</title>
+          <title>Profile — DevTackle</title>
         </Helmet>
 
-        <div className="mx-auto max-w-3xl space-y-4">
-          <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
-            <div className="h-24 animate-pulse bg-slate-200 sm:h-28" />
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-4">
+          <div className="overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 shadow-sm">
+            <div className="h-28 animate-pulse bg-stone-200 dark:bg-slate-800 sm:h-36" />
 
-            <div className="space-y-4 px-6 pb-6">
-              <div className="-mt-8 h-16 w-16 animate-pulse rounded-2xl bg-slate-300" />
+            <div className="space-y-4 px-6 pb-6 sm:px-8 sm:pb-8">
+              <div className="-mt-10 h-20 w-20 animate-pulse rounded-2xl bg-stone-300 dark:bg-slate-700" />
 
-              <div className="h-5 w-40 animate-pulse rounded bg-slate-200" />
+              <div className="h-6 w-48 animate-pulse rounded-xl bg-stone-200 dark:bg-slate-800" />
 
-              <div className="h-4 w-28 animate-pulse rounded bg-slate-100" />
+              <div className="h-4 w-32 animate-pulse rounded-xl bg-stone-100 dark:bg-slate-800/60" />
 
-              <div className="h-4 w-3/4 animate-pulse rounded bg-slate-100" />
+              <div className="h-4 w-3/4 animate-pulse rounded-xl bg-stone-100 dark:bg-slate-800/60" />
 
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
                 {Array.from({ length: 6 }, (_, index) => (
                   <div
                     key={index}
-                    className="h-14 animate-pulse rounded-xl bg-slate-100"
+                    className="h-16 animate-pulse rounded-2xl bg-stone-100 dark:bg-slate-800/60"
                   />
                 ))}
               </div>
@@ -585,17 +587,17 @@ export default function Profile() {
     return (
       <>
         <Helmet>
-          <title>Profile — DevSolve</title>
+          <title>Profile — DevTackle</title>
         </Helmet>
 
-        <div className="mx-auto max-w-3xl py-20 text-center">
-          <p className="text-sm text-slate-500">
+        <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 lg:px-8">
+          <p className="text-sm text-stone-500 dark:text-slate-400">
             Unable to load your profile.
           </p>
 
           <Link
             to="/"
-            className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline"
+            className="mt-3 inline-block text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
           >
             Go home
           </Link>
@@ -646,8 +648,8 @@ export default function Profile() {
   const optimizedAvatarUrl = avatarUrl
     ? getOptimizedCloudinaryUrl(
       avatarUrl,
-      84,
-      84
+      128,
+      128
     )
     : null;
 
@@ -659,94 +661,100 @@ export default function Profile() {
   return (
     <>
       <Helmet>
-        <title>{profileName} — DevSolve</title>
+        <title>{profileName} — DevTackle</title>
       </Helmet>
 
-      <div className="mx-auto max-w-3xl mt-4">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* ========================================
             PROFILE HEADER
         ======================================== */}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
-          {/* Cover */}
+        <div className="overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 shadow-sm">
+          {/* Ambient High-Tech Cover */}
+          <div className="relative h-36 sm:h-44 w-full overflow-hidden bg-gradient-to-br from-stone-900 via-[#131826] to-[#0c101c] border-b border-stone-200/50 dark:border-slate-800/80">
+            {/* Ambient Lighting Orbs */}
+            <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-amber-500/25 blur-3xl" />
+            <div className="absolute left-1/3 -bottom-12 h-44 w-44 rounded-full bg-orange-500/20 blur-3xl" />
+            <div className="absolute -left-10 top-2 h-40 w-40 rounded-full bg-emerald-500/15 blur-3xl" />
+            {/* Subtle Tech Grid Texture */}
+            <div className="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px] opacity-15" />
+            {/* Top Amber Edge Highlight */}
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
+          </div>
 
-          <div className="h-24 bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-400 sm:h-28" />
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8">
+            {/* Avatar + Actions Row */}
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 -mt-12 sm:-mt-16">
+              {/* Avatar with Ring */}
+              <div className="relative inline-block">
+                {optimizedAvatarUrl ? (
+                  <img
+                    src={optimizedAvatarUrl}
+                    alt={profile.name || profile.username}
+                    width={112}
+                    height={112}
+                    loading="eager"
+                    decoding="async"
+                    className="h-24 w-24 sm:h-28 sm:w-28 rounded-3xl border-4 border-white dark:border-[#0f1420] object-cover shadow-xl shadow-stone-950/20 ring-2 ring-amber-500/30 transition-transform duration-300 hover:scale-105"
+                  />
+                ) : (
+                  <div className="grid h-24 w-24 sm:h-28 sm:w-28 place-items-center rounded-3xl border-4 border-white dark:border-[#0f1420] bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 text-2xl sm:text-3xl font-black text-stone-950 shadow-xl ring-2 ring-amber-500/30">
+                    {getInitials(profile.name)}
+                  </div>
+                )}
+              </div>
 
-          <div className="px-6 pb-6">
-            {/* Avatar + Actions */}
-
-            <div className="-mt-8 flex items-start justify-between">
-              {optimizedAvatarUrl ? (
-                <img
-                  src={optimizedAvatarUrl}
-                  alt={profile.name || profile.username}
-                  width={64}
-                  height={64}
-                  loading="eager"
-                  decoding="async"
-                  className="h-16 w-16 rounded-2xl border-4 border-white object-cover shadow-sm"
-                />
-              ) : (
-                <div className="grid h-16 w-16 place-items-center rounded-2xl border-4 border-white bg-gradient-to-br from-indigo-500 to-violet-500 text-lg font-semibold text-white shadow-sm">
-                  {getInitials(profile.name)}
-                </div>
-              )}
-
-              <div className="mt-10 flex items-center gap-2 sm:gap-3">
-                <motion.div
-                  whileTap={{ scale: 0.95 }}
-                >
+              {/* Action Buttons: Edit Profile + Logout */}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}>
                   <Link
                     to="/profile/edit"
-                    className="flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 sm:px-4"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 sm:px-5 py-2.5 text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all duration-200"
                   >
-                    <Pencil size={13} />
-
-                    <span className="hidden sm:inline">
-                      Edit Profile
-                    </span>
-
-                    <span className="sm:hidden">
-                      Edit
-                    </span>
+                    <Pencil size={15} />
+                    <span>Edit Profile</span>
                   </Link>
                 </motion.div>
 
                 <motion.button
                   type="button"
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={handleLogout}
                   aria-label="Log out of your account"
-                  className="flex items-center gap-1.5 rounded-full border border-rose-100 px-3 py-1.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 sm:px-4"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/25 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-600 dark:text-rose-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm"
                 >
-                  <LogOut size={13} />
-
-                  <span className="hidden sm:inline">
-                    Logout
-                  </span>
+                  <LogOut size={15} />
+                  <span>Logout</span>
                 </motion.button>
               </div>
             </div>
 
             {/* User Information */}
+            <div className="mt-4 sm:mt-5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-950 dark:text-white">
+                  {profile.name || "Unnamed User"}
+                </h1>
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
+                  Developer
+                </span>
+              </div>
 
-            <h1 className="mt-3 text-xl font-semibold text-slate-900">
-              {profile.name || "Unnamed User"}
-            </h1>
-
-            <p className="text-sm text-slate-400">
-              @{profile.username}
-            </p>
-
-            {profile.bio && (
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-600">
-                {profile.bio}
+              <p className="mt-0.5 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                @{profile.username}
               </p>
-            )}
+
+              {profile.bio && (
+                <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600 dark:text-slate-300">
+                  {profile.bio}
+                </p>
+              )}
+            </div>
 
             {/* Links */}
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-500 dark:text-slate-400">
               {profile.website && (
                 <a
                   href={
@@ -756,7 +764,7 @@ export default function Profile() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 hover:text-indigo-600"
+                  className="flex items-center gap-1.5 hover:text-amber-500 dark:hover:text-amber-400"
                 >
                   <Globe size={14} />
                   Website
@@ -773,7 +781,7 @@ export default function Profile() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 hover:text-indigo-600"
+                  className="flex items-center gap-1.5 hover:text-amber-500 dark:hover:text-amber-400"
                 >
                   <Code2 size={14} />
                   GitHub
@@ -790,7 +798,7 @@ export default function Profile() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 hover:text-indigo-600"
+                  className="flex items-center gap-1.5 hover:text-amber-500 dark:hover:text-amber-400"
                 >
                   <Briefcase size={14} />
                   LinkedIn
@@ -812,45 +820,74 @@ export default function Profile() {
               {statsData.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl bg-slate-50 py-2.5 text-center"
+                  className="rounded-2xl bg-stone-50/80 dark:bg-slate-900/80 py-2.5 text-center"
                 >
-                  <p className="text-base font-semibold text-slate-900">
+                  <p className="text-base font-extrabold text-stone-950 dark:text-white">
                     {stat.value}
                   </p>
 
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-stone-500 dark:text-slate-400">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* Acceptance Rate */}
+            {/* Highlights: Streak & Acceptance Rate */}
 
-            {stats && (
-              <div className="mt-4 flex items-center justify-between rounded-xl bg-indigo-50/60 px-4 py-3">
-                <div>
-                  <p className="text-xs font-medium text-indigo-700">
-                    Solution Acceptance Rate
-                  </p>
-
-                  <p className="mt-0.5 text-xs text-indigo-500">
-                    Based on your submitted solutions
-                  </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {/* Daily Streak Highlight */}
+              <div className="flex items-center justify-between rounded-2xl border border-amber-500/20 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent px-4 py-3">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-stone-950 font-extrabold shadow-sm">
+                    <Flame size={20} className="fill-stone-950" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-stone-900 dark:text-white">
+                      Daily Streak
+                    </p>
+                    <p className="mt-0.5 text-xs text-amber-600 dark:text-amber-400">
+                      Best: {profile?.streak?.longestStreak || stats?.longestStreak || 0} days
+                    </p>
+                  </div>
                 </div>
 
-                <p className="text-lg font-semibold text-indigo-700">
-                  {stats.acceptanceRate ?? 0}%
+                <p className="text-lg font-extrabold text-amber-600 dark:text-amber-400">
+                  {profile?.streak?.currentStreak || stats?.currentStreak || 0}d 🔥
                 </p>
               </div>
-            )}
+
+              {/* Acceptance Rate */}
+              {stats ? (
+                <div className="flex items-center justify-between rounded-2xl border border-amber-500/20 bg-amber-500/10 dark:bg-amber-500/10 px-4 py-3">
+                  <div>
+                    <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
+                      Solution Acceptance Rate
+                    </p>
+                    <p className="mt-0.5 text-xs text-amber-600/80 dark:text-amber-400/80">
+                      Based on submitted solutions
+                    </p>
+                  </div>
+
+                  <p className="text-lg font-bold text-amber-600 dark:text-amber-400">
+                    {stats.acceptanceRate ?? 0}%
+                  </p>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between rounded-2xl border border-stone-200/60 dark:border-slate-800/60 bg-stone-50/50 dark:bg-slate-900/50 px-4 py-3">
+                  <p className="text-xs text-stone-500 dark:text-slate-400">
+                    Keep contributing solutions to build your acceptance rating.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* ========================================
               TABS
           ======================================== */}
 
-          <div className="relative flex gap-1 overflow-x-auto border-t border-slate-100 px-6">
+          <div className="relative flex gap-1 overflow-x-auto border-t border-stone-200/80 dark:border-slate-800/80 px-6">
             {TABS.map((tabName) => {
               const isActive = tab === tabName;
 
@@ -859,9 +896,10 @@ export default function Profile() {
                   key={tabName}
                   type="button"
                   onClick={() => setTab(tabName)}
-                  className={`relative shrink-0 px-3 py-3 text-sm font-medium transition-colors ${isActive
-                      ? "text-slate-900"
-                      : "text-slate-400 hover:text-slate-600"
+                  onMouseEnter={() => prefetchTab(tabName)}
+                  className={`relative shrink-0 px-3 py-3 text-sm font-semibold transition-colors ${isActive
+                      ? "text-stone-950 dark:text-white"
+                      : "text-stone-400 dark:text-slate-500 hover:text-stone-600 dark:hover:text-slate-300"
                     }`}
                 >
                   {tabName}
@@ -869,7 +907,7 @@ export default function Profile() {
                   {isActive && (
                     <motion.span
                       layoutId="profile-tab-indicator"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-indigo-600"
+                      className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-amber-500"
                       transition={{
                         type: "spring",
                         stiffness: 500,
@@ -940,7 +978,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreProblems
                             }
-                            className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreProblems
                               ? "Loading..."
@@ -951,7 +989,7 @@ export default function Profile() {
 
                       {!hasMoreProblems &&
                         problems.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-slate-400">
+                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
                             You&apos;ve reached the end
                             of your problems.
                           </p>
@@ -998,7 +1036,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreSolutions
                             }
-                            className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreSolutions
                               ? "Loading..."
@@ -1009,7 +1047,7 @@ export default function Profile() {
 
                       {!hasMoreSolutions &&
                         solutions.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-slate-400">
+                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
                             You&apos;ve reached the end
                             of your solutions.
                           </p>
@@ -1062,7 +1100,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreBookmarks
                             }
-                            className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreBookmarks
                               ? "Loading..."
@@ -1073,7 +1111,7 @@ export default function Profile() {
 
                       {!hasMoreBookmarks &&
                         bookmarks.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-slate-400">
+                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
                             You&apos;ve reached the end
                             of your bookmarks.
                           </p>
@@ -1098,7 +1136,7 @@ export default function Profile() {
                     <LoadingCard />
                   ) : activity.length > 0 ? (
                     <>
-                      <div className="space-y-4 rounded-xl border border-slate-200/70 bg-white p-4">
+                      <div className="space-y-4 rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm">
                         {activity.map((item, index) => (
                           <ActivityItem
                             key={
@@ -1122,7 +1160,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreActivity
                             }
-                            className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreActivity
                               ? "Loading..."
@@ -1133,7 +1171,7 @@ export default function Profile() {
 
                       {!hasMoreActivity &&
                         activity.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-slate-400">
+                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
                             You&apos;ve reached the end
                             of your activity.
                           </p>

@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 import {
   FileText,
   MessageSquare,
@@ -13,12 +14,16 @@ import {
   Heart,
   CheckCircle2,
   ArrowUp,
+  Flame,
+  Zap,
+  Sparkles,
 } from "lucide-react";
 
 import { useAuth } from "../../context/useAuth";
 import { useProfile } from "../Profile/hooks/useProfile";
 import { useRecentActivity } from "../Profile/hooks/useRecentActivity";
 import { useNotifications } from "../Notifications/hooks/useNotifications";
+import { getMyStreakApi } from "../../api/user.api";
 
 const QUICK_ACTIONS = [
   {
@@ -81,6 +86,24 @@ const formatTimeAgo = (date) => {
   return created.toLocaleDateString();
 };
 
+const getDynamicGreeting = () => {
+  const hour = new Date().getHours();
+  // 🌅 12:00 AM – 11:59 AM: Good morning
+  if (hour < 12) {
+    return { text: "Good morning", emoji: "🌅" };
+  }
+  // ☀️ 12:00 PM – 3:59 PM: Good afternoon
+  if (hour >= 12 && hour < 16) {
+    return { text: "Good afternoon", emoji: "☀️" };
+  }
+  // 🌇 4:00 PM – 6:59 PM: Good evening
+  if (hour >= 16 && hour < 19) {
+    return { text: "Good evening", emoji: "🌇" };
+  }
+  // 🌙 7:00 PM – 11:59 PM: Good night
+  return { text: "Good night", emoji: "🌙" };
+};
+
 const getActivityIcon = (activity) => {
   const type = activity?.type || activity?.action;
 
@@ -89,7 +112,7 @@ const getActivityIcon = (activity) => {
     case "created_problem":
       return {
         icon: Plus,
-        color: "text-indigo-500",
+        color: "text-amber-500",
       };
 
     case "solution_added":
@@ -97,7 +120,7 @@ const getActivityIcon = (activity) => {
     case "solution_submitted":
       return {
         icon: MessageSquare,
-        color: "text-indigo-500",
+        color: "text-orange-500",
       };
 
     case "solution_accepted":
@@ -125,7 +148,7 @@ const getActivityIcon = (activity) => {
     case "bookmarked_problem":
       return {
         icon: Bookmark,
-        color: "text-violet-500",
+        color: "text-amber-500",
       };
 
     default:
@@ -187,7 +210,19 @@ export default function Dashboard() {
   } = useRecentActivity();
 
   const { unreadCount } = useNotifications();
-  //render only activities from the last 3 days, sorted by most recent first, and limit to 10 activities
+
+  const { data: streakResponse } = useQuery({
+    queryKey: ["user-streak"],
+    queryFn: getMyStreakApi,
+    staleTime: 1000 * 60 * 5,
+  });
+
+  const streakData = streakResponse?.data || {
+    currentStreak: user?.streak?.currentStreak || 0,
+    longestStreak: user?.streak?.longestStreak || 0,
+    isActiveToday: false,
+    weekProgress: [],
+  };
 
 
   /*
@@ -201,67 +236,69 @@ export default function Dashboard() {
   const firstName =
     currentUser?.name?.split(" ")[0] || "there";
 
+  const greeting = getDynamicGreeting();
+
   const statsData = [
     {
       icon: FileText,
       value: stats?.problemsPosted ?? 0,
       label: "Problems Posted",
-      tint: "bg-indigo-50 text-indigo-600",
+      tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     },
     {
       icon: MessageSquare,
       value: stats?.solutionsPosted ?? 0,
       label: "Solutions Given",
-      tint: "bg-cyan-50 text-cyan-600",
+      tint: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
     },
     {
       icon: Bookmark,
       value: stats?.bookmarks ?? 0,
       label: "Bookmarks",
-      tint: "bg-amber-50 text-amber-600",
+      tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     },
     {
       icon: Bell,
       value: unreadCount,
       label: "Notifications",
-      tint: "bg-rose-50 text-rose-600",
+      tint: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
     },
   ];
 
   /*
    * ----------------------------------------
-   * LOADING
+   * LOADING (Only if no cached user session)
    * ----------------------------------------
    */
 
-  if (isLoading) {
+  if (isLoading && !currentUser) {
     return (
       <>
         <Helmet>
-          <title>Dashboard — DevSolve</title>
+          <title>Dashboard — DevTackle</title>
         </Helmet>
 
         <div className="mx-auto w-full max-w-7xl space-y-8 overflow-x-hidden px-4 py-2 sm:px-6 sm:py-4 lg:px-8 lg:py-6">
           {/* Greeting skeleton */}
-          <div className="h-48 w-full animate-pulse rounded-[28px] bg-slate-200" />
+          <div className="h-48 w-full animate-pulse rounded-[28px] bg-stone-200 dark:bg-slate-800" />
 
           {/* Stats skeleton */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
-                className="h-36 min-w-0 animate-pulse rounded-3xl bg-slate-200"
+                className="h-36 min-w-0 animate-pulse rounded-3xl bg-stone-200 dark:bg-slate-800"
               />
             ))}
           </div>
 
           {/* Content skeleton */}
           <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <div className="h-72 min-w-0 animate-pulse rounded-3xl bg-slate-200" />
+            <div className="h-72 min-w-0 animate-pulse rounded-3xl bg-stone-200 dark:bg-slate-800" />
 
             <div className="min-w-0 space-y-6">
-              <div className="h-64 animate-pulse rounded-3xl bg-slate-200" />
-              <div className="h-40 animate-pulse rounded-3xl bg-slate-200" />
+              <div className="h-64 animate-pulse rounded-3xl bg-stone-200 dark:bg-slate-800" />
+              <div className="h-40 animate-pulse rounded-3xl bg-stone-200 dark:bg-slate-800" />
             </div>
           </div>
         </div>
@@ -272,7 +309,7 @@ export default function Dashboard() {
   return (
     <>
       <Helmet>
-        <title>Dashboard — DevSolve</title>
+        <title>Dashboard — DevTackle</title>
       </Helmet>
 
       <div className="mx-auto w-full max-w-7xl space-y-8 overflow-x-hidden px-4 py-2 sm:px-6 sm:py-4 lg:px-8 lg:py-6">
@@ -287,21 +324,21 @@ export default function Dashboard() {
             duration: 0.5,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="w-full overflow-hidden rounded-[28px] bg-linear-to-r from-indigo-600 via-violet-600 to-cyan-400 px-5 py-6 text-white shadow-lg shadow-indigo-200/50 sm:px-8 sm:py-8"
+          className="w-full overflow-hidden rounded-[28px] bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-5 py-6 text-stone-950 shadow-lg shadow-amber-500/20 sm:px-8 sm:py-8"
         >
-          <p className="flex items-center gap-1.5 text-sm font-medium text-white/85">
-            Good morning
-            <span>👋</span>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-900/90">
+            {greeting.text}
+            <span>{greeting.emoji}</span>
           </p>
 
-          <h1 className="mt-1 break-words text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-1 break-words text-3xl font-extrabold tracking-tight sm:text-4xl">
             Welcome back, {firstName}
           </h1>
 
-          <p className="mt-2 max-w-2xl break-words text-sm leading-6 text-white/85 sm:text-base">
+          <p className="mt-2 max-w-2xl break-words text-sm leading-6 text-stone-900/80 sm:text-base">
             You have {statsData[3].value} unread notifications and{" "}
             {stats?.solutionsPosted ?? 0} solutions contributed on
-            DevSolve.
+            DevTackle.
           </p>
         </motion.div>
 
@@ -341,7 +378,7 @@ export default function Dashboard() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{ y: -3 }}
-                className="min-w-0 overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+                className="min-w-0 overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm transition-all hover:border-amber-500/40 dark:hover:border-amber-500/30 sm:p-5"
               >
                 <span
                   className={`mb-3 inline-grid h-10 w-10 place-items-center rounded-full ${tint}`}
@@ -349,16 +386,98 @@ export default function Dashboard() {
                   <Icon size={17} />
                 </span>
 
-                <p className="truncate text-2xl font-bold text-slate-950 sm:text-3xl">
+                <p className="truncate text-2xl font-extrabold text-stone-950 dark:text-white sm:text-3xl">
                   {value}
                 </p>
 
-                <p className="mt-1 break-words text-xs font-medium text-slate-500 sm:text-sm">
+                <p className="mt-1 break-words text-xs font-medium text-stone-500 dark:text-slate-400 sm:text-sm">
                   {label}
                 </p>
               </motion.div>
             )
           )}
+        </motion.div>
+
+        {/* ========================================
+            STREAK TRACKER WIDGET
+        ======================================== */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="relative overflow-hidden rounded-[24px] border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent dark:from-amber-500/[0.07] dark:via-transparent dark:to-transparent bg-white/95 dark:bg-[#0f1420]/95 p-5 shadow-sm backdrop-blur-md transition-all hover:border-amber-500/40 sm:p-6"
+        >
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            {/* Left: Flame & Streak count */}
+            <div className="flex items-center gap-4">
+              <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-stone-950 shadow-lg shadow-amber-500/30">
+                <Flame size={28} className="fill-stone-950 animate-pulse" />
+                <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-stone-950 text-[10px] font-extrabold text-amber-400 ring-2 ring-amber-500">
+                  ⚡
+                </span>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xl font-extrabold tracking-tight text-stone-950 dark:text-white sm:text-2xl">
+                    {streakData.currentStreak} Day Streak
+                  </h2>
+                  {streakData.isActiveToday ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/30">
+                      <CheckCircle2 size={12} /> Active Today
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30">
+                      <Zap size={12} /> Keep Active
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-1 text-xs text-stone-500 dark:text-slate-400 sm:text-sm">
+                  {streakData.isActiveToday
+                    ? "Great job! Your streak is safely recorded for today."
+                    : "Post a problem or share a solution today to extend your streak!"}
+                  <span className="ml-2 font-semibold text-amber-600 dark:text-amber-400">
+                    (Best: {streakData.longestStreak} days)
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            {/* Right: 7-Day Rolling Weekly Tracker */}
+            <div className="flex items-center justify-between gap-1.5 sm:gap-2.5 self-center lg:self-auto">
+              {(streakData.weekProgress || []).map((day, idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col items-center gap-1.5 text-center"
+                >
+                  <span className="text-[11px] font-bold text-stone-500 dark:text-slate-400">
+                    {day.dayName}
+                  </span>
+
+                  <div
+                    title={`${day.date}: ${day.isActive ? "Active" : "Inactive"}`}
+                    className={`grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl text-xs font-bold transition-transform hover:scale-110 ${
+                      day.isActive
+                        ? "bg-gradient-to-tr from-amber-500 to-orange-500 text-stone-950 shadow-md shadow-amber-500/30"
+                        : day.isToday
+                        ? "border-2 border-dashed border-amber-500/70 bg-amber-500/10 text-amber-600 dark:text-amber-400 animate-pulse"
+                        : "border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800/60 text-stone-400 dark:text-slate-500"
+                    }`}
+                  >
+                    {day.isActive ? (
+                      <Flame size={16} className="fill-stone-950" />
+                    ) : day.isToday ? (
+                      "⏳"
+                    ) : (
+                      "•"
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         {/* ========================================
@@ -400,9 +519,9 @@ export default function Dashboard() {
                 duration: 0.5,
                 delay: 0.1,
               }}
-              className="min-w-0 overflow-hidden rounded-3xl border border-indigo-100 bg-linear-to-br from-indigo-50 to-cyan-50 p-5"
+              className="min-w-0 overflow-hidden rounded-3xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-amber-500/10 dark:from-[#131926] dark:to-[#171f30] p-5"
             >
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-700">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-700 dark:text-slate-300">
                 <Trophy
                   size={14}
                   className="shrink-0 text-amber-500"
@@ -411,15 +530,15 @@ export default function Dashboard() {
                 Reputation
               </p>
 
-              <p className="mt-1 text-3xl font-bold text-indigo-700">
+              <p className="mt-1 text-3xl font-extrabold text-amber-600 dark:text-amber-400">
                 {stats?.solutionUpvotes ?? 0}
               </p>
 
-              <p className="mb-3 text-sm text-slate-500">
+              <p className="mb-3 text-sm text-stone-500 dark:text-slate-400">
                 Solution upvotes
               </p>
 
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/70">
+              <div className="h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-slate-800">
                 <motion.div
                   initial={{
                     width: 0,
@@ -442,7 +561,7 @@ export default function Dashboard() {
                       1,
                     ],
                   }}
-                  className="h-full rounded-full bg-linear-to-r from-indigo-500 to-cyan-400"
+                  className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500"
                 />
               </div>
             </motion.div>
@@ -470,23 +589,23 @@ export default function Dashboard() {
                   duration: 0.5,
                   delay: 0.15,
                 }}
-                className="min-w-0 overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-5 shadow-sm"
+                className="min-w-0 overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-5 shadow-sm"
               >
-                <p className="text-sm font-semibold text-slate-700">
+                <p className="text-sm font-semibold text-stone-700 dark:text-slate-300">
                   Solution Acceptance
                 </p>
 
                 <div className="mt-3 flex min-w-0 items-end justify-between gap-3">
-                  <p className="text-3xl font-bold text-indigo-700">
+                  <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
                     {stats.acceptanceRate ?? 0}%
                   </p>
 
-                  <p className="shrink-0 text-xs text-slate-400">
+                  <p className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
                     {stats.acceptedSolutions ?? 0} accepted
                   </p>
                 </div>
 
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-slate-800">
                   <motion.div
                     initial={{
                       width: 0,
@@ -500,7 +619,7 @@ export default function Dashboard() {
                     transition={{
                       duration: 0.8,
                     }}
-                    className="h-full rounded-full bg-indigo-500"
+                    className="h-full rounded-full bg-emerald-500"
                   />
                 </div>
               </motion.div>
@@ -527,9 +646,9 @@ export default function Dashboard() {
               transition={{
                 duration: 0.5,
               }}
-              className="min-w-0 overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm sm:p-5"
+              className="min-w-0 overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm sm:p-5"
             >
-              <h2 className="mb-3 text-xl font-bold text-slate-950">
+              <h2 className="mb-3 text-xl font-bold text-stone-950 dark:text-white">
                 Quick Actions
               </h2>
 
@@ -554,8 +673,8 @@ export default function Dashboard() {
                           scale: 0.97,
                         }}
                         className={`my-2 flex w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-2xl px-3 py-3 text-sm font-semibold transition-colors ${primary
-                          ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200 hover:bg-indigo-700"
-                          : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                          ? "bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/25"
+                          : "bg-stone-50 dark:bg-slate-900/80 text-stone-700 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800"
                           }`}
                       >
                         <Icon
@@ -598,19 +717,19 @@ export default function Dashboard() {
             transition={{
               duration: 0.5,
             }}
-            className="order-2 min-w-0 w-full max-w-full overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm sm:p-6 lg:order-1"
+            className="order-2 min-w-0 w-full max-w-full overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm sm:p-6 lg:order-1"
           >
 
             {/* Header */}
 
             <div className="mb-5 flex min-w-0 items-center justify-between gap-3">
-              <h2 className="min-w-0 truncate text-xl font-bold text-slate-950">
+              <h2 className="min-w-0 truncate text-xl font-bold text-stone-950 dark:text-white">
                 Recent Activity
               </h2>
 
               <Link
                 to="/profile"
-                className="shrink-0 text-xs font-medium text-indigo-600 hover:underline"
+                className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
               >
                 View all
               </Link>
@@ -628,14 +747,14 @@ export default function Dashboard() {
                     key={index}
                     className="flex min-w-0 gap-3"
                   >
-                    <div className="h-5 w-5 shrink-0 animate-pulse rounded-full bg-slate-200" />
+                    <div className="h-5 w-5 shrink-0 animate-pulse rounded-full bg-stone-200 dark:bg-slate-800" />
 
                     <div className="min-w-0 flex-1 space-y-2">
-                      <div className="h-4 w-32 max-w-full animate-pulse rounded bg-slate-200" />
+                      <div className="h-4 w-32 max-w-full animate-pulse rounded bg-stone-200 dark:bg-slate-800" />
 
-                      <div className="h-4 w-full max-w-md animate-pulse rounded bg-slate-200" />
+                      <div className="h-4 w-full max-w-md animate-pulse rounded bg-stone-200 dark:bg-slate-800" />
 
-                      <div className="h-3 w-16 animate-pulse rounded bg-slate-100" />
+                      <div className="h-3 w-16 animate-pulse rounded bg-stone-100 dark:bg-slate-800" />
                     </div>
                   </div>
                 ))}
@@ -703,7 +822,7 @@ export default function Dashboard() {
 
                           {/* Action Name */}
 
-                          <p className="min-w-0 break-words text-sm font-medium leading-snug text-slate-700 sm:text-base">
+                          <p className="min-w-0 break-words text-sm font-medium leading-snug text-stone-700 dark:text-slate-300 sm:text-base">
                             {activityLabel}
                           </p>
 
@@ -714,12 +833,12 @@ export default function Dashboard() {
                             problemId ? (
                             <Link
                               to={`/problems/${problemId}`}
-                              className="mt-1 block w-full max-w-full break-words text-sm font-medium leading-5 text-indigo-600 hover:underline sm:text-base"
+                              className="mt-1 block w-full max-w-full break-words text-sm font-medium leading-5 text-amber-600 dark:text-amber-400 hover:underline sm:text-base"
                             >
                               {item.problem.title}
                             </Link>
                           ) : item?.title ? (
-                            <p className="mt-1 w-full max-w-full break-words text-sm leading-5 text-indigo-600 sm:text-base">
+                            <p className="mt-1 w-full max-w-full break-words text-sm leading-5 text-amber-600 dark:text-amber-400 sm:text-base">
                               {item.title}
                             </p>
                           ) : null}
@@ -727,7 +846,7 @@ export default function Dashboard() {
 
                           {/* Time */}
 
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                             {formatTimeAgo(
                               item.createdAt
                             )}
@@ -749,14 +868,14 @@ export default function Dashboard() {
               <div className="py-10 text-center">
                 <MessageSquare
                   size={28}
-                  className="mx-auto text-slate-300"
+                  className="mx-auto text-stone-300 dark:text-slate-600"
                 />
 
-                <p className="mt-2 text-sm font-medium text-slate-600">
+                <p className="mt-2 text-sm font-medium text-stone-600 dark:text-slate-400">
                   No recent activity
                 </p>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                   Your recent actions will appear here.
                 </p>
               </div>

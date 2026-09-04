@@ -18,9 +18,11 @@ import {
 } from "../../../api/user.api";
 
 import { PROFILE_KEYS } from "../../../features/profile/profile.keys";
+import { useAuth } from "../../../context/useAuth";
 
 const PAGE_SIZE = 10;
 const STALE_TIME = 5 * 60 * 1000;
+const GC_TIME = 15 * 60 * 1000;
 
 // ========================================
 // INFINITE QUERY CONFIG
@@ -42,17 +44,19 @@ const getPageParam = ({ pageParam = 1 }) => pageParam;
 
 export const useProfile = (activeTab = "Problems") => {
   const queryClient = useQueryClient();
+  const { user: authUser } = useAuth();
 
   // ========================================
-  // PROFILE
+  // PROFILE (Instant Initial Render from Auth)
   // ========================================
 
   const profileQuery = useQuery({
     queryKey: PROFILE_KEYS.me,
-
     queryFn: getMeApi,
-
+    initialData: authUser ? { success: true, user: authUser } : undefined,
     staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
   });
 
   // ========================================
@@ -61,33 +65,28 @@ export const useProfile = (activeTab = "Problems") => {
 
   const statsQuery = useQuery({
     queryKey: PROFILE_KEYS.stats,
-
     queryFn: getMyStatsApi,
-
     staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
   });
 
   // ========================================
   // ACTIVITY
-  // PROFILE ACTIVITY TAB ONLY
   // ========================================
 
   const activityQuery = useInfiniteQuery({
     queryKey: PROFILE_KEYS.activity,
-
     queryFn: ({ pageParam }) =>
       getMyActivityApi({
         page: getPageParam({ pageParam }),
         limit: PAGE_SIZE,
       }),
-
     initialPageParam: 1,
-
     getNextPageParam,
-
-    enabled: activeTab === "Activity",
-
     staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
   });
 
   // ========================================
@@ -96,20 +95,16 @@ export const useProfile = (activeTab = "Problems") => {
 
   const problemsQuery = useInfiniteQuery({
     queryKey: PROFILE_KEYS.problems,
-
     queryFn: ({ pageParam }) =>
       getMyProblemsApi({
         page: getPageParam({ pageParam }),
         limit: PAGE_SIZE,
       }),
-
     initialPageParam: 1,
-
     getNextPageParam,
-
-    enabled: activeTab === "Problems",
-
     staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
   });
 
   // ========================================
@@ -118,20 +113,16 @@ export const useProfile = (activeTab = "Problems") => {
 
   const solutionsQuery = useInfiniteQuery({
     queryKey: PROFILE_KEYS.solutions,
-
     queryFn: ({ pageParam }) =>
       getMySolutionsApi({
         page: getPageParam({ pageParam }),
         limit: PAGE_SIZE,
       }),
-
     initialPageParam: 1,
-
     getNextPageParam,
-
-    enabled: activeTab === "Solutions",
-
     staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
   });
 
   // ========================================
@@ -140,21 +131,64 @@ export const useProfile = (activeTab = "Problems") => {
 
   const bookmarksQuery = useInfiniteQuery({
     queryKey: PROFILE_KEYS.bookmarks,
-
     queryFn: ({ pageParam }) =>
       getMyBookmarksApi({
         page: getPageParam({ pageParam }),
         limit: PAGE_SIZE,
       }),
-
     initialPageParam: 1,
-
     getNextPageParam,
-
-    enabled: activeTab === "Bookmarks",
-
     staleTime: STALE_TIME,
+    gcTime: GC_TIME,
+    refetchOnWindowFocus: false,
   });
+
+  // ========================================
+  // PREFETCH TAB HELPER
+  // ========================================
+
+  const prefetchTab = (tabName) => {
+    switch (tabName) {
+      case "Problems":
+        queryClient.prefetchInfiniteQuery({
+          queryKey: PROFILE_KEYS.problems,
+          queryFn: ({ pageParam }) =>
+            getMyProblemsApi({ page: getPageParam({ pageParam }), limit: PAGE_SIZE }),
+          initialPageParam: 1,
+          staleTime: STALE_TIME,
+        });
+        break;
+      case "Solutions":
+        queryClient.prefetchInfiniteQuery({
+          queryKey: PROFILE_KEYS.solutions,
+          queryFn: ({ pageParam }) =>
+            getMySolutionsApi({ page: getPageParam({ pageParam }), limit: PAGE_SIZE }),
+          initialPageParam: 1,
+          staleTime: STALE_TIME,
+        });
+        break;
+      case "Bookmarks":
+        queryClient.prefetchInfiniteQuery({
+          queryKey: PROFILE_KEYS.bookmarks,
+          queryFn: ({ pageParam }) =>
+            getMyBookmarksApi({ page: getPageParam({ pageParam }), limit: PAGE_SIZE }),
+          initialPageParam: 1,
+          staleTime: STALE_TIME,
+        });
+        break;
+      case "Activity":
+        queryClient.prefetchInfiniteQuery({
+          queryKey: PROFILE_KEYS.activity,
+          queryFn: ({ pageParam }) =>
+            getMyActivityApi({ page: getPageParam({ pageParam }), limit: PAGE_SIZE }),
+          initialPageParam: 1,
+          staleTime: STALE_TIME,
+        });
+        break;
+      default:
+        break;
+    }
+  };
 
   // ========================================
   // UPDATE PROFILE
@@ -336,16 +370,8 @@ export const useProfile = (activeTab = "Problems") => {
     // ----------------------------------------
 
     isLoading:
-      profileQuery.isLoading ||
-      statsQuery.isLoading ||
-      (activeTab === "Problems" &&
-        problemsQuery.isLoading) ||
-      (activeTab === "Solutions" &&
-        solutionsQuery.isLoading) ||
-      (activeTab === "Bookmarks" &&
-        bookmarksQuery.isLoading) ||
-      (activeTab === "Activity" &&
-        activityQuery.isLoading),
+      (profileQuery.isLoading && !profileQuery.data) ||
+      (statsQuery.isLoading && !statsQuery.data),
 
     isProfileLoading:
       profileQuery.isLoading,
@@ -386,6 +412,12 @@ export const useProfile = (activeTab = "Problems") => {
 
     isBookmarksFetching:
       bookmarksQuery.isFetching,
+
+    // ----------------------------------------
+    // PREFETCHING
+    // ----------------------------------------
+
+    prefetchTab,
 
     // ----------------------------------------
     // MUTATIONS

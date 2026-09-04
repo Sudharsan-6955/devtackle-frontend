@@ -1,5 +1,9 @@
 import { useEffect, useRef } from "react";
 
+// In-memory flag that persists during SPA route navigation
+// Resets naturally when user refreshes the page (F5 / reload)
+let hasHomeAnimatedInSession = false;
+
 const useHomeAnimations = () => {
   const homeRef = useRef(null);
 
@@ -14,12 +18,12 @@ const useHomeAnimations = () => {
 
     if (!animatedElements.length) return;
 
-    // Respect reduced-motion preference.
+    // Respect reduced-motion preference or previous visit in this session
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || hasHomeAnimatedInSession) {
       animatedElements.forEach((element) => {
         element.classList.add("home-visible");
       });
@@ -46,6 +50,8 @@ const useHomeAnimations = () => {
     animatedElements.forEach((element) => {
       observer.observe(element);
     });
+
+    hasHomeAnimatedInSession = true;
 
     return () => {
       observer.disconnect();

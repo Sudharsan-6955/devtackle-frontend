@@ -13,13 +13,13 @@ import { useAuth } from "../../../context/useAuth";
 import { useToggleProblemLike } from "../../../hooks/useToggleProblemLike";
 
 const categoryStyles = {
-  technology: "bg-blue-100 text-blue-700",
-  education: "bg-purple-100 text-purple-700",
-  health: "bg-green-100 text-green-700",
-  career: "bg-orange-100 text-orange-700",
-  environment: "bg-emerald-100 text-emerald-700",
-  social: "bg-pink-100 text-pink-700",
-  other: "bg-slate-100 text-slate-700",
+  technology: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20",
+  education: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20",
+  health: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20",
+  career: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/20",
+  environment: "bg-teal-500/10 text-teal-700 dark:text-teal-400 border border-teal-500/20",
+  social: "bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20",
+  other: "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700",
 };
 
 function BookmarkButton({
@@ -53,7 +53,7 @@ function BookmarkButton({
       type="button"
       onClick={handleToggle}
       disabled={isBookmarking}
-      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition duration-200 hover:scale-105 hover:text-indigo-600 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition duration-200 hover:scale-105 hover:bg-amber-500/10 hover:text-amber-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
       aria-label={
         bookmarked
           ? "Remove bookmark"
@@ -61,11 +61,11 @@ function BookmarkButton({
       }
     >
       <Bookmark
-        size={20}
+        size={19}
         className={
           bookmarked
-            ? "fill-indigo-600 text-indigo-600"
-            : "text-slate-500"
+            ? "fill-amber-500 text-amber-500"
+            : "text-slate-400 hover:text-amber-500"
         }
       />
     </button>
@@ -80,7 +80,7 @@ const ProblemCard = ({ problem }) => {
 
   const categoryClass =
     categoryStyles[problem.category] ||
-    "bg-slate-100 text-slate-700";
+    "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
 
   const handleLike = (e) => {
     e.stopPropagation();
@@ -92,19 +92,19 @@ const ProblemCard = ({ problem }) => {
   };
 
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-      <div className="p-4 sm:p-6">
+    <article className="group relative overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 dark:hover:border-amber-500/30 hover:shadow-[0_20px_45px_-12px_rgba(245,158,11,0.12)]">
+      <div className="p-5 sm:p-6">
         {/* Top section */}
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           {/* Author */}
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3 sm:gap-4">
               <div>
-                <h3 className="text-base font-bold text-slate-900 sm:text-lg">
+                <h3 className="text-base font-bold text-stone-900 dark:text-white sm:text-lg">
                   {problem.author?.name || "Unknown User"}
                 </h3>
 
-                <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500 sm:text-xs">
+                <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-stone-400 dark:text-slate-500 sm:text-xs">
                   <Clock3 size={13} />
 
                   {formatDistanceToNow(
@@ -119,15 +119,15 @@ const ProblemCard = ({ problem }) => {
           </div>
 
           {/* Status + Bookmark */}
-          <div className="flex flex-wrap items-center gap-3 md:justify-end">
+          <div className="flex flex-wrap items-center gap-2 md:justify-end">
             {isSolved ? (
-              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-2 text-xs font-semibold text-emerald-700 sm:px-4">
-                <CheckCircle2 size={14} />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 sm:px-3.5">
+                <CheckCircle2 size={13} className="text-emerald-500" />
                 Solved
               </span>
             ) : (
-              <span className="inline-flex items-center gap-2 rounded-full bg-yellow-100 px-3 py-2 text-xs font-semibold text-yellow-700 sm:px-4">
-                <Clock3 size={14} />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 sm:px-3.5">
+                <Clock3 size={13} className="text-amber-500" />
                 Open
               </span>
             )}
@@ -140,12 +140,12 @@ const ProblemCard = ({ problem }) => {
         </div>
 
         {/* Title */}
-        <h2 className="mt-5 text-lg font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-indigo-600 sm:mt-6 sm:text-xl lg:text-2xl">
+        <h2 className="mt-4 text-lg font-bold leading-snug text-stone-900 dark:text-white transition-colors duration-200 group-hover:text-amber-500 dark:group-hover:text-amber-400 sm:mt-5 sm:text-xl lg:text-2xl">
           {problem.title}
         </h2>
 
         {/* Description */}
-        <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-500 sm:text-base sm:leading-7">
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone-500 dark:text-slate-400 sm:text-base">
           {problem.description}
         </p>
 
@@ -161,7 +161,7 @@ const ProblemCard = ({ problem }) => {
           {problem.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600 transition-colors duration-200 hover:bg-indigo-100 hover:text-indigo-600"
+              className="rounded-full bg-stone-100/90 dark:bg-slate-800/80 px-3 py-1 text-xs font-medium text-stone-600 dark:text-slate-300 transition-colors duration-200 hover:bg-amber-500/10 hover:text-amber-500 dark:hover:text-amber-400"
             >
               #{tag}
             </span>
@@ -169,28 +169,28 @@ const ProblemCard = ({ problem }) => {
         </div>
 
         {/* Divider */}
-        <div className="my-4 border-t border-slate-100" />
+        <div className="my-4 border-t border-stone-100 dark:border-slate-800/80" />
 
         {/* Footer */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Statistics */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 lg:gap-5">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             {/* Like */}
             <button
               type="button"
               onClick={handleLike}
-              className="flex flex-1 items-center cursor-pointer active:scale-[0.97] justify-center gap-2 rounded-xl bg-slate-50 px-3 py-2 transition-colors duration-200 hover:bg-indigo-50 hover:text-indigo-600 sm:flex-initial"
+              className="group/like flex flex-1 items-center cursor-pointer active:scale-[0.97] justify-center gap-2 rounded-xl bg-stone-50 dark:bg-slate-900/90 border border-stone-200/60 dark:border-slate-800 px-3.5 py-2 transition-colors duration-200 hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-500 sm:flex-initial"
             >
               <Heart
                 size={16}
                 className={
                   problem.liked
-                    ? "fill-indigo-600 text-indigo-600"
-                    : "text-indigo-600"
+                    ? "fill-rose-500 text-rose-500"
+                    : "text-slate-400 group-hover/like:text-rose-500"
                 }
               />
 
-              <span className="text-sm font-semibold text-slate-700">
+              <span className={`text-sm font-semibold ${problem.liked ? "text-rose-500" : "text-stone-700 dark:text-slate-300"}`}>
                 {problem.likes ?? 0}
               </span>
             </button>
@@ -199,14 +199,14 @@ const ProblemCard = ({ problem }) => {
             <button
               type="button"
               onClick={handleViewProblem}
-              className="flex flex-1 items-center cursor-pointer justify-center gap-2 rounded-xl active:scale-[0.97] bg-slate-50 px-3 py-2 transition-colors duration-200 hover:bg-indigo-50 hover:text-indigo-600 sm:flex-initial"
+              className="flex flex-1 items-center cursor-pointer justify-center gap-2 rounded-xl active:scale-[0.97] bg-stone-50 dark:bg-slate-900/90 border border-stone-200/60 dark:border-slate-800 px-3.5 py-2 transition-colors duration-200 hover:bg-amber-500/10 hover:border-amber-500/30 hover:text-amber-500 sm:flex-initial"
             >
               <MessageSquare
                 size={16} 
-                className="text-slate-500 "
+                className="text-slate-400 group-hover:text-amber-500"
               />
 
-              <span className="text-sm font-semibold text-slate-700">
+              <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">
                 {problem.solutionCount}
               </span>
             </button>
@@ -216,9 +216,9 @@ const ProblemCard = ({ problem }) => {
           <button
             type="button"
             onClick={handleViewProblem}
-            className="w-full cursor-pointer rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition duration-200 hover:bg-indigo-700 hover:shadow-xl active:scale-[0.98] sm:w-auto sm:px-5 sm:py-2.5"
+            className="w-full cursor-pointer rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-5 py-2.5 text-sm font-bold text-stone-950 shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
           >
-            solution →
+            View Solutions →
           </button>
         </div>
       </div>

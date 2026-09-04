@@ -18,6 +18,9 @@ import { getMeApi } from "../api/user.api";
 import {
   setToken,
   clearToken,
+  getStoredUser,
+  setStoredUser,
+  clearStoredUser,
 } from "../utils/tokenStorage";
 
 import { useQueryClient } from "@tanstack/react-query";
@@ -27,14 +30,14 @@ import { AuthContext } from "./AuthContext";
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
 
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => getStoredUser());
   const [accessToken, setAccessToken] = useState(null);
 
   // Used for login/register operations
   const [loading, setLoading] = useState(false);
 
-  // Used ONLY for the initial session restoration
-  const [authInitializing, setAuthInitializing] = useState(true);
+  // Used ONLY for initial session restoration (starts false if user is cached)
+  const [authInitializing, setAuthInitializing] = useState(() => !getStoredUser());
 
   const hasRestored = useRef(false);
 
@@ -50,6 +53,7 @@ export function AuthProvider({ children }) {
       setAccessToken(res.accessToken);
       setToken(res.accessToken);
       setUser(res.user);
+      setStoredUser(res.user);
 
       return res.user;
     } finally {
@@ -74,6 +78,7 @@ export function AuthProvider({ children }) {
       await logoutApi();
     } finally {
       clearToken();
+      clearStoredUser();
 
       setAccessToken(null);
       setUser(null);
@@ -95,15 +100,22 @@ export function AuthProvider({ children }) {
       try {
         const refresh = await refreshTokenApi();
 
-        // 1. First sync token directly to memory/storage
+        // 1. First sync token directly to memory
         setToken(refresh.accessToken);
         setAccessToken(refresh.accessToken);
 
-        // 2. Fetch user data (Axios now has token)
-        const me = await getMeApi();
-        setUser(me.user);
+        // 2. Direct user sync without redundant network roundtrip
+        if (refresh.user) {
+          setUser(refresh.user);
+          setStoredUser(refresh.user);
+        } else {
+          const me = await getMeApi();
+          setUser(me.user);
+          setStoredUser(me.user);
+        }
       } catch {
         clearToken();
+        clearStoredUser();
         setAccessToken(null);
         setUser(null);
       } finally {

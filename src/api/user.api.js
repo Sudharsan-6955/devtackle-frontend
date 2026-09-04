@@ -21,6 +21,16 @@ export const getMyStatsApi = async () => {
 };
 
 // ========================================
+// GET CURRENT USER STREAK SUMMARY
+// ========================================
+
+export const getMyStreakApi = async () => {
+  const response = await api.get("/users/me/streak");
+
+  return response.data;
+};
+
+// ========================================
 // GET CURRENT USER ACTIVITY
 // ========================================
 
