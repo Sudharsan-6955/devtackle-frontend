@@ -1,5 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
+import toast from "react-hot-toast";
 import {
   Bookmark,
   CheckCircle2,
@@ -28,6 +29,7 @@ function BookmarkButton({
 }) {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const {
     toggleBookmark,
@@ -38,7 +40,8 @@ function BookmarkButton({
     e.stopPropagation();
 
     if (!user) {
-      navigate("/login");
+      toast.error("Please sign in to bookmark this problem");
+      navigate("/login", { state: { from: location } });
       return;
     }
 
@@ -74,6 +77,8 @@ function BookmarkButton({
 
 const ProblemCard = ({ problem }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
   const { mutate } = useToggleProblemLike();
 
   const isSolved = problem.status === "solved";
@@ -84,6 +89,13 @@ const ProblemCard = ({ problem }) => {
 
   const handleLike = (e) => {
     e.stopPropagation();
+
+    if (!user) {
+      toast.error("Please sign in to like this problem");
+      navigate("/login", { state: { from: location } });
+      return;
+    }
+
     mutate(problem._id);
   };
 

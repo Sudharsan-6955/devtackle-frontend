@@ -11,8 +11,11 @@ function LoginForm() {
   const [errors, setErrors] = useState({});
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
-  const from = location.state?.from?.pathname || "/dashboard";
+  const from = location.state?.from?.pathname
+    ? `${location.state.from.pathname}${location.state.from.search || ""}`
+    : typeof location.state?.from === "string"
+      ? location.state.from
+      : "/dashboard";
 
   const validate = () => {
     const e = {};

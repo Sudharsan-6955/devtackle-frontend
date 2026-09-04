@@ -2,12 +2,14 @@ import {
   ChevronLeft,
   ChevronRight,
   MoreHorizontal,
+  Lock,
 } from "lucide-react";
 
 const Pagination = ({
   currentPage,
   totalPages,
   onPageChange,
+  isGuest = false,
 }) => {
   const generatePages = () => {
     const pages = [];
@@ -52,27 +54,28 @@ const Pagination = ({
       aria-label="Pagination"
     >
       {/* Results */}
+      <div className="flex flex-col items-center gap-1">
+        <p className="text-sm text-stone-500 dark:text-slate-400">
+          Page
+          <span className="mx-2 font-bold text-amber-600 dark:text-amber-400">
+            {currentPage}
+          </span>
+          of
+          <span className="ml-2 font-bold text-stone-800 dark:text-white">
+            {totalPages}
+          </span>
+        </p>
 
-      <p className="text-sm text-stone-500 dark:text-slate-400">
-        Page
-
-        <span className="mx-2 font-bold text-amber-600 dark:text-amber-400">
-          {currentPage}
-        </span>
-
-        of
-
-        <span className="ml-2 font-bold text-stone-800 dark:text-white">
-          {totalPages}
-        </span>
-      </p>
+        {isGuest && totalPages > 1 && (
+          <span className="text-xs font-medium text-amber-600 dark:text-amber-400/90">
+            Sign in to unlock all pages
+          </span>
+        )}
+      </div>
 
       {/* Pagination */}
-
       <div className="flex flex-wrap items-center justify-center gap-2">
-
         {/* Previous */}
-
         <button
           type="button"
           disabled={currentPage === 1}
@@ -89,7 +92,6 @@ const Pagination = ({
         </button>
 
         {/* Pages */}
-
         {pages.map((page, index) => {
           if (
             page === "left-ellipsis" ||
@@ -112,28 +114,39 @@ const Pagination = ({
               type="button"
               key={page}
               onClick={() => onPageChange(page)}
+              title={
+                isGuest && page !== 1
+                  ? `Sign in to unlock page ${page}`
+                  : `Page ${page}`
+              }
               aria-current={
                 active ? "page" : undefined
               }
-              className={`h-11 w-11 rounded-xl text-sm font-bold transition-all duration-150 active:scale-95 ${
+              className={`relative h-11 w-11 rounded-xl text-sm font-bold transition-all duration-150 active:scale-95 ${
                 active
                   ? "bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 shadow-md shadow-amber-500/25"
                   : "border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#0f1420] text-stone-700 dark:text-slate-300 hover:scale-105 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-500"
               }`}
             >
               {page}
+              {isGuest && page !== 1 && (
+                <Lock
+                  size={10}
+                  className="absolute top-1.5 right-1.5 text-amber-500/80"
+                />
+              )}
             </button>
           );
         })}
 
         {/* Next */}
-
         <button
           type="button"
           disabled={currentPage === totalPages}
           onClick={() =>
             onPageChange(currentPage + 1)
           }
+          title={isGuest ? "Sign in to view next page" : "Next page"}
           className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-150 active:scale-95 ${
             currentPage === totalPages
               ? "cursor-not-allowed border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-900/50 text-stone-300 dark:text-slate-700"

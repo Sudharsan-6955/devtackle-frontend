@@ -389,7 +389,13 @@ const ProblemDetails = () => {
   ========================================================= */
 
   const handleProblemLike = async () => {
-    if (!user || isLiking || !problem) {
+    if (!user) {
+      toast.error("Please sign in to like this problem");
+      navigate("/login", { state: { from: location } });
+      return;
+    }
+
+    if (isLiking || !problem) {
       return;
     }
 
@@ -548,7 +554,8 @@ const ProblemDetails = () => {
 
   const handleBookmark = async () => {
     if (!user) {
-      navigate("/login");
+      toast.error("Please sign in to bookmark this problem");
+      navigate("/login", { state: { from: location } });
       return;
     }
 
@@ -584,6 +591,8 @@ const ProblemDetails = () => {
 
   const handleSolutionUpvote = async (solution) => {
     if (!user) {
+      toast.error("Please sign in to upvote solutions");
+      navigate("/login", { state: { from: location } });
       return;
     }
 
@@ -1052,7 +1061,7 @@ const ProblemDetails = () => {
 
               <button
                 type="button"
-                disabled={!user || isLiking}
+                disabled={isLiking}
                 onClick={handleProblemLike}
                 className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm ${problem.liked
                   ? "bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400"

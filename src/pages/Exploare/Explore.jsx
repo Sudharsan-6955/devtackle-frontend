@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import toast from "react-hot-toast";
 
 import Hero from "./components/Hero";
 import FilterBar from "./components/FilterBar";
@@ -14,13 +15,15 @@ import { useAuth } from "../../context/useAuth";
 const ITEMS_PER_PAGE = 6;
 
 const Explore = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
   const [sortBy, setSortBy] = useState("Newest");
   const [page, setPage] = useState(1);
 
-  const { loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
 
   const {
     data,
@@ -70,6 +73,49 @@ const Explore = () => {
 
   const showSkeleton = authLoading || isLoading;
 
+  const handlePageChange = (newPage) => {
+    if (!user && newPage !== 1) {
+      toast.error("Please sign in to view more problems");
+      navigate("/login", { state: { from: location } });
+      return;
+    }
+
+    setPage(newPage);
+    const searchSection = document.getElementById("explore-search-section");
+    if (searchSection) {
+      searchSection.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 400, behavior: "smooth" });
+    }
+  };
+
+  // If user logs out while on a page > 1, immediately reset to page 1
+  useEffect(() => {
+    if (!authLoading && !user && page > 1) {
+      setPage(1);
+    }
+  }, [authLoading, user, page]);
+
+  const handleSearchChange = (val) => {
+    setSearch(val);
+    setPage(1);
+  };
+
+  const handleCategoryChange = (val) => {
+    setCategory(val);
+    setPage(1);
+  };
+
+  const handleStatusChange = (val) => {
+    setStatus(val);
+    setPage(1);
+  };
+
+  const handleSortChange = (val) => {
+    setSortBy(val);
+    setPage(1);
+  };
+
   const handleResetFilters = () => {
     setSearch("");
     setCategory("All");
@@ -86,13 +132,13 @@ const Explore = () => {
         <div id="explore-search-section" className="mt-8 lg:sticky lg:top-20 lg:z-40">
           <FilterBar
             search={search}
-            onSearchChange={setSearch}
+            onSearchChange={handleSearchChange}
             category={category}
             status={status}
             sortBy={sortBy}
-            onCategoryChange={setCategory}
-            onStatusChange={setStatus}
-            onSortChange={setSortBy}
+            onCategoryChange={handleCategoryChange}
+            onStatusChange={handleStatusChange}
+            onSortChange={handleSortChange}
           />
         </div>
 
@@ -145,7 +191,8 @@ const Explore = () => {
             <Pagination
               currentPage={page}
               totalPages={totalPages}
-              onPageChange={setPage}
+              onPageChange={handlePageChange}
+              isGuest={!user}
             />
           </div>
         )}
