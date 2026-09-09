@@ -9,14 +9,16 @@ import {
   markNotificationAsReadApi,
   markAllNotificationsAsReadApi,
 } from "../../../api/notificationsApi/notification.api";
+import { useAuth } from "../../../context/useAuth";
 
 export const useNotifications = (enabled = true) => {
+  const { user } = useAuth();
   const queryClient = useQueryClient();
 
   const notificationsQuery = useQuery({
     queryKey: ["notifications"],
     queryFn: getNotificationsApi,
-    enabled,
+    enabled: enabled && Boolean(user),
   });
 
   const markAsReadMutation = useMutation({

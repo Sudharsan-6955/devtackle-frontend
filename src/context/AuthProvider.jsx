@@ -17,7 +17,10 @@ import { getMeApi } from "../api/user.api";
 
 import {
   setToken,
+  getToken,
   clearToken,
+  setRefreshToken,
+  getRefreshToken,
   getStoredUser,
   setStoredUser,
   clearStoredUser,
@@ -31,13 +34,17 @@ export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
 
   const [user, setUser] = useState(() => getStoredUser());
-  const [accessToken, setAccessToken] = useState(null);
+  const [accessToken, setAccessToken] = useState(() => getToken());
 
   // Used for login/register operations
   const [loading, setLoading] = useState(false);
 
-  // Used ONLY for initial session restoration (starts false if user is cached)
-  const [authInitializing, setAuthInitializing] = useState(() => !getStoredUser());
+  // If there's a cached user but no cached token, session must be restored before rendering protected routes.
+  const [authInitializing, setAuthInitializing] = useState(() => {
+    const cachedUser = getStoredUser();
+    const cachedToken = getToken();
+    return Boolean(cachedUser && !cachedToken);
+  });
 
   const hasRestored = useRef(false);
 
@@ -52,6 +59,9 @@ export function AuthProvider({ children }) {
 
       setAccessToken(res.accessToken);
       setToken(res.accessToken);
+      if (res.refreshToken) {
+        setRefreshToken(res.refreshToken);
+      }
       setUser(res.user);
       setStoredUser(res.user);
 
@@ -97,12 +107,28 @@ export function AuthProvider({ children }) {
     hasRestored.current = true;
 
     const restoreSession = async () => {
+      // If access token is already valid in storage/memory, skip redundant refresh
+      const currentToken = getToken();
+      if (currentToken) {
+        setAuthInitializing(false);
+        return;
+      }
+
+      // If no cached user and no stored refresh token, no session exists
+      if (!getStoredUser() && !getRefreshToken()) {
+        setAuthInitializing(false);
+        return;
+      }
+
       try {
         const refresh = await refreshTokenApi();
 
-        // 1. First sync token directly to memory
+        // 1. First sync token directly to memory & storage
         setToken(refresh.accessToken);
         setAccessToken(refresh.accessToken);
+        if (refresh.refreshToken) {
+          setRefreshToken(refresh.refreshToken);
+        }
 
         // 2. Direct user sync without redundant network roundtrip
         if (refresh.user) {

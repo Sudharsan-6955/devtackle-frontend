@@ -42,7 +42,7 @@ const getPageParam = ({ pageParam = 1 }) => pageParam;
 // PROFILE HOOK
 // ========================================
 
-export const useProfile = (activeTab = "Problems") => {
+export const useProfile = (activeTab = null) => {
   const queryClient = useQueryClient();
   const { user: authUser } = useAuth();
 
@@ -54,6 +54,7 @@ export const useProfile = (activeTab = "Problems") => {
     queryKey: PROFILE_KEYS.me,
     queryFn: getMeApi,
     initialData: authUser ? { success: true, user: authUser } : undefined,
+    enabled: Boolean(authUser),
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
     refetchOnWindowFocus: false,
@@ -66,6 +67,7 @@ export const useProfile = (activeTab = "Problems") => {
   const statsQuery = useQuery({
     queryKey: PROFILE_KEYS.stats,
     queryFn: getMyStatsApi,
+    enabled: Boolean(authUser),
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
     refetchOnWindowFocus: false,
@@ -84,6 +86,7 @@ export const useProfile = (activeTab = "Problems") => {
       }),
     initialPageParam: 1,
     getNextPageParam,
+    enabled: activeTab === "Activity" && Boolean(authUser),
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
     refetchOnWindowFocus: false,
@@ -102,6 +105,7 @@ export const useProfile = (activeTab = "Problems") => {
       }),
     initialPageParam: 1,
     getNextPageParam,
+    enabled: activeTab === "Problems" && Boolean(authUser),
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
     refetchOnWindowFocus: false,
@@ -120,6 +124,7 @@ export const useProfile = (activeTab = "Problems") => {
       }),
     initialPageParam: 1,
     getNextPageParam,
+    enabled: activeTab === "Solutions" && Boolean(authUser),
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
     refetchOnWindowFocus: false,
@@ -138,6 +143,7 @@ export const useProfile = (activeTab = "Problems") => {
       }),
     initialPageParam: 1,
     getNextPageParam,
+    enabled: activeTab === "Bookmarks" && Boolean(authUser),
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
     refetchOnWindowFocus: false,

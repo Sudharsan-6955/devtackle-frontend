@@ -1,5 +1,11 @@
 import axios from "axios";
-import { getToken, setToken, clearToken } from "../utils/tokenStorage";
+import {
+  getToken,
+  setToken,
+  clearToken,
+  getRefreshToken,
+  setRefreshToken,
+} from "../utils/tokenStorage";
 
 // Track refresh state
 let isRefreshing = false;
@@ -111,7 +117,10 @@ api.interceptors.response.use(
     isRefreshing = true;
 
     try {
-      const response = await api.post("/auth/refresh");
+      const refreshToken = getRefreshToken();
+      const response = await api.post("/auth/refresh", {
+        refreshToken,
+      });
 
       const newAccessToken = response.data.accessToken;
 
@@ -121,6 +130,10 @@ api.interceptors.response.use(
 
       // Save new token
       setToken(newAccessToken);
+
+      if (response.data.refreshToken) {
+        setRefreshToken(response.data.refreshToken);
+      }
 
       // Resolve all waiting requests
       processQueue(null, newAccessToken);

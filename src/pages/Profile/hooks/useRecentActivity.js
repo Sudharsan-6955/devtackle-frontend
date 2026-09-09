@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { getMyActivityApi } from "../../../api/user.api";
 import { PROFILE_KEYS } from "../../../features/profile/profile.keys";
+import { useAuth } from "../../../context/useAuth";
 
 const RECENT_ACTIVITY_LIMIT = 6;
 const RECENT_ACTIVITY_DAYS = 3;
@@ -42,6 +43,8 @@ const sortByNewest = (activities) => {
 // ========================================
 
 export const useRecentActivity = () => {
+  const { user } = useAuth();
+
   const recentActivityQuery = useQuery({
     queryKey: PROFILE_KEYS.recentActivity,
 
@@ -51,6 +54,7 @@ export const useRecentActivity = () => {
         limit: RECENT_ACTIVITY_LIMIT,
       }),
 
+    enabled: Boolean(user),
     staleTime: STALE_TIME,
   });
 

@@ -1,4 +1,5 @@
 import api from "./axios";
+import { getRefreshToken } from "../utils/tokenStorage";
 
 export const loginApi = async (data) => {
   const response = await api.post("/auth/login", data);
@@ -11,12 +12,14 @@ export const registerApi = async (data) => {
 };
 
 export const logoutApi = async () => {
-  const response = await api.post("/auth/logout");
+  const refreshToken = getRefreshToken();
+  const response = await api.post("/auth/logout", { refreshToken });
   return response.data;
 };
 
 export const refreshTokenApi = async () => {
-  const response = await api.post("/auth/refresh");
+  const refreshToken = getRefreshToken();
+  const response = await api.post("/auth/refresh", { refreshToken });
   return response.data;
 };
 

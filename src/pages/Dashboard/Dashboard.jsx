@@ -214,6 +214,7 @@ export default function Dashboard() {
   const { data: streakResponse } = useQuery({
     queryKey: ["user-streak"],
     queryFn: getMyStreakApi,
+    enabled: Boolean(user),
     staleTime: 1000 * 60 * 5,
   });
 
@@ -446,8 +447,11 @@ export default function Dashboard() {
             </div>
 
             {/* Right: 7-Day Rolling Weekly Tracker */}
-            <div className="flex items-center justify-between gap-1.5 sm:gap-2.5 self-center lg:self-auto">
-              {(streakData.weekProgress || []).map((day, idx) => (
+            <div className="flex min-h-[58px] items-center justify-between gap-1.5 sm:gap-2.5 self-center lg:self-auto">
+              {(streakData.weekProgress && streakData.weekProgress.length > 0
+                ? streakData.weekProgress
+                : ["M", "T", "W", "T", "F", "S", "S"].map((name) => ({ dayName: name, isActive: false }))
+              ).map((day, idx) => (
                 <div
                   key={idx}
                   className="flex flex-col items-center gap-1.5 text-center"
@@ -457,7 +461,7 @@ export default function Dashboard() {
                   </span>
 
                   <div
-                    title={`${day.date}: ${day.isActive ? "Active" : "Inactive"}`}
+                    title={day.date ? `${day.date}: ${day.isActive ? "Active" : "Inactive"}` : "Weekly progress"}
                     className={`grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl text-xs font-bold transition-transform hover:scale-110 ${
                       day.isActive
                         ? "bg-gradient-to-tr from-amber-500 to-orange-500 text-stone-950 shadow-md shadow-amber-500/30"
@@ -571,59 +575,57 @@ export default function Dashboard() {
         ACCEPTANCE RATE
     ==================================== */}
 
-            {stats && (
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.2,
-                }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.15,
-                }}
-                className="min-w-0 overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-5 shadow-sm"
-              >
-                <p className="text-sm font-semibold text-stone-700 dark:text-slate-300">
-                  Solution Acceptance
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 20,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
+              transition={{
+                duration: 0.5,
+                delay: 0.15,
+              }}
+              className="min-w-0 overflow-hidden rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-5 shadow-sm"
+            >
+              <p className="text-sm font-semibold text-stone-700 dark:text-slate-300">
+                Solution Acceptance
+              </p>
+
+              <div className="mt-3 flex min-w-0 items-end justify-between gap-3">
+                <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+                  {stats?.acceptanceRate ?? 0}%
                 </p>
 
-                <div className="mt-3 flex min-w-0 items-end justify-between gap-3">
-                  <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
-                    {stats.acceptanceRate ?? 0}%
-                  </p>
+                <p className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
+                  {stats?.acceptedSolutions ?? 0} accepted
+                </p>
+              </div>
 
-                  <p className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
-                    {stats.acceptedSolutions ?? 0} accepted
-                  </p>
-                </div>
-
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-slate-800">
-                  <motion.div
-                    initial={{
-                      width: 0,
-                    }}
-                    animate={{
-                      width: `${Math.min(
-                        stats.acceptanceRate ?? 0,
-                        100
-                      )}%`,
-                    }}
-                    transition={{
-                      duration: 0.8,
-                    }}
-                    className="h-full rounded-full bg-emerald-500"
-                  />
-                </div>
-              </motion.div>
-            )}
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-slate-800">
+                <motion.div
+                  initial={{
+                    width: 0,
+                  }}
+                  animate={{
+                    width: `${Math.min(
+                      stats?.acceptanceRate ?? 0,
+                      100
+                    )}%`,
+                  }}
+                  transition={{
+                    duration: 0.8,
+                  }}
+                  className="h-full rounded-full bg-emerald-500"
+                />
+              </div>
+            </motion.div>
 
 
             {/* ====================================
