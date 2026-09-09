@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  oxc: {
+    drop: ["console", "debugger"],
+  },
   build: {
     rollupOptions: {
       output: {

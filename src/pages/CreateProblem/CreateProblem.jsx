@@ -73,14 +73,12 @@ export default function CreateProblem() {
     if (!validate()) return;
 
     try {
-      const response = await createProblem({
+      await createProblem({
         title: title.trim(),
         description: description.trim(),
         category,
         tags,
       });
-
-      console.log("Problem created:", response);
 
       navigate("/explore");
     } catch (error) {

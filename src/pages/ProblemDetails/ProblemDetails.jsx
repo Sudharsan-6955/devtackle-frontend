@@ -633,8 +633,6 @@ const ProblemDetails = () => {
     try {
       const response = await acceptSolutionApi(solution._id);
 
-      console.log("ACCEPT RESPONSE:", response.data);
-
       const updatedSolution = response.data;
 
       setSolutions((currentSolutions) =>

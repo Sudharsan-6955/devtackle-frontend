@@ -6,12 +6,6 @@ export const useBookmark = () => {
 
     const mutation = useMutation({
         mutationFn: ({ problemId, bookmarked }) => {
-            console.log("BOOKMARK MUTATION:", {
-                problemId,
-                bookmarked,
-                action: bookmarked ? "REMOVE" : "CREATE",
-            });
-
             return bookmarked
                 ? removeBookmarkApi(problemId)
                 : createBookmarkApi(problemId);
