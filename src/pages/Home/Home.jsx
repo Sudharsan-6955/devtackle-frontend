@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import {
   ArrowRight,
   BadgeCheck,
@@ -126,6 +127,15 @@ const Home = () => {
       ref={homeRef}
       className="home-page bg-[#fbfbfa] dark:bg-[#090b11] text-stone-900 dark:text-slate-100 transition-colors duration-300"
     >
+      <Helmet>
+        <title>DevTackle — Real-World Problem Solving Community for Developers</title>
+        <meta
+          name="description"
+          content="DevTackle is a developer community platform to discover trending real-world coding problems, share verified solutions, track daily streaks, and build engineering authority."
+        />
+        <link rel="canonical" href="https://devtackle.in/" />
+      </Helmet>
+
       {/* =====================================================
           HERO
       ====================================================== */}

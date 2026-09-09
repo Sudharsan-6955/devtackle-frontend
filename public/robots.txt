@@ -1,0 +1,19 @@
+# robots.txt for DevTackle (https://devtackle.in)
+User-agent: *
+Allow: /
+Allow: /explore
+Allow: /problems/
+Allow: /login
+Allow: /register
+
+# Disallow private user routes from crawling
+Disallow: /dashboard
+Disallow: /notifications
+Disallow: /bookmarks
+Disallow: /profile/edit
+Disallow: /problems/new
+Disallow: /verify-email/
+Disallow: /forgotpassword
+
+# XML Sitemap
+Sitemap: https://devtackle.in/sitemap.xml

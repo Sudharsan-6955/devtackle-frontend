@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { Helmet } from "react-helmet-async";
 import {
   ArrowLeft,
   ArrowRight,
@@ -828,6 +829,40 @@ const ProblemDetails = () => {
 
   return (
     <main className={`relative min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] text-stone-900 dark:text-slate-100 transition-colors duration-300 ${!user ? "overflow-hidden max-h-screen" : ""}`}>
+      <Helmet>
+        <title>{`${problem.title || "Problem"} — DevTackle`}</title>
+        <meta
+          name="description"
+          content={
+            problem.description
+              ? problem.description.replace(/<[^>]*>?/gm, "").slice(0, 160)
+              : "Solve real-world bugs and explore verified coding solutions on DevTackle."
+          }
+        />
+        <link rel="canonical" href={`https://devtackle.in/problems/${problemId}`} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={`${problem.title || "Problem"} — DevTackle`} />
+        <meta
+          property="og:description"
+          content={
+            problem.description
+              ? problem.description.replace(/<[^>]*>?/gm, "").slice(0, 160)
+              : "Solve real-world bugs and explore verified coding solutions on DevTackle."
+          }
+        />
+        <meta property="og:url" content={`https://devtackle.in/problems/${problemId}`} />
+        <meta property="og:image" content="https://devtackle.in/logo.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${problem.title || "Problem"} — DevTackle`} />
+        <meta
+          name="twitter:description"
+          content={
+            problem.description
+              ? problem.description.replace(/<[^>]*>?/gm, "").slice(0, 160)
+              : "Solve real-world bugs and explore verified coding solutions on DevTackle."
+          }
+        />
+      </Helmet>
       {/* =================================================
           UNAUTHENTICATED GUEST AUTH MODAL OVERLAY
       ================================================= */}

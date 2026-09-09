@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import toast from "react-hot-toast";
 
 import Hero from "./components/Hero";
@@ -126,6 +127,15 @@ const Explore = () => {
 
   return (
     <main className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] transition-colors duration-300">
+      <Helmet>
+        <title>Explore Real-World Coding Problems & Solutions — DevTackle</title>
+        <meta
+          name="description"
+          content="Browse community-submitted real-world technical problems, inspect verified solutions, upvote strong answers, and learn how experienced engineers solve complex bugs."
+        />
+        <link rel="canonical" href="https://devtackle.in/explore" />
+      </Helmet>
+
       <Hero />
 
       <section className="mx-auto max-w-7xl px-4 py-2 sm:px-6 sm:py-4 lg:px-8 lg:py-6">
