@@ -1,14 +1,21 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { ArrowRight, Lock, Mail, Eye, EyeOff, AlertCircle } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Lock, Mail, Eye, EyeOff, AlertCircle, RefreshCw, Send, CheckCircle2 } from "lucide-react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../../context/useAuth";
+import { resendVerificationApi } from "../../api/auth.api";
+import toast from "react-hot-toast";
 
 function LoginForm() {
-  const [email, setEmail] = useState("");
+  const location = useLocation();
+  const [email, setEmail] = useState(location.state?.registeredEmail || "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [isUnverified, setIsUnverified] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+
   const { login } = useAuth();
   const navigate = useNavigate();
   const from = location.state?.from?.pathname
@@ -16,6 +23,15 @@ function LoginForm() {
     : typeof location.state?.from === "string"
       ? location.state.from
       : "/dashboard";
+
+  // Countdown timer for resending verification email
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const timer = setTimeout(() => {
+      setCountdown((c) => c - 1);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [countdown]);
 
   const validate = () => {
     const e = {};
@@ -32,11 +48,20 @@ function LoginForm() {
     if (!validate()) return;
     setLoading(true);
     setErrors({});
+    setIsUnverified(false);
+
     try {
       await login({ email, password });
       navigate(from, { replace: true });
     } catch (err) {
       const serverMsg = err.response?.data?.message;
+      const unverified =
+        err.response?.data?.isEmailVerified === false ||
+        err.response?.status === 403 ||
+        serverMsg?.toLowerCase().includes("verify your email");
+
+      setIsUnverified(Boolean(unverified));
+
       setErrors({
         form:
           serverMsg && !serverMsg.toLowerCase().includes("refresh token")
@@ -48,9 +73,85 @@ function LoginForm() {
     }
   };
 
+  const handleResendVerification = async () => {
+    if (!email) {
+      setErrors((prev) => ({ ...prev, email: "Please enter your email first." }));
+      return;
+    }
+    if (countdown > 0) return;
+
+    setResending(true);
+    try {
+      const res = await resendVerificationApi(email);
+      toast.success(
+        res.message || "Verification email resent! Please check your inbox and spam folder.",
+        { duration: 6000 }
+      );
+      setCountdown(60);
+    } catch (err) {
+      toast.error(
+        err.response?.data?.message || "Failed to resend verification email. Please try again."
+      );
+    } finally {
+      setResending(false);
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-      {errors.form && (
+      {/* Newly registered helper banner */}
+      {location.state?.registeredEmail && !errors.form && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/90 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-200">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <div className="space-y-1">
+            <p className="font-semibold">Account created successfully!</p>
+            <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
+              We sent a verification link to <strong>{location.state.registeredEmail}</strong>. Please verify your email before logging in (check your Spam folder if needed).
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Unverified email alert with one-click resend button */}
+      {errors.form && isUnverified && (
+        <div className="rounded-2xl border border-amber-300/80 dark:border-amber-800/80 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-950 dark:text-amber-100 space-y-3">
+          <div className="flex items-start gap-3">
+            <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="space-y-1">
+              <p className="font-semibold text-amber-900 dark:text-amber-200">{errors.form}</p>
+              <p className="text-xs text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+                Didn&apos;t receive the email? Please check your <strong>Spam</strong> or <strong>Junk</strong> folder, or click below to receive a new link.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={handleResendVerification}
+              disabled={resending || countdown > 0}
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 py-2 text-xs shadow-sm transition disabled:opacity-50 cursor-pointer"
+            >
+              {resending ? (
+                <>
+                  <RefreshCw size={13} className="animate-spin" />
+                  Sending email...
+                </>
+              ) : countdown > 0 ? (
+                `Resend available in ${countdown}s`
+              ) : (
+                <>
+                  <Send size={13} />
+                  Resend verification email
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Standard error alert for other issues */}
+      {errors.form && !isUnverified && (
         <div className="flex items-start gap-3 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/80 dark:bg-rose-950/30 p-4 text-sm text-rose-700 dark:text-rose-300">
           <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-500" />
           <p className="leading-snug">{errors.form}</p>

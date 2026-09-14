@@ -66,13 +66,7 @@ api.interceptors.response.use(
 
     const requestUrl = originalRequest.url || "";
 
-    const isAuthEndpoint =
-      requestUrl.includes("/auth/login") ||
-      requestUrl.includes("/auth/register") ||
-      requestUrl.includes("/auth/refresh") ||
-      requestUrl.includes("/auth/forgotpassword") ||
-      requestUrl.includes("/auth/verify-email") ||
-      requestUrl.includes("/auth/logout");
+    const isAuthEndpoint = requestUrl.includes("/auth/");
 
     // Do not refresh for:
     // - non-401 errors

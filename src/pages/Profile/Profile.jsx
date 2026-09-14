@@ -736,9 +736,11 @@ export default function Profile() {
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-950 dark:text-white">
                   {profile.name || "Unnamed User"}
                 </h1>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
-                  Developer
-                </span>
+                {profile.headline && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
+                    {profile.headline}
+                  </span>
+                )}
               </div>
 
               <p className="mt-0.5 text-sm font-semibold text-amber-600 dark:text-amber-400">

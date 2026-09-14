@@ -23,8 +23,22 @@ export const refreshTokenApi = async () => {
   return response.data;
 };
 
-// ADD THIS
 export const verifyEmailApi = async (token) => {
   const response = await api.get(`/auth/verify-email/${token}`);
+  return response.data;
+};
+
+export const resendVerificationApi = async (email) => {
+  const response = await api.post("/auth/resend-verification", { email });
+  return response.data;
+};
+
+export const forgotPasswordApi = async (email) => {
+  const response = await api.post("/auth/forgot-password", { email });
+  return response.data;
+};
+
+export const resetPasswordApi = async (token, password) => {
+  const response = await api.post(`/auth/reset-password/${token}`, { password });
   return response.data;
 };

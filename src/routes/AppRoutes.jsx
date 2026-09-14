@@ -27,6 +27,10 @@ const ForgotPassword = lazy(() =>
   import("../pages/ForgotPassword/ForgotPassword")
 );
 
+const ResetPassword = lazy(() =>
+  import("../pages/ResetPassword/ResetPassword")
+);
+
 const VerifyEmail = lazy(() =>
   import("../pages/VerifyEmail/VerifyEmail")
 );
@@ -79,6 +83,16 @@ const AppRoutes = () => {
             <Route
               path="/forgotpassword"
               element={<ForgotPassword />}
+            />
+
+            <Route
+              path="/forgot-password"
+              element={<ForgotPassword />}
+            />
+
+            <Route
+              path="/reset-password/:token"
+              element={<ResetPassword />}
             />
 
             <Route

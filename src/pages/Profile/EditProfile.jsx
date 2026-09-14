@@ -16,6 +16,7 @@ import {
   GraduationCap,
   Loader2,
   Trash2,
+  Sparkles,
 } from "lucide-react";
 
 import { useProfile } from "./hooks/useProfile";
@@ -30,6 +31,12 @@ const schema = z.object({
       /^[a-z0-9_]+$/i,
       "Letters, numbers, underscores only"
     ),
+
+  headline: z
+    .string()
+    .max(50, "Keep it under 50 characters")
+    .optional()
+    .or(z.literal("")),
 
   bio: z
     .string()
@@ -52,12 +59,26 @@ const schema = z.object({
 const DEFAULT_VALUES = {
   name: "",
   username: "",
+  headline: "",
   bio: "",
   website: "",
   github: "",
   linkedin: "",
   college: "",
 };
+
+const PASSION_PRESETS = [
+  "Developer",
+  "Tester",
+  "Full Stack Dev",
+  "Frontend Dev",
+  "Backend Dev",
+  "DevOps Engineer",
+  "UI/UX Designer",
+  "Mobile Dev",
+  "Data Scientist",
+  "Student",
+];
 
 const LINK_FIELDS = [
   {
@@ -114,11 +135,15 @@ export default function EditProfile() {
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema),
     defaultValues: DEFAULT_VALUES,
   });
+
+  const currentHeadline = watch("headline");
 
   // Sync profile data with the form.
   useEffect(() => {
@@ -127,6 +152,7 @@ export default function EditProfile() {
     reset({
       name: profile.name || "",
       username: profile.username || "",
+      headline: profile.headline || "",
       bio: profile.bio || "",
       website: profile.website || "",
       github: profile.github || "",
@@ -204,18 +230,67 @@ export default function EditProfile() {
           <title>Edit Profile — DevTackle</title>
         </Helmet>
 
-        <div className="mx-auto max-w-xl">
-          <div className="mb-5 h-5 w-32 animate-pulse rounded bg-slate-200" />
+        <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8 animate-pulse">
+          {/* Back button skeleton */}
+          <div className="mb-4 h-7 w-28 rounded-full bg-stone-200 dark:bg-slate-800" />
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="space-y-5">
-              <div className="h-16 w-16 animate-pulse rounded-2xl bg-slate-200" />
+          {/* Heading skeleton */}
+          <div className="mb-5 h-8 w-36 rounded-xl bg-stone-200 dark:bg-slate-800" />
 
-              <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
+          {/* Form card skeleton */}
+          <div className="space-y-6 rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-6 shadow-sm">
+            {/* Avatar section skeleton */}
+            <div className="flex items-center gap-4">
+              <div className="h-16 w-16 shrink-0 rounded-2xl bg-stone-200 dark:bg-slate-800" />
+              <div className="space-y-2">
+                <div className="h-4 w-24 rounded-lg bg-stone-200 dark:bg-slate-800" />
+                <div className="h-3 w-40 rounded-lg bg-stone-100 dark:bg-slate-800/60" />
+              </div>
+            </div>
 
-              <div className="h-10 animate-pulse rounded-xl bg-slate-100" />
+            {/* Name + Username skeleton */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <div className="h-4 w-20 rounded-lg bg-stone-200 dark:bg-slate-800" />
+                <div className="h-10 w-full rounded-2xl bg-stone-100 dark:bg-slate-800/60" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-4 w-20 rounded-lg bg-stone-200 dark:bg-slate-800" />
+                <div className="h-10 w-full rounded-2xl bg-stone-100 dark:bg-slate-800/60" />
+              </div>
+            </div>
 
-              <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
+            {/* Passion / Role skeleton */}
+            <div className="space-y-2">
+              <div className="h-4 w-28 rounded-lg bg-stone-200 dark:bg-slate-800" />
+              <div className="h-10 w-full rounded-2xl bg-stone-100 dark:bg-slate-800/60" />
+              <div className="flex gap-2 pt-1">
+                <div className="h-6 w-16 rounded-full bg-stone-100 dark:bg-slate-800/60" />
+                <div className="h-6 w-14 rounded-full bg-stone-100 dark:bg-slate-800/60" />
+                <div className="h-6 w-20 rounded-full bg-stone-100 dark:bg-slate-800/60" />
+              </div>
+            </div>
+
+            {/* Bio skeleton */}
+            <div className="space-y-2">
+              <div className="h-4 w-16 rounded-lg bg-stone-200 dark:bg-slate-800" />
+              <div className="h-24 w-full rounded-2xl bg-stone-100 dark:bg-slate-800/60" />
+            </div>
+
+            {/* Links skeleton */}
+            <div className="space-y-4">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="space-y-2">
+                  <div className="h-4 w-24 rounded-lg bg-stone-200 dark:bg-slate-800" />
+                  <div className="h-10 w-full rounded-2xl bg-stone-100 dark:bg-slate-800/60" />
+                </div>
+              ))}
+            </div>
+
+            {/* Buttons skeleton */}
+            <div className="flex items-center gap-3 pt-2">
+              <div className="h-10 w-32 rounded-2xl bg-stone-200 dark:bg-slate-800" />
+              <div className="h-10 w-20 rounded-2xl bg-stone-100 dark:bg-slate-800/60" />
             </div>
           </div>
         </div>
@@ -226,7 +301,7 @@ export default function EditProfile() {
   if (!profile) {
     return (
       <div className="mx-auto max-w-xl py-10 text-center">
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-stone-500 dark:text-slate-400">
           Unable to load your profile.
         </p>
 
@@ -384,6 +459,93 @@ export default function EditProfile() {
                 </p>
               )}
             </div>
+          </div>
+
+          {/* Passion / Role (Headline Badge) */}
+
+          <div>
+            <div className="mb-1.5 flex items-center justify-between">
+              <label
+                htmlFor="headline"
+                className="block text-sm font-semibold text-stone-700 dark:text-slate-300"
+              >
+                Passion / Role{" "}
+                <span className="text-xs font-normal text-stone-400 dark:text-slate-500">
+                  (Profile Badge)
+                </span>
+              </label>
+
+              {currentHeadline && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setValue("headline", "", {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                    })
+                  }
+                  className="text-xs font-medium text-rose-500 hover:text-rose-600 dark:hover:text-rose-400"
+                >
+                  Clear Badge
+                </button>
+              )}
+            </div>
+
+            <div className="relative">
+              <Sparkles
+                size={15}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+              />
+
+              <input
+                id="headline"
+                placeholder="e.g. Developer, Tester, Full Stack Dev, UI/UX Designer..."
+                className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 py-2.5 pl-10 pr-3.5 text-sm text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
+                {...register("headline")}
+              />
+            </div>
+
+            {/* Quick preset chips */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-xs text-stone-400 dark:text-slate-500">
+                Presets:
+              </span>
+              {PASSION_PRESETS.map((preset) => {
+                const isSelected =
+                  currentHeadline?.trim().toLowerCase() ===
+                  preset.toLowerCase();
+                return (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      setValue(
+                        "headline",
+                        isSelected ? "" : preset,
+                        { shouldDirty: true, shouldValidate: true }
+                      );
+                    }}
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium transition-all duration-200 ${
+                      isSelected
+                        ? "bg-amber-500 text-stone-950 font-bold shadow-sm"
+                        : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 hover:text-stone-900 dark:hover:text-white"
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="mt-1.5 text-xs text-stone-400 dark:text-slate-500">
+              Select a preset or type your custom passion. Displayed as a badge next to your name. Leave empty if you don&apos;t want any badge.
+            </p>
+
+            {errors.headline && (
+              <p className="mt-1 text-xs text-rose-500">
+                {errors.headline.message}
+              </p>
+            )}
           </div>
 
           {/* Bio */}

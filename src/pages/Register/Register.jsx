@@ -94,10 +94,13 @@ function RegisterForm() {
         email,
         password,
       });
-      toast.success("Registration successful! Please check your email to verify your account.", {
-        duration: 5000,
-      });
-      navigate("/login");
+      toast.success(
+        "Registration successful! Please check your email (including spam folder) to verify your account.",
+        {
+          duration: 6000,
+        }
+      );
+      navigate("/login", { state: { registeredEmail: email } });
     } catch (err) {
       setErrors({
         form:
