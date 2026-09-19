@@ -3,6 +3,7 @@ import { ArrowRight, Lock, Mail, User, UserRound, Eye, EyeOff, AlertCircle } fro
 import { useState } from "react";
 import { useAuth } from "../../context/useAuth";
 import toast from "react-hot-toast";
+import SocialAuthButtons from "../../components/auth/SocialAuthButtons";
 
 const Register = () => {
   return (
@@ -230,6 +231,8 @@ function RegisterForm() {
         {loading ? "Creating account…" : "Create Account"}
         <ArrowRight size={18} />
       </button>
+
+      <SocialAuthButtons actionText="sign up" />
     </form>
   );
 }

@@ -35,6 +35,10 @@ const VerifyEmail = lazy(() =>
   import("../pages/VerifyEmail/VerifyEmail")
 );
 
+const OAuthCallback = lazy(() =>
+  import("../pages/Auth/OAuthCallback")
+);
+
 const CreateProblem = lazy(() =>
   import("../pages/CreateProblem/CreateProblem")
 );
@@ -113,6 +117,11 @@ const AppRoutes = () => {
             <Route
               path="/verify-email/:token"
               element={<VerifyEmail />}
+            />
+
+            <Route
+              path="/auth/callback"
+              element={<OAuthCallback />}
             />
 
             {/* Protected */}

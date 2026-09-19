@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/useAuth";
 import { resendVerificationApi } from "../../api/auth.api";
 import toast from "react-hot-toast";
+import SocialAuthButtons from "../../components/auth/SocialAuthButtons";
 
 function LoginForm() {
   const location = useLocation();
@@ -228,6 +229,8 @@ function LoginForm() {
         {loading ? "Signing in..." : "Login"}
         <ArrowRight size={18} />
       </button>
+
+      <SocialAuthButtons actionText="sign in" />
     </form>
   );
 }
