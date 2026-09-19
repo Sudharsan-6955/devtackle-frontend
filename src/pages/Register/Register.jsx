@@ -71,13 +71,36 @@ function RegisterForm() {
 
   const validate = () => {
     const e = {};
-    if (!name) e.name = "Full name is required";
-    if (!username) e.username = "Username is required";
-    if (!email) e.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e.email = "Invalid email";
-    if (!password) e.password = "Password is required";
-    else if (password.length < 6) e.password = "Password must be at least 6 characters";
-    if (password !== confirm) e.confirm = "Passwords do not match";
+    const trimmedName = name.trim();
+    const trimmedUsername = username.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName || trimmedName.length < 2) {
+      e.name = "Name must be at least 2 characters";
+    }
+
+    if (!trimmedUsername || trimmedUsername.length < 3) {
+      e.username = "Username must be at least 3 characters";
+    } else if (!/^[a-zA-Z0-9_.]+$/.test(trimmedUsername)) {
+      e.username = "Letters, numbers, underscores, or dots only";
+    }
+
+    if (!trimmedEmail) {
+      e.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      e.email = "Invalid email address";
+    }
+
+    if (!password) {
+      e.password = "Password is required";
+    } else if (password.length < 6) {
+      e.password = "Password must be at least 6 characters";
+    }
+
+    if (password !== confirm) {
+      e.confirm = "Passwords do not match";
+    }
+
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -88,19 +111,20 @@ function RegisterForm() {
     setLoading(true);
     setErrors({});
     try {
-      await register({
-        name,
-        username,
-        email,
+      const res = await register({
+        name: name.trim(),
+        username: username.trim().toLowerCase(),
+        email: email.trim().toLowerCase(),
         password,
       });
       toast.success(
-        "Registration successful! Please check your email (including spam folder) to verify your account.",
+        res?.message ||
+          "Registration successful! Please check your email (including spam folder) to verify your account.",
         {
           duration: 6000,
         }
       );
-      navigate("/login", { state: { registeredEmail: email } });
+      navigate("/login", { state: { registeredEmail: email.trim().toLowerCase() } });
     } catch (err) {
       setErrors({
         form:
