@@ -207,6 +207,7 @@ function LoginForm() {
             value={email}
             onChange={(ev) => setEmail(ev.target.value)}
             type="email"
+            autoComplete="email"
             placeholder="you@company.com"
             className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
           />
@@ -226,6 +227,7 @@ function LoginForm() {
             value={password}
             onChange={(ev) => setPassword(ev.target.value)}
             type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
             placeholder="••••••••"
             className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-12 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
           />

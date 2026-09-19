@@ -157,7 +157,7 @@ function RegisterForm() {
           <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Full Name</span>
           <span className="relative block">
             <User className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
-            <input value={name} onChange={(ev) => setName(ev.target.value)} type="text" placeholder="John Carter" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
+            <input value={name} onChange={(ev) => setName(ev.target.value)} type="text" autoComplete="name" placeholder="John Carter" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
           </span>
           {errors.name && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.name}</p>}
         </label>
@@ -166,7 +166,7 @@ function RegisterForm() {
           <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Username</span>
           <span className="relative block">
             <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
-            <input value={username} onChange={(ev) => setUsername(ev.target.value)} type="text" placeholder="john_dev" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
+            <input value={username} onChange={(ev) => setUsername(ev.target.value)} type="text" autoComplete="username" placeholder="john_dev" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
           </span>
           {errors.username && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.username}</p>}
         </label>
@@ -176,7 +176,7 @@ function RegisterForm() {
         <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Email</span>
         <span className="relative block">
           <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
-          <input value={email} onChange={(ev) => setEmail(ev.target.value)} type="email" placeholder="you@company.com" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
+          <input value={email} onChange={(ev) => setEmail(ev.target.value)} type="email" autoComplete="email" placeholder="you@company.com" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
         </span>
         {errors.email && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.email}</p>}
       </label>
@@ -190,6 +190,7 @@ function RegisterForm() {
               value={password}
               onChange={(ev) => setPassword(ev.target.value)}
               type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
               placeholder="••••••••"
               className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-11 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
             />
@@ -213,6 +214,7 @@ function RegisterForm() {
               value={confirm}
               onChange={(ev) => setConfirm(ev.target.value)}
               type={showConfirm ? "text" : "password"}
+              autoComplete="new-password"
               placeholder="••••••••"
               className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-11 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
             />
