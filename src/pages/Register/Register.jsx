@@ -125,7 +125,13 @@ function RegisterForm() {
           duration: 6000,
         }
       );
-      navigate("/login", { state: { registeredEmail: email.trim().toLowerCase() } });
+      navigate("/login", {
+        state: {
+          registeredEmail: email.trim().toLowerCase(),
+          emailSent: res?.emailSent !== false,
+          serverMessage: res?.message,
+        },
+      });
     } catch (err) {
       setErrors({
         form:

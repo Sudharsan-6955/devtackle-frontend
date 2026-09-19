@@ -102,13 +102,51 @@ function LoginForm() {
     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
       {/* Newly registered helper banner */}
       {location.state?.registeredEmail && !errors.form && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/90 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-200">
-          <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
-          <div className="space-y-1">
-            <p className="font-semibold">Account created successfully!</p>
-            <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
-              We sent a verification link to <strong>{location.state.registeredEmail}</strong>. Please verify your email before logging in (check your Spam folder if needed).
+        <div
+          className={`flex items-start gap-3 rounded-2xl border p-4 text-sm ${
+            location.state?.emailSent === false
+              ? "border-amber-300 dark:border-amber-700/60 bg-amber-500/10 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200"
+              : "border-amber-200 dark:border-amber-900/40 bg-amber-50/90 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200"
+          }`}
+        >
+          {location.state?.emailSent === false ? (
+            <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          ) : (
+            <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          )}
+          <div className="space-y-2 w-full">
+            <p className="font-semibold">
+              {location.state?.emailSent === false
+                ? "Account created, but email delivery is slightly delayed!"
+                : "Account created successfully!"}
             </p>
+            <p className="text-xs text-amber-800/90 dark:text-amber-300 leading-relaxed">
+              {location.state?.emailSent === false
+                ? `We created your account, but couldn't deliver the link to ${location.state.registeredEmail} immediately. Click below to resend now:`
+                : `We sent a verification link to ${location.state.registeredEmail}. Please verify your email before logging in (check your Spam folder if needed).`}
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={handleResendVerification}
+                disabled={resending || countdown > 0}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-3 py-1.5 text-xs shadow-sm transition disabled:opacity-50 cursor-pointer"
+              >
+                {resending ? (
+                  <>
+                    <RefreshCw size={12} className="animate-spin" />
+                    Sending email...
+                  </>
+                ) : countdown > 0 ? (
+                  `Resend available in ${countdown}s`
+                ) : (
+                  <>
+                    <Send size={12} />
+                    Resend verification email
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       )}
