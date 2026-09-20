@@ -45,7 +45,7 @@ function CodeBlock({ language, codeString }) {
       </div>
 
       {/* Code Content */}
-      <pre className="overflow-x-auto p-4 text-xs font-mono leading-6 text-slate-200 sm:text-sm">
+      <pre className="overflow-x-auto p-4 text-xs font-mono leading-6 text-slate-200 sm:text-sm custom-code-scroll">
         <code>{codeString}</code>
       </pre>
     </div>
@@ -58,6 +58,13 @@ function CodeBlock({ language, codeString }) {
 export default function MarkdownRenderer({ content = "", className = "" }) {
   if (!content) return null;
 
+  // Auto-close unclosed markdown code blocks
+  let safeContent = content;
+  const fenceCount = (safeContent.match(/```/g) || []).length;
+  if (fenceCount % 2 !== 0) {
+    safeContent += "\n```";
+  }
+
   return (
     <div className={`prose-custom text-sm leading-7 sm:text-base ${className}`}>
       <ReactMarkdown
@@ -65,8 +72,9 @@ export default function MarkdownRenderer({ content = "", className = "" }) {
           code({ inline, className: codeClassName, children, ...props }) {
             const match = /language-(\w+)/.exec(codeClassName || "");
             const codeText = String(children).replace(/\n$/, "");
+            const isCodeBlock = Boolean(match) || (!inline && codeText.includes("\n"));
 
-            if (!inline && (match || codeText.includes("\n") || codeText.length > 60)) {
+            if (isCodeBlock) {
               return (
                 <CodeBlock
                   language={match ? match[1] : ""}
@@ -150,7 +158,7 @@ export default function MarkdownRenderer({ content = "", className = "" }) {
           },
         }}
       >
-        {content}
+        {safeContent}
       </ReactMarkdown>
     </div>
   );
