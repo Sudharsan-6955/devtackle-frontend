@@ -30,6 +30,8 @@ import { useBookmark } from "../Bookmarks/hooks/useBookmark";
 import {
   getProblemApi,
 } from "../../api/problemsApi/problem.api";
+import AICopilotCard from "./components/AICopilotCard";
+import MarkdownRenderer from "../../components/MarkdownRenderer/MarkdownRenderer";
 
 
 
@@ -156,9 +158,9 @@ function SolutionCard({
               </span>
             </div>
 
-            <p className="mt-3 max-w-4xl whitespace-pre-wrap text-sm leading-6 text-stone-700 dark:text-slate-300 sm:mt-4 sm:text-base sm:leading-8">
-              {solution.content}
-            </p>
+            <div className="mt-3 max-w-4xl text-sm leading-6 text-stone-700 dark:text-slate-300 sm:mt-4 sm:text-base sm:leading-8">
+              <MarkdownRenderer content={solution.content} />
+            </div>
           </div>
         </div>
 
@@ -1045,9 +1047,9 @@ const ProblemDetails = () => {
 
               {/* Description */}
 
-              <p className="max-w-4xl whitespace-pre-wrap text-base leading-7 text-stone-600 dark:text-slate-300 sm:text-lg sm:leading-8">
-                {problem.description}
-              </p>
+              <div className="max-w-4xl text-base leading-7 text-stone-600 dark:text-slate-300 sm:text-lg sm:leading-8">
+                <MarkdownRenderer content={problem.description} />
+              </div>
 
               {/* Stats */}
 
@@ -1156,19 +1158,13 @@ const ProblemDetails = () => {
             </div>
           </div>
 
-          {/* Reproduction */}
+          {/* DevTackle AI Copilot (Replaces redundant problem details card) */}
 
           <div className="px-4 pb-6 sm:px-6 sm:pb-8">
-            <div className="overflow-hidden rounded-3xl bg-[#080b12] border border-slate-800/80 p-4 text-white shadow-inner sm:p-6">
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-amber-400">
-                <Sparkles size={16} />
-                Problem Details
-              </div>
-
-              <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-2xl bg-[#0c101a] border border-slate-800/60 p-4 text-xs leading-6 text-slate-200 sm:p-5 sm:text-sm sm:leading-7 font-mono">
-                {problem.description}
-              </pre>
-            </div>
+            <AICopilotCard
+              problem={problem}
+              currentUserId={user?._id || user?.id}
+            />
           </div>
         </section>
 
