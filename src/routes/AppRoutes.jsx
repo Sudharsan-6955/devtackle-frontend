@@ -39,6 +39,10 @@ const OAuthCallback = lazy(() =>
   import("../pages/Auth/OAuthCallback")
 );
 
+const SetUsername = lazy(() =>
+  import("../pages/Auth/SetUsername")
+);
+
 const CreateProblem = lazy(() =>
   import("../pages/CreateProblem/CreateProblem")
 );
@@ -125,6 +129,15 @@ const AppRoutes = () => {
             />
 
             {/* Protected */}
+            <Route
+              path="/set-username"
+              element={
+                <RequireAuth>
+                  <SetUsername />
+                </RequireAuth>
+              }
+            />
+
             <Route
               path="/problems/new"
               element={

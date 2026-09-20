@@ -37,17 +37,35 @@ export default function OAuthCallback() {
         setToken(token);
 
         // Fetch user profile from backend
-        const user = await getMeApi();
+        const res = await getMeApi();
+        const userData = res?.user || res;
 
-        // Update auth state and local storage
-        setUser(user);
-        setStoredUser(user);
+        // Update auth state and local storage with clean user object
+        setUser(userData);
+        setStoredUser(userData);
 
-        toast.success(`Welcome to DevTackle, ${user.name || "Developer"}! 👋`, {
-          duration: 4000,
-        });
+        const setupParam =
+          searchParams.get("setupUsername") === "true" ||
+          searchParams.get("isNew") === "true";
 
-        navigate("/explore", { replace: true });
+        const needsUsernameSetup =
+          setupParam ||
+          userData?.isUsernameSet === false ||
+          !userData?.username ||
+          userData.username.startsWith("user_");
+
+        if (needsUsernameSetup) {
+          toast.success(
+            `Welcome to DevTackle, ${userData?.name || "Developer"}! Please choose your username.`,
+            { duration: 4500 }
+          );
+          navigate("/set-username", { replace: true });
+        } else {
+          toast.success(`Welcome back, ${userData?.name || "Developer"}! 👋`, {
+            duration: 4000,
+          });
+          navigate("/explore", { replace: true });
+        }
       } catch (err) {
         console.error("OAuth completion error:", err);
         toast.error("Failed to complete login. Please try again.");

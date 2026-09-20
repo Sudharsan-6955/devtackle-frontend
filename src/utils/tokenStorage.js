@@ -80,7 +80,15 @@ const LEGACY_USER_KEY = "devsolve_user_cache";
 export const getStoredUser = () => {
   try {
     const raw = localStorage.getItem(USER_KEY) || localStorage.getItem(LEGACY_USER_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      // Auto-heal if response wrapper was previously cached
+      if (parsed.user && typeof parsed.user === "object") {
+        return parsed.user;
+      }
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -89,7 +97,9 @@ export const getStoredUser = () => {
 export const setStoredUser = (user) => {
   try {
     if (user) {
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      // Unwrap if passed { success: true, user: { ... } }
+      const cleanUser = user?.user && typeof user.user === "object" ? user.user : user;
+      localStorage.setItem(USER_KEY, JSON.stringify(cleanUser));
     } else {
       localStorage.removeItem(USER_KEY);
       localStorage.removeItem(LEGACY_USER_KEY);

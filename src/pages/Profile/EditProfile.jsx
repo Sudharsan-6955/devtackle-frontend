@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -118,7 +118,10 @@ const getInitials = (name = "") =>
 
 export default function EditProfile() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isSetupUsername = searchParams.get("setupUsername") === "true";
   const fileInputRef = useRef(null);
+  const usernameInputRef = useRef(null);
 
   const {
     profile,
@@ -159,14 +162,24 @@ export default function EditProfile() {
       linkedin: profile.linkedin || "",
       college: profile.college || "",
     });
-  }, [profile, reset]);
+
+    if (isSetupUsername && usernameInputRef.current) {
+      setTimeout(() => {
+        usernameInputRef.current?.focus();
+      }, 100);
+    }
+  }, [profile, reset, isSetupUsername]);
 
   const onSubmit = async (data) => {
     try {
       await updateProfile(data);
 
-      toast.success("Profile updated successfully");
-      navigate("/profile");
+      toast.success(
+        isSetupUsername
+          ? "Username set successfully! Welcome to DevTackle! 🚀"
+          : "Profile updated successfully"
+      );
+      navigate(isSetupUsername ? "/explore" : "/profile");
     } catch (error) {
       toast.error(
         error?.response?.data?.message ||
@@ -345,6 +358,29 @@ export default function EditProfile() {
           className="space-y-5 rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-6 shadow-sm"
           noValidate
         >
+          {/* Onboarding Banner if entering via OAuth setup */}
+          {isSetupUsername && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 p-4 text-amber-950 dark:text-amber-200"
+            >
+              <div className="flex items-start gap-3">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500 text-stone-950 font-bold shadow-sm">
+                  <Sparkles size={18} />
+                </div>
+                <div className="space-y-0.5">
+                  <h3 className="text-sm font-bold text-stone-950 dark:text-white">
+                    Pick your unique DevTackle username
+                  </h3>
+                  <p className="text-xs text-stone-600 dark:text-slate-300 leading-relaxed">
+                    We've fetched your name and avatar from your social account! Please choose your preferred username to complete your profile setup.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
           {/* Avatar */}
 
           <div className="flex items-center gap-4">
@@ -451,6 +487,10 @@ export default function EditProfile() {
                 id="username"
                 className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-3.5 py-2.5 text-sm text-stone-900 dark:text-slate-100 outline-none transition duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                 {...register("username")}
+                ref={(e) => {
+                  register("username").ref(e);
+                  usernameInputRef.current = e;
+                }}
               />
 
               {errors.username && (
@@ -617,19 +657,23 @@ export default function EditProfile() {
               className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 py-3 font-bold text-stone-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isUpdating && (
-                <Loader2 size={15} className="animate-spin" />
+                 <Loader2 size={15} className="animate-spin" />
               )}
 
-              {isUpdating ? "Saving..." : "Save Changes"}
+              {isUpdating
+                ? "Saving..."
+                : isSetupUsername
+                ? "Complete Setup & Continue"
+                : "Save Changes"}
             </motion.button>
 
             <motion.button
               type="button"
               whileTap={{ scale: 0.97 }}
-              onClick={() => navigate("/profile")}
+              onClick={() => navigate(isSetupUsername ? "/explore" : "/profile")}
               className="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800 px-6 py-3 font-semibold text-stone-700 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700"
             >
-              Cancel
+              {isSetupUsername ? "Skip for now" : "Cancel"}
             </motion.button>
           </div>
         </motion.form>

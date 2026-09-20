@@ -19,6 +19,7 @@ import {
 
 import { PROFILE_KEYS } from "../../../features/profile/profile.keys";
 import { useAuth } from "../../../context/useAuth";
+import { setStoredUser } from "../../../utils/tokenStorage";
 
 const PAGE_SIZE = 10;
 const STALE_TIME = 5 * 60 * 1000;
@@ -44,7 +45,7 @@ const getPageParam = ({ pageParam = 1 }) => pageParam;
 
 export const useProfile = (activeTab = null) => {
   const queryClient = useQueryClient();
-  const { user: authUser } = useAuth();
+  const { user: authUser, setUser } = useAuth();
 
   // ========================================
   // PROFILE (Instant Initial Render from Auth)
@@ -208,6 +209,10 @@ export const useProfile = (activeTab = null) => {
         PROFILE_KEYS.me,
         response
       );
+      if (response?.user) {
+        setUser?.(response.user);
+        setStoredUser(response.user);
+      }
     },
   });
 
@@ -223,6 +228,10 @@ export const useProfile = (activeTab = null) => {
         PROFILE_KEYS.me,
         response
       );
+      if (response?.user) {
+        setUser?.(response.user);
+        setStoredUser(response.user);
+      }
     },
   });
 
@@ -238,6 +247,10 @@ export const useProfile = (activeTab = null) => {
         PROFILE_KEYS.me,
         response
       );
+      if (response?.user) {
+        setUser?.(response.user);
+        setStoredUser(response.user);
+      }
     },
   });
 

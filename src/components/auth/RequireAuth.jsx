@@ -3,7 +3,7 @@ import { useAuth } from "../../context/useAuth";
 import PageLoader from "../common/PageLoader";
 
 export default function RequireAuth({ children }) {
-  const { isAuthenticated, authInitializing } = useAuth();
+  const { user, isAuthenticated, authInitializing } = useAuth();
   const location = useLocation();
 
   if (authInitializing) {
@@ -18,6 +18,15 @@ export default function RequireAuth({ children }) {
         state={{ from: location }}
       />
     );
+  }
+
+  // If OAuth user has not confirmed/set their username, enforce setup
+  if (
+    user &&
+    user.isUsernameSet === false &&
+    location.pathname !== "/set-username"
+  ) {
+    return <Navigate to="/set-username" replace />;
   }
 
   return children;
