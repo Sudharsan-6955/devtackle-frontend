@@ -964,7 +964,7 @@ const ProblemDetails = () => {
           <div className="flex flex-col gap-6 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 sm:pt-7 lg:flex-row lg:items-start lg:justify-between lg:px-8">
             {/* Problem content */}
 
-            <div className="space-y-5 lg:max-w-4xl">
+            <div className="space-y-5 flex-1 min-w-0">
               {/* Category + Status */}
 
               <div className="flex flex-wrap items-center gap-3">
@@ -985,7 +985,7 @@ const ProblemDetails = () => {
               {/* Title */}
 
               <div>
-                <h1 className="max-w-4xl text-2xl font-black tracking-tight text-stone-950 dark:text-white sm:text-4xl lg:text-5xl">
+                <h1 className="w-full text-2xl font-black tracking-tight text-stone-950 dark:text-white sm:text-4xl lg:text-5xl">
                   {problem.title}
                 </h1>
 
@@ -1045,15 +1045,9 @@ const ProblemDetails = () => {
                 </div>
               </div>
 
-              {/* Description */}
-
-              <div className="max-w-4xl text-base leading-7 text-stone-600 dark:text-slate-300 sm:text-lg sm:leading-8">
-                <MarkdownRenderer content={problem.description} />
-              </div>
-
               {/* Stats */}
 
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 max-w-lg">
                 <div className="flex items-center gap-3 rounded-2xl bg-stone-50/80 dark:bg-slate-900/80 px-4 py-3 sm:py-4">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-rose-500 shadow-sm">
                     <Heart size={18} />
@@ -1091,7 +1085,7 @@ const ProblemDetails = () => {
 
             {/* Problem actions */}
 
-            <div className="grid grid-cols-3 gap-3 lg:flex lg:flex-col lg:items-stretch">
+            <div className="grid grid-cols-3 gap-3 lg:flex lg:flex-col lg:items-stretch shrink-0">
               {/* LIKE */}
 
               <button
@@ -1158,9 +1152,16 @@ const ProblemDetails = () => {
             </div>
           </div>
 
-          {/* DevTackle AI Copilot (Replaces redundant problem details card) */}
+          {/* Problem Description & Snippets (Full Usual Width) */}
+          <div className="border-t border-stone-200/80 dark:border-slate-800/80 px-4 py-6 sm:px-6 sm:py-7 lg:px-8">
+            <div className="w-full text-base leading-7 text-stone-700 dark:text-slate-300 sm:text-lg sm:leading-8">
+              <MarkdownRenderer content={problem.description} />
+            </div>
+          </div>
 
-          <div className="px-4 pb-6 sm:px-6 sm:pb-8">
+          {/* DevTackle AI Copilot (Full Usual Width) */}
+
+          <div className="px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
             <AICopilotCard
               problem={problem}
               currentUserId={user?._id || user?.id}

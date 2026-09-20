@@ -19,7 +19,7 @@ function CodeBlock({ language, codeString }) {
   };
 
   return (
-    <div className="my-3 overflow-hidden rounded-2xl border border-slate-800/80 bg-[#080b12] text-slate-200 shadow-md">
+    <div className="my-4 w-full overflow-hidden rounded-2xl border border-slate-800/80 bg-[#080b12] text-slate-200 shadow-md">
       {/* Code Header Bar */}
       <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#0d121d] px-4 py-2 text-xs font-mono">
         <span className="font-semibold text-amber-400">
@@ -45,7 +45,7 @@ function CodeBlock({ language, codeString }) {
       </div>
 
       {/* Code Content */}
-      <pre className="overflow-x-auto p-4 text-xs font-mono leading-6 text-slate-200 sm:text-sm custom-code-scroll">
+      <pre className="overflow-x-auto p-4 text-xs font-mono leading-6 text-slate-200 sm:text-sm whitespace-pre-wrap break-words custom-code-scroll">
         <code>{codeString}</code>
       </pre>
     </div>
@@ -66,7 +66,7 @@ export default function MarkdownRenderer({ content = "", className = "" }) {
   }
 
   return (
-    <div className={`prose-custom text-sm leading-7 sm:text-base ${className}`}>
+    <div className={`prose-custom w-full max-w-none text-sm leading-7 sm:text-base ${className}`}>
       <ReactMarkdown
         components={{
           code({ inline, className: codeClassName, children, ...props }) {
