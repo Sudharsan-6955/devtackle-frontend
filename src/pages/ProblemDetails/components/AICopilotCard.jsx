@@ -189,43 +189,28 @@ export default function AICopilotCard({
   };
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-800/80 bg-[#080b12] text-white shadow-2xl transition-all duration-300">
+    <div className="overflow-hidden rounded-3xl border border-stone-200/90 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 shadow-sm transition-colors duration-200">
       {/* =========================================================================
           HEADER BAR
       ========================================================================= */}
-      <div className="flex flex-col gap-3 border-b border-slate-800/80 bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-950 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/40">
-            <Sparkles size={18} className="animate-pulse" />
+      <div className="flex items-center justify-between border-b border-stone-200/80 dark:border-slate-800/80 bg-stone-50/60 dark:bg-slate-900/40 px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 shadow-sm">
+            <Sparkles size={19} className="stroke-[2.2]" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-base sm:text-lg font-bold tracking-tight text-stone-900 dark:text-white">
                 DevTackle AI Copilot
               </h2>
-              <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-400 border border-amber-500/30">
+              <span className="rounded-full bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 Gemini 3.6 Flash
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-stone-500 dark:text-slate-400">
               Instant diagnostic summary & step-by-step debugging blueprint
             </p>
           </div>
-        </div>
-
-        {/* Status Pill */}
-        <div className="flex items-center gap-2 self-start rounded-full border border-slate-800 bg-slate-900/90 px-3.5 py-1.5 text-xs text-slate-300 sm:self-auto">
-          {isUnlocked ? (
-            <>
-              <Unlock size={14} className="text-emerald-400" />
-              <span className="text-emerald-400 font-semibold">Unlocked</span>
-            </>
-          ) : (
-            <>
-              <Lock size={14} className="text-amber-400" />
-              <span className="text-slate-300">Pro Debug Blueprint</span>
-            </>
-          )}
         </div>
       </div>
 
@@ -235,26 +220,26 @@ export default function AICopilotCard({
         ========================================================================= */}
         <div>
           <div className="mb-3.5 flex items-center justify-between">
-            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-              <Layers size={14} className="text-amber-400" />
+            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-slate-400">
+              <Layers size={14} className="text-amber-500 dark:text-amber-400" />
               Quick Summary & Tech Stack (Free)
             </h3>
             {isLoadingSummary && (
-              <span className="flex items-center gap-1.5 text-xs text-amber-400 animate-pulse">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400 animate-pulse">
                 <Loader2 size={13} className="animate-spin" />
                 Analyzing problem...
               </span>
             )}
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {/* Goal Card */}
-            <div className="rounded-2xl border border-slate-800/80 bg-[#0c101a] p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400/90">
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {/* Target Objective */}
+            <div className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-stone-50/70 dark:bg-slate-900/50 p-4 transition-colors">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 <Target size={14} />
                 Target Objective
               </div>
-              <p className="mt-2 text-xs leading-5 text-slate-300 sm:text-sm">
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-slate-300">
                 {summary?.goal ||
                   (isLoadingSummary
                     ? "Generating technical goal..."
@@ -262,13 +247,13 @@ export default function AICopilotCard({
               </p>
             </div>
 
-            {/* Error Card */}
-            <div className="rounded-2xl border border-rose-500/20 bg-rose-950/10 p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-400">
+            {/* Diagnosed Root Cause */}
+            <div className="rounded-2xl border border-rose-200/80 dark:border-rose-500/20 bg-rose-50/60 dark:bg-rose-950/20 p-4 transition-colors">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                 <AlertTriangle size={14} />
                 Diagnosed Root Cause / Error
               </div>
-              <p className="mt-2 text-xs leading-5 text-rose-200 sm:text-sm font-mono">
+              <p className="mt-2 text-xs sm:text-sm font-mono leading-relaxed text-rose-900 dark:text-rose-200">
                 {summary?.error ||
                   (isLoadingSummary
                     ? "Scanning logs and stack traces..."
@@ -277,14 +262,14 @@ export default function AICopilotCard({
             </div>
           </div>
 
-          {/* Tech Stack Pills */}
+          {/* Detected Tech Stack */}
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-slate-400 mr-1">Detected Stack:</span>
+            <span className="text-xs font-semibold text-stone-500 dark:text-slate-400 mr-1">Detected Stack:</span>
             {summary?.techStack && summary.techStack.length > 0 ? (
               summary.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-slate-700/60 bg-slate-800/60 px-2.5 py-1 text-xs font-medium font-mono text-amber-300"
+                  className="rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-2.5 py-1 text-xs font-semibold font-mono text-stone-700 dark:text-amber-300 shadow-xs"
                 >
                   #{tech}
                 </span>
@@ -293,7 +278,7 @@ export default function AICopilotCard({
               (problem?.tags || []).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg border border-slate-700/60 bg-slate-800/60 px-2.5 py-1 text-xs font-medium font-mono text-amber-300"
+                  className="rounded-xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-2.5 py-1 text-xs font-semibold font-mono text-stone-700 dark:text-amber-300 shadow-xs"
                 >
                   #{tag}
                 </span>
@@ -305,31 +290,37 @@ export default function AICopilotCard({
         {/* =========================================================================
             DIVIDER
         ========================================================================= */}
-        <div className="border-t border-slate-800/80" />
+        <div className="border-t border-stone-200/80 dark:border-slate-800/80" />
 
         {/* =========================================================================
             SECTION 2: PRO AI STEP-BY-STEP DEBUG HINT (PAYWALLED)
         ========================================================================= */}
         <div>
-          <div className="mb-3.5 flex items-center justify-between">
-            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-slate-400">
               {isUnlocked ? (
                 <>
-                  <Unlock size={14} className="text-emerald-400" />
+                  <Unlock size={14} className="text-emerald-500 dark:text-emerald-400" />
                   Step-by-Step Debug Blueprint & Code Fix
                 </>
               ) : (
                 <>
-                  <Lock size={14} className="text-amber-400" />
-                  Pro Step-by-Step Debug Solution (Pro)
+                  <Lock size={14} className="text-amber-500 dark:text-amber-400" />
+                  Pro Step-by-Step Debug Blueprint
                 </>
               )}
             </h3>
 
-            {isUnlocked && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-400">
+            {/* Lock / Unlock Badge strictly on the hint section */}
+            {isUnlocked ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 size={13} />
                 Unlocked
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-3 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
+                <Lock size={12} />
+                Locked (₹19)
               </span>
             )}
           </div>
@@ -340,25 +331,25 @@ export default function AICopilotCard({
           {isUnlocked ? (
             <div className="space-y-4">
               {isLoadingHint ? (
-                <div className="flex flex-col items-center justify-center py-10 text-slate-400">
-                  <Loader2 size={28} className="animate-spin text-amber-400 mb-2" />
-                  <p className="text-sm">Synthesizing step-by-step fix...</p>
+                <div className="flex flex-col items-center justify-center py-10 text-stone-500 dark:text-slate-400">
+                  <Loader2 size={28} className="animate-spin text-amber-500 mb-2" />
+                  <p className="text-sm font-medium">Synthesizing step-by-step fix...</p>
                 </div>
               ) : (
                 <>
                   {/* Steps Checklist */}
-                  <div className="rounded-2xl border border-slate-800/80 bg-[#0c101a] p-4 sm:p-5">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+                  <div className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-stone-50/70 dark:bg-slate-900/50 p-4 sm:p-5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3.5">
                       Actionable Debug Steps:
                     </h4>
-                    <div className="space-y-2.5 text-xs leading-6 text-slate-300 sm:text-sm">
+                    <div className="space-y-3 text-xs leading-6 text-stone-700 dark:text-slate-200 sm:text-sm">
                       {hint?.steps && hint.steps.length > 0 ? (
                         hint.steps.map((step, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-[11px] font-bold text-amber-400">
+                          <div key={idx} className="flex items-start gap-3">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
                               {idx + 1}
                             </span>
-                            <span>{step.replace(/^\d+\.\s*/, "")}</span>
+                            <span className="leading-relaxed">{step.replace(/^\d+\.\s*/, "")}</span>
                           </div>
                         ))
                       ) : (
@@ -369,8 +360,8 @@ export default function AICopilotCard({
 
                   {/* Code Fix with Syntax Highlighter & Copy Button */}
                   {hint?.codeFix && (
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
+                    <div className="space-y-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                         Recommended Code Fix:
                       </h4>
                       <MarkdownRenderer
@@ -381,8 +372,8 @@ export default function AICopilotCard({
 
                   {/* Pro Tip / Best Practice */}
                   {hint?.explanation && (
-                    <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-xs leading-6 text-amber-200/90 sm:text-sm">
-                      <strong className="text-amber-400 font-semibold block mb-1">
+                    <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-500/10 p-4 text-xs leading-6 text-stone-700 dark:text-amber-200/90 sm:text-sm">
+                      <strong className="text-amber-700 dark:text-amber-400 font-bold block mb-1">
                         💡 Architect Pro-Tip:
                       </strong>
                       {hint.explanation}
@@ -395,45 +386,45 @@ export default function AICopilotCard({
             /* -------------------------------------------------------------
                LOCKED STATE: PAYWALL CARD WITH BLUR & RAZORPAY
             ------------------------------------------------------------- */
-            <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 text-center sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 dark:border-slate-800 bg-gradient-to-b from-amber-500/5 via-stone-50/50 to-white dark:from-amber-500/10 dark:via-slate-900/40 dark:to-[#0b0f19] p-6 text-center sm:p-8 shadow-xs">
               {/* Subtle background glow */}
               <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-36 w-72 rounded-full bg-amber-500/10 blur-3xl" />
 
-              <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 shadow-inner mb-4">
+              <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/20 to-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 shadow-sm mb-4">
                 <Lock size={26} />
               </div>
 
-              <h4 className="text-lg font-bold text-white sm:text-xl">
+              <h4 className="text-lg font-extrabold text-stone-900 dark:text-white sm:text-xl">
                 Unlock Step-by-Step AI Debug Blueprint
               </h4>
-              <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-slate-400 sm:text-sm">
-                Get an actionable 3-step checklist, line-by-line failure diagnosis, and
+              <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-stone-600 dark:text-slate-400 sm:text-sm">
+                Get an actionable 4-step checklist, line-by-line failure diagnosis, and
                 copy-pasteable verified code fix tailored to this exact problem.
               </p>
 
               {/* Preview Feature List */}
-              <div className="mx-auto my-5 max-w-md rounded-xl border border-slate-800/80 bg-[#080b12]/80 p-3.5 text-left text-xs text-slate-300 space-y-1.5">
+              <div className="mx-auto my-5 max-w-md rounded-2xl border border-stone-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 text-left text-xs sm:text-sm text-stone-700 dark:text-slate-300 space-y-2 shadow-xs">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={13} className="text-amber-400 shrink-0" />
+                  <CheckCircle2 size={14} className="text-amber-500 dark:text-amber-400 shrink-0" />
                   <span>Step-by-step root cause diagnostic walkthrough</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={13} className="text-amber-400 shrink-0" />
+                  <CheckCircle2 size={14} className="text-amber-500 dark:text-amber-400 shrink-0" />
                   <span>Production-ready code fix with syntax highlighting & 1-click copy</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={13} className="text-amber-400 shrink-0" />
+                  <CheckCircle2 size={14} className="text-amber-500 dark:text-amber-400 shrink-0" />
                   <span>Defensive best-practices to prevent production recurrence</span>
                 </div>
               </div>
 
               {/* Action Button: Razorpay Unlock for ₹19 */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5">
+              <div className="flex items-center justify-center mt-6">
                 <button
                   type="button"
                   onClick={handleUnlockWithPayment}
                   disabled={isProcessingPayment}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 bg-[length:200%_auto] hover:bg-right px-8 py-3.5 text-sm font-bold text-stone-950 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-amber-500/25"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-8 py-3.5 text-sm font-bold text-stone-950 shadow-md shadow-amber-500/25 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-amber-500/35 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isProcessingPayment ? (
                     <>
@@ -449,8 +440,8 @@ export default function AICopilotCard({
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-                <ShieldCheck size={13} className="text-emerald-400" />
+              <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-stone-500 dark:text-slate-400">
+                <ShieldCheck size={13} className="text-emerald-500 dark:text-emerald-400" />
                 <span>Secured by Razorpay • Instant access • 100% money-back guarantee</span>
               </div>
             </div>
