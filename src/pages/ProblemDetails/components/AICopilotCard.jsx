@@ -159,6 +159,7 @@ export default function AICopilotCard({
           name: user?.name || user?.username || "DevTackle Member",
           email: user?.email || "",
           contact: user?.phone || user?.phoneNumber || "",
+          method: "upi",
         },
         notes: {
           problemId: String(problem._id),
