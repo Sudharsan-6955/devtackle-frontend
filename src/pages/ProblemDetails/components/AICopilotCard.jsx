@@ -21,6 +21,7 @@ import {
   verifyPaymentApi,
 } from "../../../api/paymentsApi/payment.api";
 import MarkdownRenderer from "../../../components/MarkdownRenderer/MarkdownRenderer";
+import { useAuth } from "../../../context/useAuth";
 
 /**
  * Dynamically loads Razorpay checkout script if not already present
@@ -45,6 +46,7 @@ export default function AICopilotCard({
   currentUserId,
   onUnlockSuccess,
 }) {
+  const { user } = useAuth();
   const [summary, setSummary] = useState(problem?.aiSummary || null);
   const [isLoadingSummary, setIsLoadingSummary] = useState(false);
 
@@ -140,13 +142,70 @@ export default function AICopilotCard({
         throw new Error("Razorpay payment gateway failed to load. Please check your internet connection.");
       }
 
+      const logoUrl =
+        typeof window !== "undefined" && window.location.origin.includes("devtackle.in")
+          ? `${window.location.origin}/logo.png`
+          : "https://www.devtackle.in/logo.png";
+
       const options = {
         key: keyId,
         amount,
-        currency,
+        currency: currency || "INR",
         name: "DevTackle",
-        description: `Unlock AI Debug Hint for "${problem.title.slice(0, 30)}..."`,
+        description: `Unlock AI Debug Blueprint for "${problem.title?.slice(0, 32) || "Problem"}..."`,
+        image: logoUrl,
         order_id: orderId,
+        prefill: {
+          name: user?.name || user?.username || "DevTackle Member",
+          email: user?.email || "",
+          contact: user?.phone || user?.phoneNumber || "",
+        },
+        notes: {
+          problemId: String(problem._id),
+          problemTitle: problem.title || "",
+          feature: "AI Debug Blueprint",
+          platform: "DevTackle",
+        },
+        theme: {
+          color: "#d97706",
+          backdrop_color: "#0f1420",
+        },
+        config: {
+          display: {
+            blocks: {
+              upi: {
+                name: "Pay via UPI / QR Code",
+                instruments: [
+                  {
+                    method: "upi",
+                    flows: ["qr", "intent"],
+                    apps: ["google_pay", "phonepe", "paytm", "bhim", "cred"],
+                  },
+                ],
+              },
+              cardsAndBanks: {
+                name: "Cards, Netbanking & Wallets",
+                instruments: [
+                  { method: "card" },
+                  { method: "netbanking" },
+                  { method: "wallet" },
+                  { method: "emi" },
+                  { method: "paylater" },
+                ],
+              },
+            },
+            sequence: ["block.upi", "block.cardsAndBanks"],
+            preferences: {
+              show_default_blocks: true,
+            },
+          },
+        },
+        modal: {
+          confirm_close: true,
+          ondismiss: () => {
+            toast("Payment cancelled.", { icon: "ℹ️" });
+          },
+        },
         handler: async (response) => {
           try {
             toast.loading("Verifying payment signature with backend...", { id: "rzp_verify" });
@@ -168,14 +227,6 @@ export default function AICopilotCard({
             toast.dismiss("rzp_verify");
             toast.error(verifyErr.response?.data?.message || "Payment verification failed.");
           }
-        },
-        theme: {
-          color: "#f59e0b",
-        },
-        modal: {
-          ondismiss: () => {
-            toast("Payment cancelled.", { icon: "ℹ️" });
-          },
         },
       };
 
@@ -440,9 +491,14 @@ export default function AICopilotCard({
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-stone-500 dark:text-slate-400">
-                <ShieldCheck size={13} className="text-emerald-500 dark:text-emerald-400" />
-                <span>Secured by Razorpay • Instant access • 100% money-back guarantee</span>
+              <div className="mt-4 flex flex-col items-center justify-center gap-1.5 text-center">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-stone-600 dark:text-slate-300">
+                  <ShieldCheck size={13} className="text-emerald-500 dark:text-emerald-400" />
+                  <span>Secured by Razorpay • Instant access • 100% money-back guarantee</span>
+                </div>
+                <div className="text-[10.5px] text-stone-500 dark:text-slate-400 tracking-wide font-normal">
+                  UPI (GPay • PhonePe • Paytm • QR Code) • Cards • Netbanking • Wallets • Pay Later
+                </div>
               </div>
             </div>
           )}

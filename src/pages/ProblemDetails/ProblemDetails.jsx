@@ -134,7 +134,7 @@ function SolutionCard({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         {/* Author + Content */}
 
-        <div className="flex items-start gap-3 sm:gap-4">
+        <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-sm font-bold text-amber-600 dark:text-amber-400 sm:h-12 sm:w-12">
             {solution.author?.avatar?.url ? (
               <img
@@ -166,7 +166,7 @@ function SolutionCard({
 
         {/* Actions */}
 
-        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center lg:self-start">
+        <div className="flex flex-row items-center gap-2.5 shrink-0 self-start">
 
           {/* UPVOTE */}
 
@@ -653,6 +653,12 @@ const ProblemDetails = () => {
       await queryClient.invalidateQueries({
         queryKey: ["problems"],
       });
+
+      toast.success(
+        updatedSolution.isAccepted
+          ? "Solution accepted successfully!"
+          : "Solution acceptance removed."
+      );
     } catch (error) {
       console.error("Accept solution failed:", error);
 

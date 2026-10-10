@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { useCreateProblem } from "./hooks/useCreateProblem";
 
 const CATEGORIES = [
@@ -80,9 +81,18 @@ export default function CreateProblem() {
         tags,
       });
 
+      toast.success("Problem posted successfully!");
       navigate("/explore");
     } catch (error) {
       console.error("Create problem failed:", error);
+      const msg =
+        error?.response?.data?.message ||
+        "Failed to create problem. Please check your inputs.";
+      toast.error(msg);
+      if (error?.response?.status === 401) {
+        toast.error("Your session has expired. Please log in again.");
+        navigate("/login");
+      }
     }
   };
 
