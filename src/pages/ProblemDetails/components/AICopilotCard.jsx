@@ -171,6 +171,14 @@ export default function AICopilotCard({
           color: "#d97706",
           backdrop_color: "#0f1420",
         },
+        checkout: {
+          method: {
+            upi: true,
+            card: true,
+            netbanking: true,
+            wallet: true,
+          },
+        },
         modal: {
           confirm_close: true,
           ondismiss: () => {
