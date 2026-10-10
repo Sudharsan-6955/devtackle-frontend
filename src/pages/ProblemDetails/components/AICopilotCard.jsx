@@ -170,36 +170,6 @@ export default function AICopilotCard({
           color: "#d97706",
           backdrop_color: "#0f1420",
         },
-        config: {
-          display: {
-            blocks: {
-              upi: {
-                name: "Pay via UPI / QR Code",
-                instruments: [
-                  {
-                    method: "upi",
-                    flows: ["qr", "intent"],
-                    apps: ["google_pay", "phonepe", "paytm", "bhim", "cred"],
-                  },
-                ],
-              },
-              cardsAndBanks: {
-                name: "Cards, Netbanking & Wallets",
-                instruments: [
-                  { method: "card" },
-                  { method: "netbanking" },
-                  { method: "wallet" },
-                  { method: "emi" },
-                  { method: "paylater" },
-                ],
-              },
-            },
-            sequence: ["block.upi", "block.cardsAndBanks"],
-            preferences: {
-              show_default_blocks: true,
-            },
-          },
-        },
         modal: {
           confirm_close: true,
           ondismiss: () => {
