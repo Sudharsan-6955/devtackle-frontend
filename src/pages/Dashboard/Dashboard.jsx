@@ -235,9 +235,9 @@ export default function Dashboard() {
   const currentUser = profile || user;
 
   const displayName =
-    currentUser?.username
-      ? `@${currentUser.username}`
-      : currentUser?.name?.split(" ")[0] || "there";
+    currentUser?.username ||
+    currentUser?.name?.split(" ")[0] ||
+    "there";
 
   const greeting = getDynamicGreeting();
 

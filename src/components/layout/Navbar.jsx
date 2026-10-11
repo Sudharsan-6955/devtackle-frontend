@@ -99,14 +99,14 @@ const Navbar = () => {
 
                 <Link
                   to="/profile"
-                  title={user?.username ? `@${user.username}` : (user?.name || "Profile")}
-                  aria-label={`Profile: ${user?.username ? `@${user.username}` : (user?.name || "Profile")}`}
+                  title={user?.username || user?.name || "Profile"}
+                  aria-label={`Profile: ${user?.username || user?.name || "Profile"}`}
                   className="group flex items-center gap-2 rounded-full p-0.5 text-sm font-medium transition-all duration-200 hover:ring-2 hover:ring-amber-500/50 cursor-pointer"
                 >
                   {avatarUrl ? (
                     <img
                       src={avatarUrl}
-                      alt={user?.username ? `@${user.username}` : (user?.name || "Profile")}
+                      alt={user?.username || user?.name || "Profile"}
                       className="h-8 w-8 rounded-full object-cover ring-1 ring-amber-500/30 shadow-sm"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";

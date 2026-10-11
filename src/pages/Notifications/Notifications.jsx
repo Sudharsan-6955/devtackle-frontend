@@ -36,9 +36,9 @@ const ICONS = {
 
 const getNotificationText = (notification) => {
   const senderName =
-    notification.sender?.username
-      ? `@${notification.sender.username}`
-      : notification.sender?.name || "Someone";
+    notification.sender?.username ||
+    notification.sender?.name ||
+    "Someone";
 
   switch (notification.type) {
     case "solution_added":

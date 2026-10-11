@@ -370,7 +370,7 @@ function MobileProfileIcon({
       to="/profile"
       onClick={closeMenu}
       aria-label="Profile"
-      title={user?.username ? `@${user.username}` : "Profile"}
+      title={user?.username || user?.name || "Profile"}
       className="group relative cursor-pointer"
     >
       <div
@@ -382,7 +382,7 @@ function MobileProfileIcon({
         {avatarUrl ? (
           <img
             src={avatarUrl}
-            alt={user?.username ? `@${user.username}` : (user?.name || "Profile")}
+            alt={user?.username || user?.name || "Profile"}
             width="40"
             height="40"
             decoding="async"

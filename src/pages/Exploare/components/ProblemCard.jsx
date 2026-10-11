@@ -115,7 +115,7 @@ const ProblemCard = ({ problem }) => {
                 {problem.author?.avatar?.url ? (
                   <img
                     src={problem.author.avatar.url}
-                    alt={problem.author?.username ? `@${problem.author.username}` : "Author"}
+                    alt={problem.author?.username || "Author"}
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -127,7 +127,7 @@ const ProblemCard = ({ problem }) => {
 
               <div>
                 <h3 className="text-base font-bold text-stone-900 dark:text-white sm:text-lg">
-                  @{problem.author?.username || "developer"}
+                  {problem.author?.username || "developer"}
                 </h3>
 
                 <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-stone-400 dark:text-slate-500 sm:text-xs">

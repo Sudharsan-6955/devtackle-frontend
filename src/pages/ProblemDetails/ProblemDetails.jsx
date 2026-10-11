@@ -139,7 +139,7 @@ function SolutionCard({
             {solution.author?.avatar?.url ? (
               <img
                 src={solution.author.avatar.url}
-                alt={solution.author?.username ? `@${solution.author.username}` : "Author"}
+                alt={solution.author?.username || "Author"}
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -150,7 +150,7 @@ function SolutionCard({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <h3 className="text-base font-bold text-stone-950 dark:text-white sm:text-lg">
-                @{solution.author?.username || "developer"}
+                {solution.author?.username || "developer"}
               </h3>
 
               <span className="flex items-center gap-1 text-xs text-stone-400 dark:text-slate-500 sm:text-sm">
@@ -1011,7 +1011,7 @@ const ProblemDetails = () => {
                               .avatar.url
                           }
                           alt={
-                            problem.author?.username ? `@${problem.author.username}` : "Author"
+                            problem.author?.username || "Author"
                           }
                           className="h-full w-full object-cover"
                         />
@@ -1022,7 +1022,7 @@ const ProblemDetails = () => {
 
                     <div>
                       <p className="text-sm font-semibold text-stone-900 dark:text-white sm:text-base">
-                        @{problem.author?.username ||
+                        {problem.author?.username ||
                           "developer"}
                       </p>
 
