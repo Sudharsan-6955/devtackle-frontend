@@ -222,7 +222,7 @@ function RegisterForm() {
               type="button"
               onClick={() => setShowConfirm(!showConfirm)}
               aria-label={showConfirm ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-stone-400 hover:text-amber-500 dark:text-slate-500 dark:hover:text-amber-400 transition"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-stone-400 hover:text-amber-500 dark:text-slate-500 dark:hover:text-amber-400 transition cursor-pointer"
             >
               {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>

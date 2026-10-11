@@ -83,7 +83,7 @@ const FilterBar = ({
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:text-stone-600 dark:text-slate-500 dark:hover:text-slate-300 transition"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:text-stone-600 dark:text-slate-500 dark:hover:text-slate-300 transition cursor-pointer"
             >
               <X size={15} />
             </button>
@@ -152,7 +152,7 @@ const FilterBar = ({
               type="button"
               onClick={handleReset}
               title="Reset all filters"
-              className="inline-flex h-11 sm:h-12 items-center gap-1.5 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/60 dark:bg-rose-950/20 px-3 text-xs font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-100 dark:hover:bg-rose-950/40 shrink-0"
+              className="inline-flex h-11 sm:h-12 items-center gap-1.5 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/60 dark:bg-rose-950/20 px-3 text-xs font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-100 dark:hover:bg-rose-950/40 shrink-0 cursor-pointer"
             >
               <RotateCcw size={13} />
               <span className="hidden sm:inline">Reset</span>
@@ -186,7 +186,7 @@ const FilterBar = ({
                   key={cat.id}
                   type="button"
                   onClick={() => onCategoryChange(cat.id)}
-                  className={`inline-flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer ${
                     isActive
                       ? "bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/25 ring-2 ring-amber-500/20"
                       : "border border-stone-200/80 dark:border-slate-800/80 bg-stone-50/70 dark:bg-slate-900/70 text-stone-600 dark:text-slate-300 hover:border-amber-500/40 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-slate-800"

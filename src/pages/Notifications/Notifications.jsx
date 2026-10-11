@@ -36,7 +36,9 @@ const ICONS = {
 
 const getNotificationText = (notification) => {
   const senderName =
-    notification.sender?.name || "Someone";
+    notification.sender?.username
+      ? `@${notification.sender.username}`
+      : notification.sender?.name || "Someone";
 
   switch (notification.type) {
     case "solution_added":
@@ -323,7 +325,7 @@ export default function Notifications() {
                                 notification
                               )
                             }
-                            className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+                            className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors cursor-pointer ${
                               !notification.isRead
                                 ? "border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/15"
                                 : "border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 hover:bg-stone-50 dark:hover:bg-slate-800/60"

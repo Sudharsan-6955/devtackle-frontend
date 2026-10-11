@@ -690,7 +690,7 @@ export default function Profile() {
                 {optimizedAvatarUrl ? (
                   <img
                     src={optimizedAvatarUrl}
-                    alt={profile.name || profile.username}
+                    alt={profile.username ? `@${profile.username}` : (profile.name || "Profile")}
                     width={112}
                     height={112}
                     loading="eager"
@@ -699,7 +699,7 @@ export default function Profile() {
                   />
                 ) : (
                   <div className="grid h-24 w-24 sm:h-28 sm:w-28 place-items-center rounded-3xl border-4 border-white dark:border-[#0f1420] bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 text-2xl sm:text-3xl font-black text-stone-950 shadow-xl ring-2 ring-amber-500/30">
-                    {getInitials(profile.name)}
+                    {(profile.username || profile.name || "U").charAt(0).toUpperCase()}
                   </div>
                 )}
               </div>
@@ -709,7 +709,7 @@ export default function Profile() {
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}>
                   <Link
                     to="/profile/edit"
-                    className="inline-flex items-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 sm:px-5 py-2.5 text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all duration-200"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 sm:px-5 py-2.5 text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all duration-200 cursor-pointer"
                   >
                     <Pencil size={15} />
                     <span>Edit Profile</span>
@@ -722,7 +722,7 @@ export default function Profile() {
                   whileTap={{ scale: 0.96 }}
                   onClick={handleLogout}
                   aria-label="Log out of your account"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/25 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-600 dark:text-rose-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/25 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-600 dark:text-rose-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer"
                 >
                   <LogOut size={15} />
                   <span>Logout</span>
@@ -734,7 +734,7 @@ export default function Profile() {
             <div className="mt-4 sm:mt-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-950 dark:text-white">
-                  {profile.name || "Unnamed User"}
+                  @{profile.username || "user"}
                 </h1>
                 {profile.headline && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
@@ -899,7 +899,7 @@ export default function Profile() {
                   type="button"
                   onClick={() => setTab(tabName)}
                   onMouseEnter={() => prefetchTab(tabName)}
-                  className={`relative shrink-0 px-3 py-3 text-sm font-semibold transition-colors ${isActive
+                  className={`relative shrink-0 px-3 py-3 text-sm font-semibold transition-colors cursor-pointer ${isActive
                       ? "text-stone-950 dark:text-white"
                       : "text-stone-400 dark:text-slate-500 hover:text-stone-600 dark:hover:text-slate-300"
                     }`}
@@ -980,7 +980,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreProblems
                             }
-                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 cursor-pointer active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreProblems
                               ? "Loading..."
@@ -1038,7 +1038,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreSolutions
                             }
-                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 cursor-pointer active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreSolutions
                               ? "Loading..."
@@ -1102,7 +1102,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreBookmarks
                             }
-                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 cursor-pointer active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreBookmarks
                               ? "Loading..."
@@ -1162,7 +1162,7 @@ export default function Profile() {
                             disabled={
                               isLoadingMoreActivity
                             }
-                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-full border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-2 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition-colors hover:bg-stone-50 dark:hover:bg-slate-800 hover:border-amber-500/50 hover:text-amber-500 cursor-pointer active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {isLoadingMoreActivity
                               ? "Loading..."

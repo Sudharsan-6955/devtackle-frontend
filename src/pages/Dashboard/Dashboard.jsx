@@ -234,8 +234,10 @@ export default function Dashboard() {
 
   const currentUser = profile || user;
 
-  const firstName =
-    currentUser?.name?.split(" ")[0] || "there";
+  const displayName =
+    currentUser?.username
+      ? `@${currentUser.username}`
+      : currentUser?.name?.split(" ")[0] || "there";
 
   const greeting = getDynamicGreeting();
 
@@ -333,7 +335,7 @@ export default function Dashboard() {
           </p>
 
           <h1 className="mt-1 break-words text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Welcome back, {firstName}
+            Welcome back, {displayName}
           </h1>
 
           <p className="mt-2 max-w-2xl break-words text-sm leading-6 text-stone-900/80 sm:text-base">

@@ -26,7 +26,7 @@ const Navbar = () => {
   const closeMenu = () => setIsOpen(false);
 
   const initials =
-    user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+    (user?.username || user?.name || "U")?.trim()?.charAt(0)?.toUpperCase() || "U";
 
   const avatarUrl =
     user?.avatar?.url || (typeof user?.avatar === "string" ? user.avatar : null);
@@ -83,7 +83,7 @@ const Navbar = () => {
                       ? `Notifications, ${unreadNotificationCount} unread`
                       : "Notifications"
                   }
-                  className="relative flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-amber-500 dark:hover:text-amber-400"
+                  className="relative flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-slate-700 dark:text-slate-300 transition-colors duration-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer"
                 >
                   <Bell size={17} />
 
@@ -99,14 +99,14 @@ const Navbar = () => {
 
                 <Link
                   to="/profile"
-                  title={user.name}
-                  aria-label={`Profile: ${user.name}`}
-                  className="group flex items-center gap-2 rounded-full p-0.5 text-sm font-medium transition-all duration-200 hover:ring-2 hover:ring-amber-500/50"
+                  title={user?.username ? `@${user.username}` : (user?.name || "Profile")}
+                  aria-label={`Profile: ${user?.username ? `@${user.username}` : (user?.name || "Profile")}`}
+                  className="group flex items-center gap-2 rounded-full p-0.5 text-sm font-medium transition-all duration-200 hover:ring-2 hover:ring-amber-500/50 cursor-pointer"
                 >
                   {avatarUrl ? (
                     <img
                       src={avatarUrl}
-                      alt={user.name || "Profile"}
+                      alt={user?.username ? `@${user.username}` : (user?.name || "Profile")}
                       className="h-8 w-8 rounded-full object-cover ring-1 ring-amber-500/30 shadow-sm"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";

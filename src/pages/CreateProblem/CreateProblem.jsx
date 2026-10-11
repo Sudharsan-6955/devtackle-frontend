@@ -140,14 +140,14 @@ export default function CreateProblem() {
               <button
                 type="submit"
                 disabled={isPending}
-                className="flex-1 h-12 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/25 transition hover:scale-[1.01] active:scale-[0.98] disabled:opacity-60"
+                className="flex-1 h-12 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/25 transition hover:scale-[1.01] active:scale-[0.98] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isPending ? "Posting..." : "Post Problem"}
               </button>
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="h-12 rounded-2xl bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-300 px-6 font-semibold transition hover:bg-stone-200 dark:hover:bg-slate-700"
+                className="h-12 rounded-2xl bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-slate-300 px-6 font-semibold transition hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer"
               >
                 Cancel
               </button>
@@ -162,7 +162,7 @@ export default function CreateProblem() {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-2 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-4 py-3 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
+                  className="mt-2 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-4 py-3 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 cursor-pointer"
                 >
                   <option value="" className="bg-white dark:bg-slate-900">Select category</option>
 
@@ -185,7 +185,7 @@ export default function CreateProblem() {
                 {tags.map((t) => (
                   <span key={t} className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
                     #{t}
-                    <button onClick={() => removeTag(t)} className="text-xs text-amber-500 hover:text-amber-700">×</button>
+                    <button onClick={() => removeTag(t)} className="text-xs text-amber-500 hover:text-amber-700 cursor-pointer">×</button>
                   </span>
                 ))}
               </div>
@@ -196,7 +196,7 @@ export default function CreateProblem() {
                   placeholder="Add tag..."
                   className="flex-1 rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-3 py-2 text-sm text-stone-900 dark:text-slate-100 outline-none transition focus:border-amber-500"
                 />
-                <button type="button" onClick={addTag} className="rounded-2xl bg-amber-500 text-stone-950 font-bold px-4 py-2 hover:bg-amber-400">+</button>
+                <button type="button" onClick={addTag} className="rounded-2xl bg-amber-500 text-stone-950 font-bold px-4 py-2 hover:bg-amber-400 cursor-pointer">+</button>
               </div>
               <p className="mt-2 text-xs text-stone-400 dark:text-slate-500">{tags.length}/5 tags</p>
             </div>

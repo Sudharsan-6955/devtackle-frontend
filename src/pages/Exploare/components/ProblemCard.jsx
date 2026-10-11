@@ -111,12 +111,26 @@ const ProblemCard = ({ problem }) => {
           {/* Author */}
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400">
+                {problem.author?.avatar?.url ? (
+                  <img
+                    src={problem.author.avatar.url}
+                    alt={problem.author?.username ? `@${problem.author.username}` : "Author"}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span>
+                    {(problem.author?.username || "u").charAt(0).toUpperCase()}
+                  </span>
+                )}
+              </div>
+
               <div>
                 <h3 className="text-base font-bold text-stone-900 dark:text-white sm:text-lg">
-                  {problem.author?.name || "Unknown User"}
+                  @{problem.author?.username || "developer"}
                 </h3>
 
-                <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-stone-400 dark:text-slate-500 sm:text-xs">
+                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-stone-400 dark:text-slate-500 sm:text-xs">
                   <Clock3 size={13} />
 
                   {formatDistanceToNow(
@@ -152,7 +166,18 @@ const ProblemCard = ({ problem }) => {
         </div>
 
         {/* Title */}
-        <h2 className="mt-4 text-lg font-bold leading-snug text-stone-900 dark:text-white transition-colors duration-200 group-hover:text-amber-500 dark:group-hover:text-amber-400 sm:mt-5 sm:text-xl lg:text-2xl">
+        <h2
+          onClick={handleViewProblem}
+          role="link"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleViewProblem();
+            }
+          }}
+          className="mt-4 text-lg font-bold leading-snug text-stone-900 dark:text-white transition-colors duration-200 hover:text-amber-500 dark:hover:text-amber-400 cursor-pointer sm:mt-5 sm:text-xl lg:text-2xl"
+        >
           {problem.title}
         </h2>
 

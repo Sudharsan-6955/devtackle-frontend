@@ -107,13 +107,10 @@ const LINK_FIELDS = [
   },
 ];
 
-const getInitials = (name = "") =>
-  name
+const getInitials = (val = "") =>
+  val
     .trim()
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
+    .charAt(0)
     .toUpperCase() || "U";
 
 export default function EditProfile() {
@@ -172,7 +169,12 @@ export default function EditProfile() {
 
   const onSubmit = async (data) => {
     try {
-      await updateProfile(data);
+      const cleanData = {
+        ...data,
+        name: data.name?.trim(),
+        username: data.username ? data.username.toLowerCase().trim() : undefined,
+      };
+      await updateProfile(cleanData);
 
       toast.success(
         isSetupUsername
@@ -404,7 +406,7 @@ export default function EditProfile() {
                 type="button"
                 onClick={handleAvatarClick}
                 disabled={isUploadingAvatar || isRemovingAvatar}
-                className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-white dark:border-slate-900 bg-amber-500 text-stone-950 transition-all hover:bg-amber-400 active:scale-90 disabled:opacity-60"
+                className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-white dark:border-slate-900 bg-amber-500 text-stone-950 transition-all hover:bg-amber-400 cursor-pointer active:scale-90 disabled:opacity-60 disabled:cursor-not-allowed"
                 aria-label="Change profile photo"
               >
                 {isUploadingAvatar ? (
@@ -437,7 +439,7 @@ export default function EditProfile() {
                   type="button"
                   onClick={handleRemoveAvatar}
                   disabled={isUploadingAvatar || isRemovingAvatar}
-                  className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-rose-500 hover:text-rose-600 disabled:opacity-50"
+                  className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-rose-500 hover:text-rose-600 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isRemovingAvatar ? (
                     <Loader2 size={12} className="animate-spin" />
@@ -654,7 +656,7 @@ export default function EditProfile() {
               type="submit"
               whileTap={{ scale: 0.97 }}
               disabled={isUpdating}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 py-3 font-bold text-stone-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 py-3 font-bold text-stone-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.01] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isUpdating && (
                  <Loader2 size={15} className="animate-spin" />
@@ -671,7 +673,7 @@ export default function EditProfile() {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => navigate(isSetupUsername ? "/explore" : "/profile")}
-              className="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800 px-6 py-3 font-semibold text-stone-700 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700"
+              className="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800 px-6 py-3 font-semibold text-stone-700 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700 cursor-pointer"
             >
               {isSetupUsername ? "Skip for now" : "Cancel"}
             </motion.button>

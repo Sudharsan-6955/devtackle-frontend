@@ -85,7 +85,7 @@ const Pagination = ({
           className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-150 active:scale-95 ${
             currentPage === 1
               ? "cursor-not-allowed border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-900/50 text-stone-300 dark:text-slate-700"
-              : "border-stone-200 dark:border-slate-800 bg-white dark:bg-[#0f1420] text-stone-700 dark:text-slate-300 hover:scale-105 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-500"
+              : "border-stone-200 dark:border-slate-800 bg-white dark:bg-[#0f1420] text-stone-700 dark:text-slate-300 hover:scale-105 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-500 cursor-pointer"
           }`}
         >
           <ChevronLeft size={18} />
@@ -122,7 +122,7 @@ const Pagination = ({
               aria-current={
                 active ? "page" : undefined
               }
-              className={`relative h-11 w-11 rounded-xl text-sm font-bold transition-all duration-150 active:scale-95 ${
+              className={`relative h-11 w-11 rounded-xl text-sm font-bold transition-all duration-150 active:scale-95 cursor-pointer ${
                 active
                   ? "bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-stone-950 shadow-md shadow-amber-500/25"
                   : "border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#0f1420] text-stone-700 dark:text-slate-300 hover:scale-105 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-500"
@@ -150,7 +150,7 @@ const Pagination = ({
           className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-150 active:scale-95 ${
             currentPage === totalPages
               ? "cursor-not-allowed border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-900/50 text-stone-300 dark:text-slate-700"
-              : "border-stone-200 dark:border-slate-800 bg-white dark:bg-[#0f1420] text-stone-700 dark:text-slate-300 hover:scale-105 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-500"
+              : "border-stone-200 dark:border-slate-800 bg-white dark:bg-[#0f1420] text-stone-700 dark:text-slate-300 hover:scale-105 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-500 cursor-pointer"
           }`}
         >
           <ChevronRight size={18} />

@@ -295,7 +295,7 @@ export default function SetUsername() {
                           setUsername(suggestion);
                           setError("");
                         }}
-                        className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                           username === suggestion
                             ? "border-amber-500 bg-amber-500 text-stone-950 shadow-sm"
                             : "border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-stone-600 dark:text-slate-300 hover:border-amber-500/50 hover:text-amber-500"
@@ -314,7 +314,7 @@ export default function SetUsername() {
                   type="submit"
                   whileTap={{ scale: 0.98 }}
                   disabled={submitting || !username.trim()}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 py-3 text-sm font-bold text-stone-950 shadow-lg shadow-amber-500/25 transition hover:scale-[1.01] hover:shadow-xl hover:shadow-amber-500/30 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 py-3 text-sm font-bold text-stone-950 shadow-lg shadow-amber-500/25 transition hover:scale-[1.01] hover:shadow-xl hover:shadow-amber-500/30 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>

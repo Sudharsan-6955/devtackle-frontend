@@ -179,7 +179,7 @@ const Bookmarks = () => {
                           bookmarked: true,
                         })
                       }
-                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-stone-100 dark:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-slate-300 transition hover:bg-rose-500/10 hover:text-rose-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-stone-100 dark:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-slate-300 transition hover:bg-rose-500/10 hover:text-rose-500 cursor-pointer active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Trash2 size={16} />
 

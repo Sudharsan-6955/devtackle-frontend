@@ -139,17 +139,18 @@ function SolutionCard({
             {solution.author?.avatar?.url ? (
               <img
                 src={solution.author.avatar.url}
-                alt={solution.author.name}
+                alt={solution.author?.username ? `@${solution.author.username}` : "Author"}
                 className="h-full w-full object-cover"
               />
             ) : (
-              getInitials(solution.author?.name))}
+              (solution.author?.username || "u").charAt(0).toUpperCase()
+            )}
           </div>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <h3 className="text-base font-bold text-stone-950 dark:text-white sm:text-lg">
-                {solution.author?.name || "Unknown User"}
+                @{solution.author?.username || "developer"}
               </h3>
 
               <span className="flex items-center gap-1 text-xs text-stone-400 dark:text-slate-500 sm:text-sm">
@@ -174,12 +175,11 @@ function SolutionCard({
             type="button"
             onClick={() => onUpvote(solution)}
             disabled={isOwner}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition ${solution.upvoted
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition active:scale-95 ${
+              isOwner ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+            } ${solution.upvoted
               ? "bg-amber-500 text-stone-950 shadow-sm shadow-amber-500/25"
               : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
-              } ${isOwner
-                ? "cursor-not-allowed opacity-50"
-                : ""
               }`}
           >
             <ArrowUp
@@ -201,11 +201,15 @@ function SolutionCard({
               type="button"
               onClick={() => onAccept(solution)}
               disabled={!canAccept && !solution.isAccepted}
-              className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${solution.isAccepted
+              className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 ${
+                !canAccept && !solution.isAccepted
+                  ? "cursor-not-allowed bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-600 opacity-60"
+                  : "cursor-pointer"
+              } ${solution.isAccepted
                 ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-rose-500/10 hover:text-rose-500"
                 : canAccept
                   ? "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-400 hover:bg-emerald-500/10 hover:text-emerald-500"
-                  : "cursor-not-allowed bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-600"
+                  : ""
                 }`}
             >
               <CheckCircle2 size={16} />
@@ -214,13 +218,13 @@ function SolutionCard({
             </button>
           )}
 
-          {/* DELETE — ADD HERE */}
+          {/* DELETE */}
 
           {isOwner && !solution.isAccepted && (
             <button
               type="button"
               onClick={() => onDelete(solution)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-500/10 border border-rose-500/20 px-4 py-2 text-sm font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-500/20"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-500/10 border border-rose-500/20 px-4 py-2 text-sm font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-500/20 cursor-pointer active:scale-95"
             >
               <Trash2 size={16} />
               Delete
@@ -939,7 +943,7 @@ const ProblemDetails = () => {
         <div className="mb-6 flex items-center justify-between">
           <Link
             to="/explore"
-            className="inline-flex items-center gap-2 rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition hover:border-amber-500/50 hover:text-amber-500"
+            className="inline-flex items-center gap-2 rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition hover:border-amber-500/50 hover:text-amber-500 cursor-pointer"
           >
             <ArrowLeft size={16} />
             Back to Explore
@@ -948,7 +952,7 @@ const ProblemDetails = () => {
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="inline-flex items-center gap-2 rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 px-3.5 py-2.5 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition hover:border-amber-500/50 hover:text-amber-500 md:hidden"
+            className="inline-flex items-center gap-2 rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 px-3.5 py-2.5 text-sm font-semibold text-stone-700 dark:text-slate-300 shadow-sm transition hover:border-amber-500/50 hover:text-amber-500 md:hidden cursor-pointer"
           >
             <span className="flex flex-col gap-1.5">
               <span className="h-0.5 w-5 rounded-full bg-current" />
@@ -1007,21 +1011,19 @@ const ProblemDetails = () => {
                               .avatar.url
                           }
                           alt={
-                            problem.author.name
+                            problem.author?.username ? `@${problem.author.username}` : "Author"
                           }
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        getInitials(
-                          problem.author?.name
-                        )
+                        (problem.author?.username || "u").charAt(0).toUpperCase()
                       )}
                     </div>
 
                     <div>
                       <p className="text-sm font-semibold text-stone-900 dark:text-white sm:text-base">
-                        {problem.author?.name ||
-                          "Unknown User"}
+                        @{problem.author?.username ||
+                          "developer"}
                       </p>
 
                       <p className="flex items-center gap-2 text-xs text-stone-400 dark:text-slate-500 sm:text-sm">
@@ -1098,7 +1100,9 @@ const ProblemDetails = () => {
                 type="button"
                 disabled={isLiking}
                 onClick={handleProblemLike}
-                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm ${problem.liked
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm active:scale-95 ${
+                  isLiking ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                } ${problem.liked
                   ? "bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400"
                   : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700"
                   }`}
@@ -1121,12 +1125,11 @@ const ProblemDetails = () => {
                 type="button"
                 disabled={isBookmarking}
                 onClick={handleBookmark}
-                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm ${problem.bookmarked
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm active:scale-95 ${
+                  isBookmarking ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                } ${problem.bookmarked
                   ? "bg-amber-500 text-stone-950 font-bold shadow-md shadow-amber-500/25"
                   : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
-                  } ${isBookmarking
-                    ? "cursor-not-allowed opacity-60"
-                    : ""
                   }`}
               >
                 <Bookmark
@@ -1145,12 +1148,13 @@ const ProblemDetails = () => {
 
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
                   navigator.clipboard?.writeText(
                     window.location.href
-                  )
-                }
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-100 dark:bg-slate-800 px-3 py-3 text-xs font-semibold text-stone-600 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700 sm:px-5 sm:text-sm"
+                  );
+                  toast.success("Problem link copied to clipboard! 📋");
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-100 dark:bg-slate-800 px-3 py-3 text-xs font-semibold text-stone-600 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700 sm:px-5 sm:text-sm cursor-pointer active:scale-95"
               >
                 <Share2 size={18} />
                 Share
@@ -1288,7 +1292,7 @@ const ProblemDetails = () => {
                     isSubmitting ||
                     solutionContent.trim().length < 10
                   }
-                  className="inline-flex items-center justify-center gap-2 self-end rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-6 py-3 text-sm font-bold text-stone-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 self-end rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-6 py-3 text-sm font-bold text-stone-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.02] cursor-pointer active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Send size={16} />
 

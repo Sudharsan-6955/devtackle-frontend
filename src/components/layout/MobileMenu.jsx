@@ -360,7 +360,7 @@ function MobileProfileIcon({
     location.pathname.startsWith("/profile/");
 
   const initials =
-    user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+    (user?.username || user?.name || "U")?.trim()?.charAt(0)?.toUpperCase() || "U";
 
   const avatarUrl =
     user?.avatar?.url || (typeof user?.avatar === "string" ? user.avatar : null);
@@ -370,8 +370,8 @@ function MobileProfileIcon({
       to="/profile"
       onClick={closeMenu}
       aria-label="Profile"
-      title="Profile"
-      className="group relative"
+      title={user?.username ? `@${user.username}` : "Profile"}
+      className="group relative cursor-pointer"
     >
       <div
         className={`rounded-2xl p-[2px] transition-[background-color,box-shadow] duration-200 ${isActive
@@ -382,7 +382,7 @@ function MobileProfileIcon({
         {avatarUrl ? (
           <img
             src={avatarUrl}
-            alt={user.name || user.username || "Profile"}
+            alt={user?.username ? `@${user.username}` : (user?.name || "Profile")}
             width="40"
             height="40"
             decoding="async"
