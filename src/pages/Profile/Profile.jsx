@@ -734,7 +734,7 @@ export default function Profile() {
             <div className="mt-4 sm:mt-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-950 dark:text-white">
-                  {profile.username || "user"}
+                  {profile.name || profile.username || "User"}
                 </h1>
                 {profile.headline && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
@@ -742,6 +742,12 @@ export default function Profile() {
                   </span>
                 )}
               </div>
+
+              {profile.username && (
+                <p className="mt-0.5 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                  @{profile.username}
+                </p>
+              )}
 
               {profile.bio && (
                 <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600 dark:text-slate-300">
