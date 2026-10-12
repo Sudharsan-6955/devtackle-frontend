@@ -88,20 +88,20 @@ const formatTimeAgo = (date) => {
 
 const getDynamicGreeting = () => {
   const hour = new Date().getHours();
-  // 🌅 12:00 AM – 11:59 AM: Good morning
+  // 12:00 AM – 11:59 AM: Good morning
   if (hour < 12) {
-    return { text: "Good morning", emoji: "🌅" };
+    return "Good morning";
   }
-  // ☀️ 12:00 PM – 3:59 PM: Good afternoon
+  // 12:00 PM – 3:59 PM: Good afternoon
   if (hour >= 12 && hour < 16) {
-    return { text: "Good afternoon", emoji: "☀️" };
+    return "Good afternoon";
   }
-  // 🌇 4:00 PM – 6:59 PM: Good evening
+  // 4:00 PM – 6:59 PM: Good evening
   if (hour >= 16 && hour < 19) {
-    return { text: "Good evening", emoji: "🌇" };
+    return "Good evening";
   }
-  // 🌙 7:00 PM – 11:59 PM: Good night
-  return { text: "Good night", emoji: "🌙" };
+  // 7:00 PM – 11:59 PM: Good night
+  return "Good night";
 };
 
 const getActivityIcon = (activity) => {
@@ -329,9 +329,8 @@ export default function Dashboard() {
           }}
           className="w-full overflow-hidden rounded-[28px] bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-5 py-6 text-stone-950 shadow-lg shadow-amber-500/20 sm:px-8 sm:py-8"
         >
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-stone-900/90">
-            {greeting.text}
-            <span>{greeting.emoji}</span>
+          <p className="text-sm font-semibold text-stone-900/90">
+            {greeting}
           </p>
 
           <h1 className="mt-1 break-words text-3xl font-extrabold tracking-tight sm:text-4xl">

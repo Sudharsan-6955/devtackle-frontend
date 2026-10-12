@@ -186,7 +186,7 @@ function SolutionCard({
               isOwner
                 ? "cursor-not-allowed opacity-50"
                 : isUpvoting
-                ? "cursor-wait opacity-80"
+                ? "opacity-80 cursor-pointer"
                 : "cursor-pointer"
             } ${solution.upvoted
               ? "bg-amber-500 text-stone-950 shadow-sm shadow-amber-500/25"
@@ -226,7 +226,7 @@ function SolutionCard({
                 (!canAccept && !solution.isAccepted)
                   ? "cursor-not-allowed bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-600 opacity-60"
                   : isAccepting
-                  ? "cursor-wait opacity-80 bg-stone-100 dark:bg-slate-800 text-stone-500"
+                  ? "opacity-80 cursor-pointer bg-stone-100 dark:bg-slate-800 text-stone-500"
                   : "cursor-pointer"
               } ${solution.isAccepted
                 ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-rose-500/10 hover:text-rose-500"
@@ -1162,7 +1162,7 @@ const ProblemDetails = () => {
                 disabled={isLiking}
                 onClick={handleProblemLike}
                 className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-sm active:scale-95 ${
-                  isLiking ? "cursor-wait opacity-75" : "cursor-pointer"
+                  isLiking ? "opacity-75 cursor-pointer" : "cursor-pointer"
                 } ${problem.liked
                   ? "bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400"
                   : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700"
@@ -1190,21 +1190,25 @@ const ProblemDetails = () => {
                 type="button"
                 disabled={isBookmarking}
                 onClick={handleBookmark}
-                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm active:scale-95 ${
-                  isBookmarking ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-sm active:scale-95 ${
+                  isBookmarking ? "opacity-75 cursor-pointer" : "cursor-pointer"
                 } ${problem.bookmarked
                   ? "bg-amber-500 text-stone-950 font-bold shadow-md shadow-amber-500/25"
                   : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
                   }`}
               >
-                <Bookmark
-                  size={18}
-                  className={
-                    problem.bookmarked
-                      ? "fill-current"
-                      : ""
-                  }
-                />
+                {isBookmarking ? (
+                  <Loader2 size={18} className="animate-spin text-current" />
+                ) : (
+                  <Bookmark
+                    size={18}
+                    className={
+                      problem.bookmarked
+                        ? "fill-current"
+                        : ""
+                    }
+                  />
+                )}
 
                 {problem.bookmarked ? "Saved" : "Save"}
               </button>
