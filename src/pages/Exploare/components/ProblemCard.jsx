@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock3,
   Heart,
+  Loader2,
   MessageSquare,
 } from "lucide-react";
 
@@ -79,7 +80,8 @@ const ProblemCard = ({ problem }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
-  const { mutate } = useToggleProblemLike();
+  const { mutate, isPending, variables } = useToggleProblemLike();
+  const isLikingThis = isPending && String(variables) === String(problem._id);
 
   const isSolved = problem.status === "solved";
 
@@ -95,6 +97,8 @@ const ProblemCard = ({ problem }) => {
       navigate("/login", { state: { from: location } });
       return;
     }
+
+    if (isLikingThis) return;
 
     mutate(problem._id);
   };
@@ -216,16 +220,23 @@ const ProblemCard = ({ problem }) => {
             <button
               type="button"
               onClick={handleLike}
-              className="group/like flex flex-1 items-center cursor-pointer active:scale-[0.97] justify-center gap-2 rounded-xl bg-stone-50 dark:bg-slate-900/90 border border-stone-200/60 dark:border-slate-800 px-3.5 py-2 transition-colors duration-200 hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-500 sm:flex-initial"
+              disabled={isLikingThis}
+              className={`group/like flex flex-1 items-center justify-center gap-2 rounded-xl bg-stone-50 dark:bg-slate-900/90 border border-stone-200/60 dark:border-slate-800 px-3.5 py-2 transition-all duration-200 hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-500 sm:flex-initial ${
+                isLikingThis ? "cursor-wait opacity-75" : "cursor-pointer active:scale-[0.97]"
+              }`}
             >
-              <Heart
-                size={16}
-                className={
-                  problem.liked
-                    ? "fill-rose-500 text-rose-500"
-                    : "text-slate-400 group-hover/like:text-rose-500"
-                }
-              />
+              {isLikingThis ? (
+                <Loader2 size={16} className="animate-spin text-rose-500" />
+              ) : (
+                <Heart
+                  size={16}
+                  className={
+                    problem.liked
+                      ? "fill-rose-500 text-rose-500"
+                      : "text-slate-400 group-hover/like:text-rose-500"
+                  }
+                />
+              )}
 
               <span className={`text-sm font-semibold ${problem.liked ? "text-rose-500" : "text-stone-700 dark:text-slate-300"}`}>
                 {problem.likes ?? 0}

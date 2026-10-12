@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Clock3,
   Heart,
+  Loader2,
   Lock,
   MessageSquare,
   Send,
@@ -100,6 +101,8 @@ function SolutionCard({
   onUpvote,
   onAccept,
   onDelete,
+  isUpvoting = false,
+  isAccepting = false,
 }) {
   const isOwner =
     String(solution.author?._id || solution.author) ===
@@ -173,25 +176,40 @@ function SolutionCard({
 
           <button
             type="button"
-            onClick={() => onUpvote(solution)}
-            disabled={isOwner}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition active:scale-95 ${
-              isOwner ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+            onClick={() => {
+              if (isOwner || isUpvoting) return;
+              onUpvote(solution);
+            }}
+            disabled={isOwner || isUpvoting}
+            aria-label={solution.upvoted ? "Remove upvote" : "Upvote solution"}
+            className={`inline-flex min-w-[72px] items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 active:scale-95 ${
+              isOwner
+                ? "cursor-not-allowed opacity-50"
+                : isUpvoting
+                ? "cursor-wait opacity-80"
+                : "cursor-pointer"
             } ${solution.upvoted
               ? "bg-amber-500 text-stone-950 shadow-sm shadow-amber-500/25"
               : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
               }`}
           >
-            <ArrowUp
-              size={16}
-              className={
-                solution.upvoted
-                  ? "text-stone-950"
-                  : "text-amber-500"
-              }
-            />
+            {isUpvoting ? (
+              <Loader2
+                size={16}
+                className="animate-spin text-current"
+              />
+            ) : (
+              <ArrowUp
+                size={16}
+                className={
+                  solution.upvoted
+                    ? "text-stone-950"
+                    : "text-amber-500"
+                }
+              />
+            )}
 
-            {solution.voteCount ?? 0}
+            <span>{solution.voteCount ?? 0}</span>
           </button>
 
           {/* ACCEPT */}
@@ -199,11 +217,16 @@ function SolutionCard({
           {isProblemOwner && (
             <button
               type="button"
-              onClick={() => onAccept(solution)}
-              disabled={!canAccept && !solution.isAccepted}
-              className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 ${
-                !canAccept && !solution.isAccepted
+              onClick={() => {
+                if ((!canAccept && !solution.isAccepted) || isAccepting) return;
+                onAccept(solution);
+              }}
+              disabled={(!canAccept && !solution.isAccepted) || isAccepting}
+              className={`inline-flex min-w-[100px] items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                (!canAccept && !solution.isAccepted)
                   ? "cursor-not-allowed bg-stone-100 dark:bg-slate-800 text-stone-400 dark:text-slate-600 opacity-60"
+                  : isAccepting
+                  ? "cursor-wait opacity-80 bg-stone-100 dark:bg-slate-800 text-stone-500"
                   : "cursor-pointer"
               } ${solution.isAccepted
                 ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-rose-500/10 hover:text-rose-500"
@@ -212,9 +235,21 @@ function SolutionCard({
                   : ""
                 }`}
             >
-              <CheckCircle2 size={16} />
+              {isAccepting ? (
+                <Loader2 size={16} className="animate-spin text-current" />
+              ) : (
+                <CheckCircle2 size={16} />
+              )}
 
-              {solution.isAccepted ? "Accepted" : "Accept"}
+              <span>
+                {isAccepting
+                  ? solution.isAccepted
+                    ? "Updating..."
+                    : "Accepting..."
+                  : solution.isAccepted
+                  ? "Accepted"
+                  : "Accept"}
+              </span>
             </button>
           )}
 
@@ -266,6 +301,12 @@ const ProblemDetails = () => {
 
   const [isLiking, setIsLiking] =
     useState(false);
+
+  const [upvotingSolutionId, setUpvotingSolutionId] =
+    useState(null);
+
+  const [acceptingSolutionId, setAcceptingSolutionId] =
+    useState(null);
 
   const [menuOpen, setMenuOpen] =
     useState(false);
@@ -603,6 +644,12 @@ const ProblemDetails = () => {
       return;
     }
 
+    if (!solution?._id || upvotingSolutionId === solution._id) {
+      return;
+    }
+
+    setUpvotingSolutionId(solution._id);
+
     try {
       const response =
         await toggleSolutionUpvoteApi(
@@ -625,6 +672,12 @@ const ProblemDetails = () => {
         "Solution upvote failed:",
         error
       );
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to update upvote"
+      );
+    } finally {
+      setUpvotingSolutionId(null);
     }
   };
 
@@ -636,6 +689,12 @@ const ProblemDetails = () => {
     if (!user) {
       return;
     }
+
+    if (!solution?._id || acceptingSolutionId === solution._id) {
+      return;
+    }
+
+    setAcceptingSolutionId(solution._id);
 
     try {
       const response = await acceptSolutionApi(solution._id);
@@ -670,6 +729,8 @@ const ProblemDetails = () => {
         error?.response?.data?.message ||
         "Failed to update accepted solution"
       );
+    } finally {
+      setAcceptingSolutionId(null);
     }
   };
 
@@ -1100,21 +1161,25 @@ const ProblemDetails = () => {
                 type="button"
                 disabled={isLiking}
                 onClick={handleProblemLike}
-                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition sm:px-5 sm:text-sm active:scale-95 ${
-                  isLiking ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-sm active:scale-95 ${
+                  isLiking ? "cursor-wait opacity-75" : "cursor-pointer"
                 } ${problem.liked
                   ? "bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400"
                   : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700"
                   }`}
               >
-                <Heart
-                  size={18}
-                  className={
-                    problem.liked
-                      ? "fill-current"
-                      : ""
-                  }
-                />
+                {isLiking ? (
+                  <Loader2 size={18} className="animate-spin text-current" />
+                ) : (
+                  <Heart
+                    size={18}
+                    className={
+                      problem.liked
+                        ? "fill-current"
+                        : ""
+                    }
+                  />
+                )}
 
                 {problem.likes ?? 0}
               </button>
@@ -1232,6 +1297,8 @@ const ProblemDetails = () => {
                   onUpvote={handleSolutionUpvote}
                   onAccept={handleAcceptSolution}
                   onDelete={handleDeleteSolution}
+                  isUpvoting={upvotingSolutionId === solution._id}
+                  isAccepting={acceptingSolutionId === solution._id}
                 />
               ))}
             </div>

@@ -32,7 +32,7 @@ export const ThemeProvider = ({ children }) => {
     } catch {
       // ignore
     }
-    return "dark"; // Default to Night Mode (Dark)
+    return "light"; // Default to Light Mode for new users
   });
 
   useEffect(() => {
