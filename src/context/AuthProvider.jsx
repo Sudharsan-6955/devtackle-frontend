@@ -19,8 +19,6 @@ import {
   setToken,
   getToken,
   clearToken,
-  setRefreshToken,
-  getRefreshToken,
   getStoredUser,
   setStoredUser,
   clearStoredUser,
@@ -59,9 +57,6 @@ export function AuthProvider({ children }) {
 
       setAccessToken(res.accessToken);
       setToken(res.accessToken);
-      if (res.refreshToken) {
-        setRefreshToken(res.refreshToken);
-      }
       setUser(res.user);
       setStoredUser(res.user);
 
@@ -99,6 +94,22 @@ export function AuthProvider({ children }) {
     }
   }, [queryClient]);
 
+  // Clear client auth state whenever the axios interceptor reports an
+  // unrecoverable session expiry.
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      clearToken();
+      clearStoredUser();
+      setAccessToken(null);
+      setUser(null);
+      queryClient.removeQueries({ queryKey: ["profile"] });
+    };
+
+    window.addEventListener("devtackle:session-expired", handleSessionExpired);
+    return () =>
+      window.removeEventListener("devtackle:session-expired", handleSessionExpired);
+  }, [queryClient]);
+
   useEffect(() => {
     if (hasRestored.current) {
       return;
@@ -114,8 +125,8 @@ export function AuthProvider({ children }) {
         return;
       }
 
-      // If no cached user and no stored refresh token, no session exists
-      if (!getStoredUser() && !getRefreshToken()) {
+      // Only attempt a cookie-based refresh when this browser had a cached user.
+      if (!getStoredUser()) {
         setAuthInitializing(false);
         return;
       }
@@ -126,9 +137,6 @@ export function AuthProvider({ children }) {
         // 1. First sync token directly to memory & storage
         setToken(refresh.accessToken);
         setAccessToken(refresh.accessToken);
-        if (refresh.refreshToken) {
-          setRefreshToken(refresh.refreshToken);
-        }
 
         // 2. Direct user sync without redundant network roundtrip
         if (refresh.user) {

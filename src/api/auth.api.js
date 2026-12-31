@@ -1,5 +1,4 @@
 import api from "./axios";
-import { getRefreshToken } from "../utils/tokenStorage";
 
 export const loginApi = async (data) => {
   const response = await api.post("/auth/login", data);
@@ -11,15 +10,20 @@ export const registerApi = async (data) => {
   return response.data;
 };
 
+// Refresh token lives in an httpOnly cookie; no body is required.
 export const logoutApi = async () => {
-  const refreshToken = getRefreshToken();
-  const response = await api.post("/auth/logout", { refreshToken });
+  const response = await api.post("/auth/logout");
   return response.data;
 };
 
 export const refreshTokenApi = async () => {
-  const refreshToken = getRefreshToken();
-  const response = await api.post("/auth/refresh", { refreshToken });
+  const response = await api.post("/auth/refresh");
+  return response.data;
+};
+
+// Exchange the one-time OAuth code (from the redirect URL) for a session.
+export const exchangeOAuthCodeApi = async (code) => {
+  const response = await api.post("/auth/oauth/exchange", { code });
   return response.data;
 };
 

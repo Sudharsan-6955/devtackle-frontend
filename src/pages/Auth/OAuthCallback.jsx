@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "../../context/useAuth";
 import { setToken, setStoredUser } from "../../utils/tokenStorage";
-import { getMeApi } from "../../api/user.api";
+import { exchangeOAuthCodeApi } from "../../api/auth.api";
 
 export default function OAuthCallback() {
   const [searchParams] = useSearchParams();
@@ -16,7 +16,8 @@ export default function OAuthCallback() {
     if (processed.current) return;
     processed.current = true;
 
-    const token = searchParams.get("token");
+    // The backend redirects with a short-lived, single-use code (never a JWT).
+    const code = searchParams.get("code");
     const error = searchParams.get("error");
 
     if (error) {
@@ -25,34 +26,28 @@ export default function OAuthCallback() {
       return;
     }
 
-    if (!token) {
-      toast.error("Authentication token missing. Please try again.");
+    if (!code) {
+      toast.error("Sign-in code missing. Please try again.");
       navigate("/login", { replace: true });
       return;
     }
 
     const completeLogin = async () => {
       try {
-        // Save access token
-        setToken(token);
+        const res = await exchangeOAuthCodeApi(code);
+        const userData = res.user;
 
-        // Fetch user profile from backend
-        const res = await getMeApi();
-        const userData = res?.user || res;
-
-        // Update auth state and local storage with clean user object
+        // Save access token + user profile
+        setToken(res.accessToken);
         setUser(userData);
         setStoredUser(userData);
 
-        const setupParam =
-          searchParams.get("setupUsername") === "true" ||
-          searchParams.get("isNew") === "true";
+        const setupParam = searchParams.get("setupUsername") === "true";
 
         const needsUsernameSetup =
           setupParam ||
           userData?.isUsernameSet === false ||
-          !userData?.username ||
-          userData.username.startsWith("user_");
+          !userData?.username;
 
         if (needsUsernameSetup) {
           toast.success(
@@ -68,7 +63,10 @@ export default function OAuthCallback() {
         }
       } catch (err) {
         console.error("OAuth completion error:", err);
-        toast.error("Failed to complete login. Please try again.");
+        toast.error(
+          err?.response?.data?.message ||
+            "Failed to complete login. Please try again."
+        );
         navigate("/login", { replace: true });
       }
     };

@@ -27,7 +27,7 @@ const StreakBadge = ({ className = "" }) => {
       title={
         isActiveToday
           ? `🔥 ${currentStreak} Day Streak! Active today.`
-          : `🔥 ${currentStreak} Day Streak. Post or solve today to keep it burning!`
+          : `🔥 ${currentStreak} Day Streak. Like, post, solve, bookmark or read solutions to keep it burning!`
       }
       aria-label={`Current Streak: ${currentStreak} days`}
       className={`group relative inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition-all duration-200 active:scale-95 ${

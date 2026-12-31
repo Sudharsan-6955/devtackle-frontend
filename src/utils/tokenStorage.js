@@ -1,18 +1,29 @@
 const ACCESS_TOKEN_KEY = "devtackle_access_token";
-const REFRESH_TOKEN_KEY = "devtackle_refresh_token";
+const LEGACY_REFRESH_TOKEN_KEY = "devtackle_refresh_token";
 
+// Access token lives in memory + sessionStorage (per-tab) only.
+// The refresh token is NEVER stored in JS-accessible storage: it lives in an
+// httpOnly cookie managed by the backend.
 let accessToken = null;
+
+const purgeLegacyStorage = () => {
+  try {
+    localStorage.removeItem(LEGACY_REFRESH_TOKEN_KEY);
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+};
 
 // Save access token
 export const setToken = (token) => {
-  accessToken = token;
+  accessToken = token || null;
+  purgeLegacyStorage();
   try {
     if (token) {
       sessionStorage.setItem(ACCESS_TOKEN_KEY, token);
-      localStorage.setItem(ACCESS_TOKEN_KEY, token);
     } else {
       sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-      localStorage.removeItem(ACCESS_TOKEN_KEY);
     }
   } catch {
     // Ignore storage errors
@@ -25,9 +36,7 @@ export const getToken = () => {
     return accessToken;
   }
   try {
-    const stored =
-      sessionStorage.getItem(ACCESS_TOKEN_KEY) ||
-      localStorage.getItem(ACCESS_TOKEN_KEY);
+    const stored = sessionStorage.getItem(ACCESS_TOKEN_KEY);
     if (stored) {
       accessToken = stored;
       return stored;
@@ -43,34 +52,10 @@ export const clearToken = () => {
   accessToken = null;
   try {
     sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-    localStorage.removeItem(ACCESS_TOKEN_KEY);
-    sessionStorage.removeItem(REFRESH_TOKEN_KEY);
-    localStorage.removeItem(REFRESH_TOKEN_KEY);
   } catch {
     // Ignore storage errors
   }
-};
-
-// Save refresh token
-export const setRefreshToken = (token) => {
-  try {
-    if (token) {
-      localStorage.setItem(REFRESH_TOKEN_KEY, token);
-    } else {
-      localStorage.removeItem(REFRESH_TOKEN_KEY);
-    }
-  } catch {
-    // Ignore storage errors
-  }
-};
-
-// Get current refresh token
-export const getRefreshToken = () => {
-  try {
-    return localStorage.getItem(REFRESH_TOKEN_KEY) || null;
-  } catch {
-    return null;
-  }
+  purgeLegacyStorage();
 };
 
 // User Profile Cache for instant Zero-Flicker Navbar Rendering

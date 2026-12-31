@@ -19,10 +19,19 @@ const Explore = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("All");
   const [sortBy, setSortBy] = useState("Newest");
   const [page, setPage] = useState(1);
+
+  // Debounce the search query so typing does not fire a request per keystroke.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   const { user, loading: authLoading } = useAuth();
 
@@ -34,7 +43,7 @@ const Explore = () => {
     page,
     limit: ITEMS_PER_PAGE,
 
-    search,
+    search: debouncedSearch,
 
     category:
       category === "All"

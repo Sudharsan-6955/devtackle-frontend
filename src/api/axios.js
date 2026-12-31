@@ -1,11 +1,5 @@
 import axios from "axios";
-import {
-  getToken,
-  setToken,
-  clearToken,
-  getRefreshToken,
-  setRefreshToken,
-} from "../utils/tokenStorage";
+import { getToken, setToken, clearToken } from "../utils/tokenStorage";
 
 // Track refresh state
 let isRefreshing = false;
@@ -106,15 +100,12 @@ api.interceptors.response.use(
     }
 
     // --------------------------------
-    // Start refresh
+    // Start refresh (refresh token travels only in the httpOnly cookie)
     // --------------------------------
     isRefreshing = true;
 
     try {
-      const refreshToken = getRefreshToken();
-      const response = await api.post("/auth/refresh", {
-        refreshToken,
-      });
+      const response = await api.post("/auth/refresh");
 
       const newAccessToken = response.data.accessToken;
 
@@ -122,12 +113,8 @@ api.interceptors.response.use(
         throw new Error("Refresh response did not contain an access token");
       }
 
-      // Save new token
+      // Save new access token (memory + sessionStorage)
       setToken(newAccessToken);
-
-      if (response.data.refreshToken) {
-        setRefreshToken(response.data.refreshToken);
-      }
 
       // Resolve all waiting requests
       processQueue(null, newAccessToken);
@@ -144,8 +131,11 @@ api.interceptors.response.use(
       // Reject all waiting requests
       processQueue(refreshError);
 
-      // Clear invalid/expired token
+      // Clear invalid/expired token and notify AuthProvider to clear user state
       clearToken();
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("devtackle:session-expired"));
+      }
 
       return Promise.reject(refreshError);
     } finally {
