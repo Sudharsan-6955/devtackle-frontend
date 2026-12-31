@@ -64,7 +64,7 @@ const ResetPassword = () => {
 
         {error && (
           <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/80 dark:bg-rose-950/30 p-3.5 text-xs text-rose-700 dark:text-rose-300">
-            <AlertCircle size={16} className="mt-0.5 shrink-0 text-rose-500" />
+            <AlertCircle size={16} className="mt-0.5 shrink-0 text-rose-700 dark:text-rose-400" />
             <p>{error}</p>
           </div>
         )}
@@ -77,7 +77,7 @@ const ResetPassword = () => {
                 New Password
               </span>
               <div className="mt-2 relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500" size={18} />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400" size={18} />
                 <input
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -104,7 +104,7 @@ const ResetPassword = () => {
                 Confirm Password
               </span>
               <div className="mt-2 relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500" size={18} />
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400" size={18} />
                 <input
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -141,7 +141,7 @@ const ResetPassword = () => {
           </form>
         ) : (
           <div className="mt-6 space-y-4 text-center">
-            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 size={30} />
             </div>
             <h2 className="text-xl font-bold text-stone-950 dark:text-white">Password Updated!</h2>

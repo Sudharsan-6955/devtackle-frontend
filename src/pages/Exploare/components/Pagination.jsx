@@ -57,7 +57,7 @@ const Pagination = ({
       <div className="flex flex-col items-center gap-1">
         <p className="text-sm text-stone-500 dark:text-slate-400">
           Page
-          <span className="mx-2 font-bold text-amber-700 dark:text-amber-400">
+          <span className="mx-2 font-bold text-amber-800 dark:text-amber-400">
             {currentPage}
           </span>
           of
@@ -67,7 +67,7 @@ const Pagination = ({
         </p>
 
         {isGuest && totalPages > 1 && (
-          <span className="text-xs font-medium text-amber-700 dark:text-amber-400/90">
+          <span className="text-xs font-medium text-amber-800 dark:text-amber-400/90">
             Sign in to unlock all pages
           </span>
         )}

@@ -110,9 +110,9 @@ function LoginForm() {
           }`}
         >
           {location.state?.emailSent === false ? (
-            <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-800 dark:text-amber-400" />
           ) : (
-            <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-800 dark:text-amber-400" />
           )}
           <div className="space-y-2 w-full">
             <p className="font-semibold">
@@ -155,7 +155,7 @@ function LoginForm() {
       {errors.form && isUnverified && (
         <div className="rounded-2xl border border-amber-300/80 dark:border-amber-800/80 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-950 dark:text-amber-100 space-y-3">
           <div className="flex items-start gap-3">
-            <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-800 dark:text-amber-400" />
             <div className="space-y-1">
               <p className="font-semibold text-amber-900 dark:text-amber-200">{errors.form}</p>
               <p className="text-xs text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
@@ -192,7 +192,7 @@ function LoginForm() {
       {/* Standard error alert for other issues */}
       {errors.form && !isUnverified && (
         <div className="flex items-start gap-3 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/80 dark:bg-rose-950/30 p-4 text-sm text-rose-700 dark:text-rose-300">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-500" />
+          <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-700 dark:text-rose-400" />
           <p className="leading-snug">{errors.form}</p>
         </div>
       )}
@@ -202,7 +202,7 @@ function LoginForm() {
           Email
         </span>
         <span className="relative block">
-          <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+          <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
           <input
             value={email}
             onChange={(ev) => setEmail(ev.target.value)}
@@ -213,7 +213,7 @@ function LoginForm() {
           />
         </span>
         {errors.email && (
-          <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.email}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.email}</p>
         )}
       </label>
 
@@ -222,7 +222,7 @@ function LoginForm() {
           Password
         </span>
         <span className="relative block">
-          <Lock className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+          <Lock className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
           <input
             value={password}
             onChange={(ev) => setPassword(ev.target.value)}
@@ -241,7 +241,7 @@ function LoginForm() {
           </button>
         </span>
         {errors.password && (
-          <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.password}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.password}</p>
         )}
       </label>
 
@@ -255,7 +255,7 @@ function LoginForm() {
         </label>
         <Link
           to="/ForgotPassword"
-          className="font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition"
+          className="font-semibold text-amber-800 dark:text-amber-400 hover:text-amber-500 transition"
         >
           Forgot Password?
         </Link>
@@ -293,7 +293,7 @@ const Login = () => {
     <section className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] px-4 py-10 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-2">
         <article className="rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0f1420]/95 p-8 shadow-[0_18px_46px_rgba(0,0,0,0.08)] backdrop-blur-xl sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">Sign in</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-400">Sign in</p>
           <h1 className="mt-3 text-4xl font-extrabold text-stone-950 dark:text-white sm:text-5xl">Welcome back</h1>
           <p className="mt-3 text-base text-stone-500 dark:text-slate-400 sm:text-lg">Login to continue solving real-world technical problems.</p>
 
@@ -304,7 +304,7 @@ const Login = () => {
 
           <p className="mt-6 text-center text-sm text-stone-500 dark:text-slate-400">
             Don&apos;t have an account?{" "}
-            <Link to="/register" className="font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500">
+            <Link to="/register" className="font-bold text-amber-800 dark:text-amber-400 hover:text-amber-500">
               Create one
             </Link>
           </p>

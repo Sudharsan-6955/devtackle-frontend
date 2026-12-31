@@ -19,7 +19,7 @@ const stats = [
     change: "+14% active",
     badgeBorder: "border-amber-500/30",
     badgeBg: "bg-amber-500/10",
-    badgeText: "text-amber-700 dark:text-amber-400",
+    badgeText: "text-amber-800 dark:text-amber-400",
     glowColor: "rgba(245, 158, 11, 0.15)",
   },
   {
@@ -70,7 +70,7 @@ const Hero = () => {
         <div className="py-12 sm:py-16 md:py-20">
           {/* Hero Content */}
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400 backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-800 dark:text-amber-400 backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-sm">
               <Sparkles size={16} className="text-amber-500" />
               Community Driven Learning
             </div>

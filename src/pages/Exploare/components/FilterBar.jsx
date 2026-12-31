@@ -69,7 +69,7 @@ const FilterBar = ({
         <div className="relative flex-1">
           <Search
             size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
           />
           <input
             type="text"
@@ -113,7 +113,7 @@ const FilterBar = ({
             </select>
             <ChevronDown
               size={15}
-              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
             />
           </div>
 
@@ -138,11 +138,11 @@ const FilterBar = ({
             </select>
             <ArrowUpDown
               size={14}
-              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
             />
             <ChevronDown
               size={15}
-              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
             />
           </div>
 
@@ -152,7 +152,7 @@ const FilterBar = ({
               type="button"
               onClick={handleReset}
               title="Reset all filters"
-              className="inline-flex h-11 sm:h-12 items-center gap-1.5 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/60 dark:bg-rose-950/20 px-3 text-xs font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-100 dark:hover:bg-rose-950/40 shrink-0 cursor-pointer"
+              className="inline-flex h-11 sm:h-12 items-center gap-1.5 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/60 dark:bg-rose-950/20 px-3 text-xs font-semibold text-rose-700 dark:text-rose-400 transition hover:bg-rose-100 dark:hover:bg-rose-950/40 shrink-0 cursor-pointer"
             >
               <RotateCcw size={13} />
               <span className="hidden sm:inline">Reset</span>
@@ -164,10 +164,10 @@ const FilterBar = ({
       {/* Bottom Row: Topic Navigation Pills */}
       <div className="mt-3 sm:mt-4 border-t border-stone-200/60 dark:border-slate-800/60 pt-3 sm:pt-3.5">
         <div className="flex items-center justify-between gap-2 mb-2 sm:hidden px-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 dark:text-slate-500">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-slate-400">
             Browse by Topic
           </span>
-          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+          <span className="text-[11px] font-semibold text-amber-800 dark:text-amber-400">
             {categories.find((c) => (category === "All" ? c.id === "All" : c.id.toLowerCase() === category.toLowerCase()))?.label}
           </span>
         </div>

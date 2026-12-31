@@ -165,7 +165,7 @@ const Explore = () => {
 
             <p className="mt-2 max-w-2xl text-base text-stone-500 dark:text-slate-400">
               Showing{" "}
-              <span className="font-bold text-amber-700 dark:text-amber-400">
+              <span className="font-bold text-amber-800 dark:text-amber-400">
                 {totalItems}
               </span>{" "}
               problems from developers around the world.

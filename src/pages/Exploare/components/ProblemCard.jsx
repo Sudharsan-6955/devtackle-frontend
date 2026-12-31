@@ -15,7 +15,7 @@ import { useAuth } from "../../../context/useAuth";
 import { useToggleProblemLike } from "../../../hooks/useToggleProblemLike";
 
 const categoryStyles = {
-  technology: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20",
+  technology: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20",
   education: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20",
   health: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20",
   career: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border border-orange-500/20",
@@ -119,7 +119,7 @@ const ProblemCard = ({ problem }) => {
           {/* Author */}
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-800 dark:text-amber-400">
                 {problem.author?.avatar?.url ? (
                   <img
                     src={problem.author.avatar.url}
@@ -230,12 +230,12 @@ const ProblemCard = ({ problem }) => {
                 size={16}
                 className={
                   problem.liked
-                    ? "fill-rose-500 text-rose-500"
+                    ? "fill-rose-500 text-rose-700 dark:text-rose-400"
                     : "text-slate-400 group-hover/like:text-rose-500"
                 }
               />
 
-              <span className={`text-sm font-semibold ${problem.liked ? "text-rose-500" : "text-stone-700 dark:text-slate-300"}`}>
+              <span className={`text-sm font-semibold ${problem.liked ? "text-rose-700 dark:text-rose-400" : "text-stone-700 dark:text-slate-300"}`}>
                 {problem.likes ?? 0}
               </span>
             </button>

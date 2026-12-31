@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import {
   Sparkles,
@@ -299,7 +299,7 @@ export default function AICopilotCard({
               <h2 className="text-base sm:text-lg font-bold tracking-tight text-stone-900 dark:text-white">
                 DevTackle AI Copilot
               </h2>
-              <span className="rounded-full bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <span className="rounded-full bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/25 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 Gemini 3.6 Flash
               </span>
             </div>
@@ -321,7 +321,7 @@ export default function AICopilotCard({
               Quick Summary & Tech Stack (Free)
             </h3>
             {isLoadingSummary && (
-              <span className="flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400 animate-pulse">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-400 animate-pulse">
                 <Loader2 size={13} className="animate-spin" />
                 Analyzing problem...
               </span>
@@ -331,7 +331,7 @@ export default function AICopilotCard({
           <div className="grid gap-3.5 sm:grid-cols-2">
             {/* Target Objective */}
             <div className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-stone-50/70 dark:bg-slate-900/50 p-4 transition-colors">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 <Target size={14} />
                 Target Objective
               </div>
@@ -345,7 +345,7 @@ export default function AICopilotCard({
 
             {/* Diagnosed Root Cause */}
             <div className="rounded-2xl border border-rose-200/80 dark:border-rose-500/20 bg-rose-50/60 dark:bg-rose-950/20 p-4 transition-colors">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
                 <AlertTriangle size={14} />
                 Diagnosed Root Cause / Error
               </div>
@@ -409,12 +409,12 @@ export default function AICopilotCard({
 
             {/* Lock / Unlock Badge strictly on the hint section */}
             {isUnlocked ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 size={13} />
                 Unlocked
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-3 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-400">
                 <Lock size={12} />
                 Locked (₹19)
               </span>
@@ -451,13 +451,13 @@ export default function AICopilotCard({
                 <>
                   {/* Steps Checklist */}
                   <div className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-stone-50/70 dark:bg-slate-900/50 p-4 sm:p-5">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-3.5">
                       Actionable Debug Steps:
                     </h4>
                     <div className="space-y-3 text-xs leading-6 text-stone-700 dark:text-slate-200 sm:text-sm">
                       {hint.steps?.map((step, idx) => (
                         <div key={idx} className="flex items-start gap-3">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-[11px] font-bold text-amber-800 dark:text-amber-400 mt-0.5">
                             {idx + 1}
                           </span>
                           <span className="leading-relaxed">{step.replace(/^\d+\.\s*/, "")}</span>
@@ -469,7 +469,7 @@ export default function AICopilotCard({
                   {/* Code Fix with Syntax Highlighter & Copy Button */}
                   {hint.codeFix && (
                     <div className="space-y-2">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                         Recommended Code Fix:
                       </h4>
                       <MarkdownRenderer
@@ -481,7 +481,7 @@ export default function AICopilotCard({
                   {/* Pro Tip / Best Practice */}
                   {hint.explanation && (
                     <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-500/10 p-4 text-xs leading-6 text-stone-700 dark:text-amber-200/90 sm:text-sm">
-                      <strong className="text-amber-700 dark:text-amber-400 font-bold block mb-1">
+                      <strong className="text-amber-800 dark:text-amber-400 font-bold block mb-1">
                         💡 Architect Pro-Tip:
                       </strong>
                       {hint.explanation}
@@ -498,7 +498,7 @@ export default function AICopilotCard({
               {/* Subtle background glow */}
               <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-36 w-72 rounded-full bg-amber-500/10 blur-3xl" />
 
-              <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/20 to-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 shadow-sm mb-4">
+              <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/20 to-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-400 shadow-sm mb-4">
                 <Lock size={26} />
               </div>
 

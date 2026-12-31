@@ -324,7 +324,7 @@ export default function EditProfile() {
 
         <Link
           to="/profile"
-          className="mt-3 inline-block text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+          className="mt-3 inline-block text-sm font-semibold text-amber-800 dark:text-amber-400 hover:underline"
         >
           Back to Profile
         </Link>
@@ -432,7 +432,7 @@ export default function EditProfile() {
                 Profile Photo
               </p>
 
-              <p className="text-xs text-stone-400 dark:text-slate-500">
+              <p className="text-xs text-stone-500 dark:text-slate-400">
                 JPG, PNG or WebP. Max 2MB.
               </p>
 
@@ -441,7 +441,7 @@ export default function EditProfile() {
                   type="button"
                   onClick={handleRemoveAvatar}
                   disabled={isUploadingAvatar || isRemovingAvatar}
-                  className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-rose-500 hover:text-rose-600 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isRemovingAvatar ? (
                     <Loader2 size={12} className="animate-spin" />
@@ -473,7 +473,7 @@ export default function EditProfile() {
               />
 
               {errors.name && (
-                <p className="mt-1 text-xs text-rose-500">
+                <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
                   {errors.name.message}
                 </p>
               )}
@@ -498,7 +498,7 @@ export default function EditProfile() {
               />
 
               {errors.username && (
-                <p className="mt-1 text-xs text-rose-500">
+                <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
                   {errors.username.message}
                 </p>
               )}
@@ -514,7 +514,7 @@ export default function EditProfile() {
                 className="block text-sm font-semibold text-stone-700 dark:text-slate-300"
               >
                 Passion / Role{" "}
-                <span className="text-xs font-normal text-stone-400 dark:text-slate-500">
+                <span className="text-xs font-normal text-stone-500 dark:text-slate-400">
                   (Profile Badge)
                 </span>
               </label>
@@ -528,7 +528,7 @@ export default function EditProfile() {
                       shouldValidate: true,
                     })
                   }
-                  className="text-xs font-medium text-rose-500 hover:text-rose-600 dark:hover:text-rose-400"
+                  className="text-xs font-medium text-rose-700 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300"
                 >
                   Clear Badge
                 </button>
@@ -538,7 +538,7 @@ export default function EditProfile() {
             <div className="relative">
               <Sparkles
                 size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
               />
 
               <input
@@ -551,7 +551,7 @@ export default function EditProfile() {
 
             {/* Quick preset chips */}
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs text-stone-400 dark:text-slate-500">
+              <span className="mr-1 text-xs text-stone-500 dark:text-slate-400">
                 Presets:
               </span>
               {PASSION_PRESETS.map((preset) => {
@@ -581,12 +581,12 @@ export default function EditProfile() {
               })}
             </div>
 
-            <p className="mt-1.5 text-xs text-stone-400 dark:text-slate-500">
+            <p className="mt-1.5 text-xs text-stone-500 dark:text-slate-400">
               Select a preset or type your custom passion. Displayed as a badge next to your name. Leave empty if you don&apos;t want any badge.
             </p>
 
             {errors.headline && (
-              <p className="mt-1 text-xs text-rose-500">
+              <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
                 {errors.headline.message}
               </p>
             )}
@@ -610,7 +610,7 @@ export default function EditProfile() {
             />
 
             {errors.bio && (
-              <p className="mt-1 text-xs text-rose-500">
+              <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
                 {errors.bio.message}
               </p>
             )}
@@ -631,7 +631,7 @@ export default function EditProfile() {
                 <div className="relative">
                   <Icon
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
                   />
 
                   <input
@@ -643,7 +643,7 @@ export default function EditProfile() {
                 </div>
 
                 {errors[name] && (
-                  <p className="mt-1 text-xs text-rose-500">
+                  <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">
                     {errors[name].message}
                   </p>
                 )}

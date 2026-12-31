@@ -119,7 +119,7 @@ function SolutionCard({
       {/* Accepted Badge */}
 
       {solution.isAccepted && (
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 sm:mb-5">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400 sm:mb-5">
           <CheckCircle2 size={16} />
           Accepted Solution
         </div>
@@ -129,7 +129,7 @@ function SolutionCard({
         {/* Author + Content */}
 
         <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-sm font-bold text-amber-600 dark:text-amber-400 sm:h-12 sm:w-12">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-sm font-bold text-amber-800 dark:text-amber-400 sm:h-12 sm:w-12">
             {solution.author?.avatar?.url ? (
               <img
                 src={solution.author.avatar.url}
@@ -147,7 +147,7 @@ function SolutionCard({
                 {solution.author?.username || "developer"}
               </h3>
 
-              <span className="flex items-center gap-1 text-xs text-stone-400 dark:text-slate-500 sm:text-sm">
+              <span className="flex items-center gap-1 text-xs text-stone-500 dark:text-slate-400 sm:text-sm">
                 <Clock3 size={14} />
                 {getTimeAgo(solution.createdAt)}
               </span>
@@ -172,7 +172,11 @@ function SolutionCard({
               onUpvote(solution);
             }}
             disabled={isOwner || isUpvoting}
-            aria-label={solution.upvoted ? "Remove upvote" : "Upvote solution"}
+            aria-label={
+              solution.upvoted
+                ? `Remove upvote (${solution.voteCount ?? 0})`
+                : `Upvote solution (${solution.voteCount ?? 0})`
+            }
             className={`inline-flex min-w-[72px] items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-all duration-200 active:scale-95 ${
               isOwner
                 ? "cursor-not-allowed opacity-50"
@@ -181,7 +185,7 @@ function SolutionCard({
                 : "cursor-pointer"
             } ${solution.upvoted
               ? "bg-amber-500 text-stone-950 shadow-sm shadow-amber-500/25"
-              : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
+              : "bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
               }`}
           >
             {isUpvoting ? (
@@ -220,7 +224,7 @@ function SolutionCard({
                   ? "opacity-80 cursor-pointer bg-stone-100 dark:bg-slate-800 text-stone-500"
                   : "cursor-pointer"
               } ${solution.isAccepted
-                ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-rose-500/10 hover:text-rose-500"
+                ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 hover:bg-rose-500/10 hover:text-rose-500"
                 : canAccept
                   ? "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-400 hover:bg-emerald-500/10 hover:text-emerald-500"
                   : ""
@@ -250,7 +254,7 @@ function SolutionCard({
             <button
               type="button"
               onClick={() => onDelete(solution)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-500/10 border border-rose-500/20 px-4 py-2 text-sm font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-500/20 cursor-pointer active:scale-95"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-500/10 border border-rose-500/20 px-4 py-2 text-sm font-semibold text-rose-700 dark:text-rose-400 transition hover:bg-rose-500/20 cursor-pointer active:scale-95"
             >
               <Trash2 size={16} />
               Delete
@@ -944,7 +948,7 @@ const ProblemDetails = () => {
 
             {/* Category Pill */}
             {problem?.category && (
-              <span className="inline-block rounded-full bg-amber-500/10 border border-amber-500/20 px-3.5 py-1 text-xs font-bold capitalize text-amber-700 dark:text-amber-400 mb-3">
+              <span className="inline-block rounded-full bg-amber-500/10 border border-amber-500/20 px-3.5 py-1 text-xs font-bold capitalize text-amber-800 dark:text-amber-400 mb-3">
                 {problem.category}
               </span>
             )}
@@ -1030,13 +1034,13 @@ const ProblemDetails = () => {
               {/* Category + Status */}
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-4 py-1.5 text-sm font-semibold capitalize text-amber-700 dark:text-amber-400">
+                <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-4 py-1.5 text-sm font-semibold capitalize text-amber-800 dark:text-amber-400">
                   {problem.category}
                 </span>
 
                 <span
                   className={`rounded-full px-4 py-1.5 text-sm font-semibold capitalize ${problem.status === "solved"
-                    ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                    ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400"
                     : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-400"
                     }`}
                 >
@@ -1055,7 +1059,7 @@ const ProblemDetails = () => {
 
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-sm font-bold text-amber-600 dark:text-amber-400 sm:h-12 sm:w-12">
+                    <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-amber-500/10 border border-amber-500/20 text-sm font-bold text-amber-800 dark:text-amber-400 sm:h-12 sm:w-12">
                       {problem.author?.avatar?.url ? (
                         <img
                           src={
@@ -1078,7 +1082,7 @@ const ProblemDetails = () => {
                           "developer"}
                       </p>
 
-                      <p className="flex items-center gap-2 text-xs text-stone-400 dark:text-slate-500 sm:text-sm">
+                      <p className="flex items-center gap-2 text-xs text-stone-500 dark:text-slate-400 sm:text-sm">
                         <Clock3 size={14} />
 
                         {getTimeAgo(
@@ -1109,12 +1113,12 @@ const ProblemDetails = () => {
 
               <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 max-w-lg">
                 <div className="flex items-center gap-3 rounded-2xl bg-stone-50/80 dark:bg-slate-900/80 px-4 py-3 sm:py-4">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-rose-500 shadow-sm">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-400 shadow-sm">
                     <Heart size={18} />
                   </span>
 
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-stone-400 dark:text-slate-500 sm:text-xs">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500 dark:text-slate-400 sm:text-xs">
                       Likes
                     </p>
 
@@ -1130,7 +1134,7 @@ const ProblemDetails = () => {
                   </span>
 
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-stone-400 dark:text-slate-500 sm:text-xs">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500 dark:text-slate-400 sm:text-xs">
                       Solutions
                     </p>
 
@@ -1155,7 +1159,7 @@ const ProblemDetails = () => {
                 className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-sm active:scale-95 ${
                   isLiking ? "opacity-75 cursor-pointer" : "cursor-pointer"
                 } ${problem.liked
-                  ? "bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400"
+                  ? "bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400"
                   : "bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700"
                   }`}
               >
@@ -1185,7 +1189,7 @@ const ProblemDetails = () => {
                   isBookmarking ? "opacity-75 cursor-pointer" : "cursor-pointer"
                 } ${problem.bookmarked
                   ? "bg-amber-500 text-stone-950 font-bold shadow-md shadow-amber-500/25"
-                  : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
+                  : "bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20"
                   }`}
               >
                 {isBookmarking ? (
@@ -1323,7 +1327,7 @@ const ProblemDetails = () => {
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-4 py-2 text-sm font-semibold text-amber-700 dark:text-amber-400">
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-4 py-2 text-sm font-semibold text-amber-800 dark:text-amber-400">
                 <Sparkles size={16} />
                 Be concise and specific
               </div>
@@ -1347,7 +1351,7 @@ const ProblemDetails = () => {
               />
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-stone-400 dark:text-slate-500">
+                <p className="text-sm text-stone-500 dark:text-slate-400">
                   {solutionContent.length} / 5,000
                 </p>
 

@@ -16,7 +16,7 @@ const Register = () => {
     <section className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] px-4 py-10 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-2">
         <article className="rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0f1420]/95 p-8 shadow-[0_18px_46px_rgba(0,0,0,0.08)] backdrop-blur-xl sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">Create account</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-400">Create account</p>
           <h1 className="mt-3 text-4xl font-extrabold text-stone-950 dark:text-white sm:text-5xl">Join DevTackle</h1>
           <p className="mt-3 text-base text-stone-500 dark:text-slate-400 sm:text-lg">
             Create your profile, verify email, and start collaborating with developers worldwide.
@@ -26,7 +26,7 @@ const Register = () => {
 
           <p className="mt-6 text-center text-sm text-stone-500 dark:text-slate-400">
             Already have an account?{" "}
-            <Link to="/login" className="font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition">
+            <Link to="/login" className="font-bold text-amber-800 dark:text-amber-400 hover:text-amber-500 transition">
               Login
             </Link>
           </p>
@@ -153,7 +153,7 @@ function RegisterForm() {
     <form onSubmit={handleSubmit} className="mt-8 space-y-4">
       {errors.form && (
         <div className="flex items-start gap-3 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/80 dark:bg-rose-950/30 p-4 text-sm text-rose-700 dark:text-rose-300">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-500" />
+          <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-700 dark:text-rose-400" />
           <p className="leading-snug">{errors.form}</p>
         </div>
       )}
@@ -162,36 +162,36 @@ function RegisterForm() {
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Full Name</span>
           <span className="relative block">
-            <User className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+            <User className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
             <input value={name} onChange={(ev) => setName(ev.target.value)} type="text" autoComplete="name" placeholder="John Carter" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
           </span>
-          {errors.name && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.name}</p>}
         </label>
 
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Username</span>
           <span className="relative block">
-            <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+            <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
             <input value={username} onChange={(ev) => setUsername(ev.target.value)} type="text" autoComplete="username" placeholder="john_dev" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
           </span>
-          {errors.username && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.username}</p>}
+          {errors.username && <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.username}</p>}
         </label>
       </div>
 
       <label className="block">
         <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Email</span>
         <span className="relative block">
-          <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+          <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
           <input value={email} onChange={(ev) => setEmail(ev.target.value)} type="email" autoComplete="email" placeholder="you@company.com" className="h-12 w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/90 pl-12 pr-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15" />
         </span>
-        {errors.email && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.email}</p>}
+        {errors.email && <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.email}</p>}
       </label>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Password</span>
           <span className="relative block">
-            <Lock className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+            <Lock className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
             <input
               value={password}
               onChange={(ev) => setPassword(ev.target.value)}
@@ -209,13 +209,13 @@ function RegisterForm() {
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </span>
-          {errors.password && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.password}</p>}
+          {errors.password && <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.password}</p>}
         </label>
 
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-stone-700 dark:text-slate-300">Confirm Password</span>
           <span className="relative block">
-            <Lock className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-400 dark:text-slate-500" />
+            <Lock className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-stone-500 dark:text-slate-400" />
             <input
               value={confirm}
               onChange={(ev) => setConfirm(ev.target.value)}
@@ -233,7 +233,7 @@ function RegisterForm() {
               {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </span>
-          {errors.confirm && <p className="mt-1.5 text-xs font-medium text-rose-500">{errors.confirm}</p>}
+          {errors.confirm && <p className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-400">{errors.confirm}</p>}
         </label>
       </div>
 

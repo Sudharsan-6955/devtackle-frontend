@@ -88,7 +88,7 @@ export default function MarkdownRenderer({ content = "", className = "" }) {
 
             return (
               <code
-                className="rounded-md bg-stone-100 dark:bg-slate-800/90 px-1.5 py-0.5 font-mono text-xs font-semibold text-amber-600 dark:text-amber-400 border border-stone-200 dark:border-slate-700/60"
+                className="rounded-md bg-stone-100 dark:bg-slate-800/90 px-1.5 py-0.5 font-mono text-xs font-semibold text-amber-800 dark:text-amber-400 border border-stone-200 dark:border-slate-700/60"
                 {...props}
               >
                 {children}
@@ -153,7 +153,7 @@ export default function MarkdownRenderer({ content = "", className = "" }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-amber-600 underline decoration-amber-500/40 underline-offset-2 transition hover:text-amber-500 dark:text-amber-400"
+                className="font-medium text-amber-800 underline decoration-amber-500/40 underline-offset-2 transition hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300"
               >
                 {children}
               </a>

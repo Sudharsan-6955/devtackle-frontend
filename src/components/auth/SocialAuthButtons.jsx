@@ -24,7 +24,7 @@ export default function SocialAuthButtons({ actionText = "continue" }) {
       {/* Divider */}
       <div className="relative flex items-center justify-center my-1">
         <div className="w-full border-t border-stone-200 dark:border-slate-800" />
-        <span className="absolute bg-[#fbfbfa] dark:bg-[#0f1420] px-3 text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-slate-500">
+        <span className="absolute bg-[#fbfbfa] dark:bg-[#0f1420] px-3 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
           Or {actionText} with
         </span>
       </div>

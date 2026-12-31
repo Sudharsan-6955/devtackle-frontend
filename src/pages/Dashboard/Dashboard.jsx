@@ -16,7 +16,6 @@ import {
   ArrowUp,
   Flame,
   Zap,
-  Sparkles,
 } from "lucide-react";
 
 import { useAuth } from "../../context/useAuth";
@@ -134,7 +133,7 @@ const getActivityIcon = (activity) => {
     case "liked_problem":
       return {
         icon: Heart,
-        color: "text-rose-500",
+        color: "text-rose-700 dark:text-rose-400",
       };
 
     case "solution_upvoted":
@@ -246,25 +245,25 @@ export default function Dashboard() {
       icon: FileText,
       value: stats?.problemsPosted ?? 0,
       label: "Problems Posted",
-      tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+      tint: "bg-amber-500/10 text-amber-800 dark:text-amber-400",
     },
     {
       icon: MessageSquare,
       value: stats?.solutionsPosted ?? 0,
       label: "Solutions Given",
-      tint: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+      tint: "bg-orange-500/10 text-orange-700 dark:text-orange-400",
     },
     {
       icon: Bookmark,
       value: stats?.bookmarks ?? 0,
       label: "Bookmarks",
-      tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+      tint: "bg-amber-500/10 text-amber-800 dark:text-amber-400",
     },
     {
       icon: Bell,
       value: unreadCount,
       label: "Notifications",
-      tint: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+      tint: "bg-rose-500/10 text-rose-700 dark:text-rose-400",
     },
   ];
 
@@ -426,11 +425,11 @@ export default function Dashboard() {
                     {streakData.currentStreak} Day Streak
                   </h2>
                   {streakData.isActiveToday ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/30">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/30">
                       <CheckCircle2 size={12} /> Active Today
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-400 ring-1 ring-amber-500/30">
                       <Zap size={12} /> Keep Active
                     </span>
                   )}
@@ -440,7 +439,7 @@ export default function Dashboard() {
                   {streakData.isActiveToday
                     ? "Great job! Your streak is safely recorded for today."
                     : "Post a problem or share a solution today to extend your streak!"}
-                  <span className="ml-2 font-semibold text-amber-600 dark:text-amber-400">
+                  <span className="ml-2 font-semibold text-amber-800 dark:text-amber-400">
                     (Best: {streakData.longestStreak} days)
                   </span>
                 </p>
@@ -467,8 +466,8 @@ export default function Dashboard() {
                       day.isActive
                         ? "bg-gradient-to-tr from-amber-500 to-orange-500 text-stone-950 shadow-md shadow-amber-500/30"
                         : day.isToday
-                        ? "border-2 border-dashed border-amber-500/70 bg-amber-500/10 text-amber-600 dark:text-amber-400 animate-pulse"
-                        : "border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800/60 text-stone-400 dark:text-slate-500"
+                        ? "border-2 border-dashed border-amber-500/70 bg-amber-500/10 text-amber-800 dark:text-amber-400 animate-pulse"
+                        : "border border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-slate-800/60 text-stone-500 dark:text-slate-400"
                     }`}
                   >
                     {day.isActive ? (
@@ -535,7 +534,7 @@ export default function Dashboard() {
                 Reputation
               </p>
 
-              <p className="mt-1 text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+              <p className="mt-1 text-3xl font-extrabold text-amber-800 dark:text-amber-400">
                 {stats?.solutionUpvotes ?? 0}
               </p>
 
@@ -600,11 +599,11 @@ export default function Dashboard() {
               </p>
 
               <div className="mt-3 flex min-w-0 items-end justify-between gap-3">
-                <p className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">
+                <p className="text-3xl font-extrabold text-amber-800 dark:text-amber-400">
                   {stats?.acceptanceRate ?? 0}%
                 </p>
 
-                <p className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
+                <p className="shrink-0 text-xs text-stone-500 dark:text-slate-400">
                   {stats?.acceptedSolutions ?? 0} accepted
                 </p>
               </div>
@@ -732,7 +731,7 @@ export default function Dashboard() {
 
               <Link
                 to="/profile"
-                className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+                className="shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-400 hover:underline"
               >
                 View all
               </Link>
@@ -836,12 +835,12 @@ export default function Dashboard() {
                             problemId ? (
                             <Link
                               to={`/problems/${problemId}`}
-                              className="mt-1 block w-full max-w-full break-words text-sm font-medium leading-5 text-amber-600 dark:text-amber-400 hover:underline sm:text-base"
+                              className="mt-1 block w-full max-w-full break-words text-sm font-medium leading-5 text-amber-800 dark:text-amber-400 hover:underline sm:text-base"
                             >
                               {item.problem.title}
                             </Link>
                           ) : item?.title ? (
-                            <p className="mt-1 w-full max-w-full break-words text-sm leading-5 text-amber-600 dark:text-amber-400 sm:text-base">
+                            <p className="mt-1 w-full max-w-full break-words text-sm leading-5 text-amber-800 dark:text-amber-400 sm:text-base">
                               {item.title}
                             </p>
                           ) : null}
@@ -849,7 +848,7 @@ export default function Dashboard() {
 
                           {/* Time */}
 
-                          <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
+                          <p className="mt-1 text-xs text-stone-500 dark:text-slate-400">
                             {formatTimeAgo(
                               item.createdAt
                             )}
@@ -878,7 +877,7 @@ export default function Dashboard() {
                   No recent activity
                 </p>
 
-                <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-stone-500 dark:text-slate-400">
                   Your recent actions will appear here.
                 </p>
               </div>

@@ -158,7 +158,7 @@ export default function SetUsername() {
             className="relative rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-7 sm:p-9 shadow-2xl backdrop-blur-xl"
           >
             {/* Top Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-400">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-400">
               <Sparkles size={14} className="text-amber-500 animate-pulse" />
               <span>Step 1 of 1 &middot; Choose Your Handle</span>
             </div>
@@ -190,7 +190,7 @@ export default function SetUsername() {
                   <p className="text-sm font-bold text-stone-900 dark:text-white truncate">
                     {user?.name || "Developer"}
                   </p>
-                  <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                     <ShieldCheck size={13} />
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export default function SetUsername() {
                 <div className="relative">
                   <User
                     size={16}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400"
                   />
                   <input
                     id="display-name"
@@ -239,7 +239,7 @@ export default function SetUsername() {
                   >
                     DevTackle Username <span className="text-amber-500">*</span>
                   </label>
-                  <span className="text-[11px] text-stone-400 dark:text-slate-500">
+                  <span className="text-[11px] text-stone-500 dark:text-slate-400">
                     {username.length}/30
                   </span>
                 </div>
@@ -269,12 +269,12 @@ export default function SetUsername() {
                 </div>
 
                 {error ? (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-700 dark:text-rose-400">
                     <AlertCircle size={13} />
                     <span>{error}</span>
                   </p>
                 ) : (
-                  <p className="mt-1 text-[11px] text-stone-400 dark:text-slate-500">
+                  <p className="mt-1 text-[11px] text-stone-500 dark:text-slate-400">
                     Letters, numbers, underscores, and dots only. Min 3 characters.
                   </p>
                 )}
@@ -283,7 +283,7 @@ export default function SetUsername() {
               {/* Suggestions */}
               {suggestions.length > 0 && (
                 <div className="pt-1">
-                  <p className="text-[11px] font-semibold text-stone-400 dark:text-slate-500 mb-1.5">
+                  <p className="text-[11px] font-semibold text-stone-500 dark:text-slate-400 mb-1.5">
                     Suggested usernames:
                   </p>
                   <div className="flex flex-wrap gap-2">

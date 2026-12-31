@@ -20,7 +20,7 @@ const ICONS = {
 
   problem_liked: {
     icon: Heart,
-    color: "text-rose-500",
+    color: "text-rose-700 dark:text-rose-400",
   },
 
   solution_upvoted: {
@@ -197,7 +197,7 @@ export default function Notifications() {
             Notifications
 
             {!isLoading && unreadCount > 0 && (
-              <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
+              <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-rose-700 px-1 text-xs font-bold text-white">
                 {unreadCount}
               </span>
             )}
@@ -208,7 +208,7 @@ export default function Notifications() {
               whileTap={{ scale: 0.95 }}
               onClick={() => markAllAsRead()}
               disabled={isMarkingAllAsRead}
-              className="text-sm font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 disabled:opacity-50"
+              className="text-sm font-bold text-amber-800 dark:text-amber-400 hover:text-amber-500 disabled:opacity-50"
             >
               {isMarkingAllAsRead
                 ? "Marking..."
@@ -240,7 +240,7 @@ export default function Notifications() {
         {/* ERROR */}
         {isError && (
           <div className="rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 p-6 text-center">
-            <p className="font-medium text-rose-600 dark:text-rose-400">
+            <p className="font-medium text-rose-700 dark:text-rose-400">
               Failed to load notifications.
             </p>
           </div>
@@ -349,13 +349,13 @@ export default function Notifications() {
                                 {message.text}
                               </p>
 
-                              <p className="truncate text-sm font-semibold text-amber-600 dark:text-amber-400">
+                              <p className="truncate text-sm font-semibold text-amber-800 dark:text-amber-400">
                                 {getNotificationDetail(
                                   notification
                                 )}
                               </p>
 
-                              <p className="mt-0.5 text-xs text-stone-400 dark:text-slate-500">
+                              <p className="mt-0.5 text-xs text-stone-500 dark:text-slate-400">
                                 {getTimeAgo(
                                   notification.createdAt
                                 )}

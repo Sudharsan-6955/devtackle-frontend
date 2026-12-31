@@ -40,7 +40,7 @@ const Bookmarks = () => {
           Please{" "}
           <Link
             to="/login"
-            className="font-bold text-amber-500 dark:text-amber-400 hover:text-amber-600"
+            className="font-bold text-amber-800 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300"
           >
             sign in
           </Link>{" "}
@@ -54,7 +54,7 @@ const Bookmarks = () => {
     return (
       <main className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] transition-colors duration-300">
         <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 lg:px-8">
-          <p className="font-medium text-rose-500">
+          <p className="font-medium text-rose-700 dark:text-rose-400">
             {error?.response?.data?.message ||
               "Failed to load bookmarks."}
           </p>
@@ -129,7 +129,7 @@ const Bookmarks = () => {
                       to={`/problems/${problem._id}`}
                       className="min-w-0 text-left"
                     >
-                      <div className="flex items-center gap-2 text-xs text-stone-400 dark:text-slate-500">
+                      <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-slate-400">
                         <Clock3 size={14} />
 
                         {problem.createdAt
@@ -152,7 +152,7 @@ const Bookmarks = () => {
 
                       <div className="mt-4 flex flex-wrap gap-2">
                         {problem.category && (
-                          <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold capitalize text-amber-700 dark:text-amber-400">
+                          <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold capitalize text-amber-800 dark:text-amber-400">
                             {problem.category}
                           </span>
                         )}

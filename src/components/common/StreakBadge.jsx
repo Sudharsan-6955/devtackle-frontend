@@ -32,7 +32,7 @@ const StreakBadge = ({ className = "" }) => {
       aria-label={`Current Streak: ${currentStreak} days`}
       className={`group relative inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition-all duration-200 active:scale-95 ${
         isActiveToday
-          ? "border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 text-amber-600 dark:text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.2)] hover:border-amber-500/60"
+          ? "border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 text-amber-800 dark:text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.2)] hover:border-amber-500/60"
           : "border-stone-200 dark:border-slate-800 bg-stone-100/80 dark:bg-slate-800/60 text-stone-600 dark:text-slate-400 hover:border-amber-400/50 hover:text-amber-500"
       } ${className}`}
     >

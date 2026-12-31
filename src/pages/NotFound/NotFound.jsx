@@ -9,7 +9,7 @@ const NotFound = () => {
 				<meta name="robots" content="noindex, follow" />
 			</Helmet>
 			<div className="w-full max-w-md rounded-3xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-8 text-center shadow-sm">
-				<p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
+				<p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-800 dark:text-amber-400">
 					404
 				</p>
 				<h1 className="mt-3 text-3xl font-extrabold text-stone-950 dark:text-white">

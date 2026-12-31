@@ -25,15 +25,6 @@ import { useProfile } from "./hooks/useProfile";
 
 const TABS = ["Problems", "Solutions", "Bookmarks", "Activity"];
 
-const getInitials = (name = "") =>
-  name
-    .trim()
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase() || "U";
-
 const formatTimeAgo = (date) => {
   if (!date) return "";
 
@@ -88,7 +79,7 @@ const getOptimizedCloudinaryUrl = (
 const getCategoryClasses = (category) => {
   switch (category) {
     case "Frontend":
-      return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20";
+      return "bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20";
 
     case "Backend":
       return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20";
@@ -100,7 +91,7 @@ const getCategoryClasses = (category) => {
       return "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20";
 
     case "Mobile":
-      return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20";
+      return "bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20";
 
     case "Security":
       return "bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20";
@@ -142,7 +133,7 @@ const getActivityIcon = (type) => {
     case "liked_problem":
       return {
         icon: Heart,
-        classes: "bg-rose-500/10 text-rose-500",
+        classes: "bg-rose-500/10 text-rose-700 dark:text-rose-400",
       };
 
     case "solution_upvoted":
@@ -303,7 +294,7 @@ function ProblemCard({ problem, index }) {
       {problemId ? (
         <Link
           to={`/problems/${problemId}`}
-          className="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+          className="text-sm font-semibold text-amber-800 dark:text-amber-400 hover:underline"
         >
           {problem.title}
         </Link>
@@ -314,13 +305,13 @@ function ProblemCard({ problem, index }) {
       )}
 
       <div className="mt-2 flex items-center justify-between">
-        <p className="text-xs text-stone-400 dark:text-slate-500">
+        <p className="text-xs text-stone-500 dark:text-slate-400">
           {formatTimeAgo(problem.createdAt)}
         </p>
 
-        <div className="flex items-center gap-3 text-xs text-stone-400 dark:text-slate-500">
+        <div className="flex items-center gap-3 text-xs text-stone-500 dark:text-slate-400">
           <span className="flex items-center gap-1">
-            <Heart size={12} className="text-rose-500" />
+            <Heart size={12} className="text-rose-700 dark:text-rose-400" />
             {problem.likes ?? problem.voteCount ?? 0}
           </span>
 
@@ -382,19 +373,19 @@ function SolutionCard({ solution, index }) {
       className="rounded-2xl border border-stone-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0f1420]/95 p-4 shadow-sm"
     >
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-xs text-stone-400 dark:text-slate-500">
+        <p className="text-xs text-stone-500 dark:text-slate-400">
           {formatTimeAgo(solution.createdAt)}
         </p>
 
         <div className="flex items-center gap-3">
           {solution.isAccepted && (
-            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 size={13} />
               Accepted
             </span>
           )}
 
-          <span className="flex items-center gap-1 text-xs text-stone-400 dark:text-slate-500">
+          <span className="flex items-center gap-1 text-xs text-stone-500 dark:text-slate-400">
             <ArrowUp size={12} className="text-amber-500" />
             {solution.voteCount ?? solution.upvotes ?? 0}
           </span>
@@ -404,7 +395,7 @@ function SolutionCard({ solution, index }) {
       {problemId ? (
         <Link
           to={`/problems/${problemId}`}
-          className="mb-2 block text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+          className="mb-2 block text-xs font-semibold text-amber-800 dark:text-amber-400 hover:underline"
         >
           View problem
         </Link>
@@ -473,14 +464,14 @@ function ActivityItem({ activity, index }) {
         {activity.problem?.title && problemId && (
           <Link
             to={`/problems/${problemId}`}
-            className="truncate text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+            className="truncate text-xs font-semibold text-amber-800 dark:text-amber-400 hover:underline"
           >
             {activity.problem.title}
           </Link>
         )}
       </div>
 
-      <p className="ml-auto shrink-0 text-xs text-stone-400 dark:text-slate-500">
+      <p className="ml-auto shrink-0 text-xs text-stone-500 dark:text-slate-400">
         {formatTimeAgo(activity.createdAt)}
       </p>
     </motion.div>
@@ -597,7 +588,7 @@ export default function Profile() {
 
           <Link
             to="/"
-            className="mt-3 inline-block text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline"
+            className="mt-3 inline-block text-sm font-semibold text-amber-800 dark:text-amber-400 hover:underline"
           >
             Go home
           </Link>
@@ -721,8 +712,8 @@ export default function Profile() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={handleLogout}
-                  aria-label="Log out of your account"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/25 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-600 dark:text-rose-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer"
+                  aria-label="Logout of your account"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/25 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm cursor-pointer"
                 >
                   <LogOut size={15} />
                   <span>Logout</span>
@@ -737,14 +728,14 @@ export default function Profile() {
                   {profile.name || profile.username || "User"}
                 </h1>
                 {profile.headline && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:text-amber-400">
                     {profile.headline}
                   </span>
                 )}
               </div>
 
               {profile.username && (
-                <p className="mt-0.5 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                <p className="mt-0.5 text-sm font-semibold text-amber-800 dark:text-amber-400">
                   @{profile.username}
                 </p>
               )}
@@ -850,13 +841,13 @@ export default function Profile() {
                     <p className="text-xs font-semibold text-stone-900 dark:text-white">
                       Daily Streak
                     </p>
-                    <p className="mt-0.5 text-xs text-amber-600 dark:text-amber-400">
+                    <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-400">
                       Best: {profile?.streak?.longestStreak || stats?.longestStreak || 0} days
                     </p>
                   </div>
                 </div>
 
-                <p className="text-lg font-extrabold text-amber-600 dark:text-amber-400">
+                <p className="text-lg font-extrabold text-amber-800 dark:text-amber-400">
                   {profile?.streak?.currentStreak || stats?.currentStreak || 0}d 🔥
                 </p>
               </div>
@@ -865,15 +856,15 @@ export default function Profile() {
               {stats ? (
                 <div className="flex items-center justify-between rounded-2xl border border-amber-500/20 bg-amber-500/10 dark:bg-amber-500/10 px-4 py-3">
                   <div>
-                    <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
+                    <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
                       Solution Acceptance Rate
                     </p>
-                    <p className="mt-0.5 text-xs text-amber-600/80 dark:text-amber-400/80">
+                    <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-400">
                       Based on submitted solutions
                     </p>
                   </div>
 
-                  <p className="text-lg font-bold text-amber-600 dark:text-amber-400">
+                  <p className="text-lg font-bold text-amber-800 dark:text-amber-400">
                     {stats.acceptanceRate ?? 0}%
                   </p>
                 </div>
@@ -903,7 +894,7 @@ export default function Profile() {
                   onMouseEnter={() => prefetchTab(tabName)}
                   className={`relative shrink-0 px-3 py-3 text-sm font-semibold transition-colors cursor-pointer ${isActive
                       ? "text-stone-950 dark:text-white"
-                      : "text-stone-400 dark:text-slate-500 hover:text-stone-600 dark:hover:text-slate-300"
+                      : "text-stone-500 dark:text-slate-400 hover:text-stone-600 dark:hover:text-slate-300"
                     }`}
                 >
                   {tabName}
@@ -993,7 +984,7 @@ export default function Profile() {
 
                       {!hasMoreProblems &&
                         problems.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
+                          <p className="pt-2 text-center text-xs text-stone-500 dark:text-slate-400">
                             You&apos;ve reached the end
                             of your problems.
                           </p>
@@ -1051,7 +1042,7 @@ export default function Profile() {
 
                       {!hasMoreSolutions &&
                         solutions.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
+                          <p className="pt-2 text-center text-xs text-stone-500 dark:text-slate-400">
                             You&apos;ve reached the end
                             of your solutions.
                           </p>
@@ -1115,7 +1106,7 @@ export default function Profile() {
 
                       {!hasMoreBookmarks &&
                         bookmarks.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
+                          <p className="pt-2 text-center text-xs text-stone-500 dark:text-slate-400">
                             You&apos;ve reached the end
                             of your bookmarks.
                           </p>
@@ -1175,7 +1166,7 @@ export default function Profile() {
 
                       {!hasMoreActivity &&
                         activity.length > 0 && (
-                          <p className="pt-2 text-center text-xs text-stone-400 dark:text-slate-500">
+                          <p className="pt-2 text-center text-xs text-stone-500 dark:text-slate-400">
                             You&apos;ve reached the end
                             of your activity.
                           </p>

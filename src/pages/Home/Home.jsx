@@ -50,28 +50,28 @@ const featureCards = [
     description:
       "Post technical challenges with full context, code snippets, and precise tags for targeted community help.",
     icon: PenLine,
-    tint: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20",
+    tint: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20",
   },
   {
     title: "Community Solutions",
     description:
       "Receive practical solutions from experienced engineers and discover proven approaches faster.",
     icon: Users,
-    tint: "text-orange-600 dark:text-orange-400 bg-orange-500/10 border border-orange-500/20",
+    tint: "text-orange-700 dark:text-orange-400 bg-orange-500/10 border border-orange-500/20",
   },
   {
     title: "Smart Notifications",
     description:
       "Stay informed when relevant answers arrive and never miss an update on your active problems.",
     icon: BellRing,
-    tint: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20",
+    tint: "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20",
   },
   {
     title: "Bookmarks",
     description:
       "Save useful threads and build a personal knowledge library for future implementation work.",
     icon: Bookmark,
-    tint: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20",
+    tint: "text-amber-800 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20",
   },
 ];
 
@@ -156,7 +156,7 @@ const Home = () => {
             {/* Badge */}
             <div
               data-home-animate
-              className="home-fade-up inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/15 px-4.5 py-2 text-xs font-semibold text-amber-700 dark:text-amber-400 shadow-sm backdrop-blur-md sm:px-5 sm:text-sm"
+              className="home-fade-up inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/15 px-4.5 py-2 text-xs font-semibold text-amber-800 dark:text-amber-400 shadow-sm backdrop-blur-md sm:px-5 sm:text-sm"
             >
               <Sparkles size={15} className="text-amber-500" />
 
@@ -230,7 +230,7 @@ const Home = () => {
             >
               <div className="animate-float-card home-float-1 rounded-2xl border border-emerald-500/20 bg-white/95 dark:bg-[#101522]/95 p-4.5 shadow-[0_20px_45px_-12px_rgba(16,185,129,0.15)] backdrop-blur-md">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-600">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-700">
                     <CircleDot size={14} />
                   </span>
 
@@ -247,13 +247,13 @@ const Home = () => {
                   {members.map((member) => (
                     <span
                       key={member}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-amber-500/30 bg-amber-500/10 text-[10px] font-bold text-amber-600 dark:text-amber-400"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-amber-500/30 bg-amber-500/10 text-[10px] font-bold text-amber-800 dark:text-amber-400"
                     >
                       {member}
                     </span>
                   ))}
 
-                  <span className="text-xs font-semibold text-stone-400 dark:text-slate-500">
+                  <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                     +12 more
                   </span>
                 </div>
@@ -555,7 +555,7 @@ const Home = () => {
 
           <Link
             to={user ? "/dashboard" : "/register"}
-            className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-amber-600 shadow-xl transition-all duration-200 hover:scale-[1.03] hover:shadow-2xl"
+            className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-amber-800 shadow-xl transition-all duration-200 hover:scale-[1.03] hover:shadow-2xl"
           >
             {user ? "Go to Dashboard" : "Get Started Free"}
             <ArrowRight size={16} />

@@ -82,7 +82,7 @@ function VerifyEmail() {
           {/* VERIFYING STATE */}
           {status === "verifying" && (
             <div className="space-y-4 py-4">
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400">
                 <RefreshCw size={28} className="animate-spin" />
               </div>
               <h1 className="text-2xl font-extrabold text-stone-950 dark:text-white">
@@ -97,7 +97,7 @@ function VerifyEmail() {
           {/* SUCCESS STATE */}
           {status === "success" && (
             <div className="space-y-4 py-2">
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 size={32} />
               </div>
               <h1 className="text-2xl font-extrabold text-stone-950 dark:text-white">
@@ -105,7 +105,7 @@ function VerifyEmail() {
               </h1>
               <p className="text-sm text-stone-500 dark:text-slate-400 leading-relaxed">
                 Your DevTackle account is now fully verified. Redirecting you to login in{" "}
-                <span className="font-bold text-amber-600 dark:text-amber-400">{countdown}s</span>...
+                <span className="font-bold text-amber-800 dark:text-amber-400">{countdown}s</span>...
               </p>
               <div className="pt-4">
                 <button
@@ -123,7 +123,7 @@ function VerifyEmail() {
           {/* ERROR STATE */}
           {status === "error" && (
             <div className="space-y-4 py-2">
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400">
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400">
                 <AlertCircle size={32} />
               </div>
               <h1 className="text-2xl font-extrabold text-stone-950 dark:text-white">
@@ -169,7 +169,7 @@ function VerifyEmail() {
               <div className="pt-2">
                 <Link
                   to="/login"
-                  className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition"
+                  className="text-xs font-bold text-amber-800 dark:text-amber-400 hover:text-amber-500 transition"
                 >
                   &larr; Back to Login
                 </Link>

@@ -109,7 +109,7 @@ export default function CreateProblem() {
               <label className="block">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Problem Title *</span>
-                  <span className="text-xs text-stone-400 dark:text-slate-500">0/150 — Be specific and concise</span>
+                  <span className="text-xs text-stone-500 dark:text-slate-400">0/150 — Be specific and concise</span>
                 </div>
                 <input
                   value={title}
@@ -117,14 +117,14 @@ export default function CreateProblem() {
                   placeholder="e.g. React Query cache not invalidating after mutation"
                   className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 px-4 py-3 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15"
                 />
-                {errors.title && <p className="mt-2 text-xs text-rose-500">{errors.title}</p>}
+                {errors.title && <p className="mt-2 text-xs text-rose-700 dark:text-rose-400">{errors.title}</p>}
               </label>
             </div>
 
             <div className="rounded-3xl bg-white/95 dark:bg-[#0f1420]/95 border border-stone-200/80 dark:border-slate-800/80 p-6 shadow-sm">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Description *</span>
-                <div className="text-sm text-stone-400 dark:text-slate-500">0/5,000 — Markdown supported</div>
+                <div className="text-sm text-stone-500 dark:text-slate-400">0/5,000 — Markdown supported</div>
               </div>
               <textarea
                 value={description}
@@ -133,7 +133,7 @@ export default function CreateProblem() {
                 rows={10}
                 className="w-full rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/80 p-4 text-sm text-stone-900 dark:text-slate-100 outline-none transition-all duration-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 font-mono"
               />
-              {errors.description && <p className="mt-2 text-xs text-rose-500">{errors.description}</p>}
+              {errors.description && <p className="mt-2 text-xs text-rose-700 dark:text-rose-400">{errors.description}</p>}
             </div>
 
             <div className="flex items-center gap-3">
@@ -183,9 +183,16 @@ export default function CreateProblem() {
               <span className="text-sm font-semibold text-stone-700 dark:text-slate-300">Tags</span>
               <div className="mt-3 flex items-center gap-2 flex-wrap">
                 {tags.map((t) => (
-                  <span key={t} className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                  <span key={t} className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-400">
                     #{t}
-                    <button onClick={() => removeTag(t)} className="text-xs text-amber-500 hover:text-amber-700 cursor-pointer">×</button>
+                    <button
+                      type="button"
+                      onClick={() => removeTag(t)}
+                      aria-label={`Remove tag ${t}`}
+                      className="cursor-pointer text-xs text-amber-800 hover:text-rose-700 dark:text-amber-400 dark:hover:text-rose-400"
+                    >
+                      ×
+                    </button>
                   </span>
                 ))}
               </div>
@@ -198,11 +205,11 @@ export default function CreateProblem() {
                 />
                 <button type="button" onClick={addTag} className="rounded-2xl bg-amber-500 text-stone-950 font-bold px-4 py-2 hover:bg-amber-400 cursor-pointer">+</button>
               </div>
-              <p className="mt-2 text-xs text-stone-400 dark:text-slate-500">{tags.length}/5 tags</p>
+              <p className="mt-2 text-xs text-stone-500 dark:text-slate-400">{tags.length}/5 tags</p>
             </div>
 
             <div className="rounded-3xl bg-amber-500/10 border border-amber-500/20 p-5">
-              <h3 className="text-sm font-bold text-amber-700 dark:text-amber-400">Tips for a great post</h3>
+              <h2 className="text-sm font-bold text-amber-800 dark:text-amber-400">Tips for a great post</h2>
               <ul className="mt-2 text-sm text-stone-700 dark:text-slate-300 list-disc list-inside space-y-1">
                 <li>Be specific about the problem</li>
                 <li>Include exact error messages</li>

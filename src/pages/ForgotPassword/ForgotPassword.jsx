@@ -45,7 +45,7 @@ const ForgotPassword = () => {
 
         {error && (
           <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/80 dark:bg-rose-950/30 p-3.5 text-xs text-rose-700 dark:text-rose-300">
-            <AlertCircle size={16} className="mt-0.5 shrink-0 text-rose-500" />
+            <AlertCircle size={16} className="mt-0.5 shrink-0 text-rose-700 dark:text-rose-400" />
             <p>{error}</p>
           </div>
         )}
@@ -57,7 +57,7 @@ const ForgotPassword = () => {
                 Email address
               </span>
               <div className="mt-2 relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 dark:text-slate-500" size={18} />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 dark:text-slate-400" size={18} />
                 <input
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -97,11 +97,11 @@ const ForgotPassword = () => {
           <div className="mt-6 space-y-4 text-sm text-stone-700 dark:text-slate-300">
             <div className="rounded-2xl border border-amber-300/80 dark:border-amber-800/80 bg-amber-50/80 dark:bg-amber-950/40 p-4 space-y-2">
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-800 dark:text-amber-400" />
                 <div>
                   <p className="font-semibold text-amber-900 dark:text-amber-200">Reset instructions sent!</p>
                   <p className="text-xs text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
-                    If an account is associated with <strong className="text-amber-600 dark:text-amber-400">{email}</strong>, a password reset link has been dispatched.
+                    If an account is associated with <strong className="text-amber-800 dark:text-amber-400">{email}</strong>, a password reset link has been dispatched.
                   </p>
                 </div>
               </div>
@@ -120,7 +120,7 @@ const ForgotPassword = () => {
               </button>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 font-bold text-xs text-amber-600 dark:text-amber-400 hover:underline"
+                className="inline-flex items-center gap-1.5 font-bold text-xs text-amber-800 dark:text-amber-400 hover:underline"
               >
                 <ArrowLeft size={14} /> Back to login
               </Link>
