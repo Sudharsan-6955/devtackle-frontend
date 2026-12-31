@@ -19,7 +19,7 @@ const stats = [
     change: "+14% active",
     badgeBorder: "border-amber-500/30",
     badgeBg: "bg-amber-500/10",
-    badgeText: "text-amber-500 dark:text-amber-400",
+    badgeText: "text-amber-700 dark:text-amber-400",
     glowColor: "rgba(245, 158, 11, 0.15)",
   },
   {
@@ -32,7 +32,7 @@ const stats = [
     change: "+22% joined",
     badgeBorder: "border-orange-500/30",
     badgeBg: "bg-orange-500/10",
-    badgeText: "text-orange-500 dark:text-orange-400",
+    badgeText: "text-orange-700 dark:text-orange-400",
     glowColor: "rgba(249, 115, 22, 0.15)",
   },
   {
@@ -45,7 +45,7 @@ const stats = [
     change: "92% rate",
     badgeBorder: "border-emerald-500/30",
     badgeBg: "bg-emerald-500/10",
-    badgeText: "text-emerald-500 dark:text-emerald-400",
+    badgeText: "text-emerald-700 dark:text-emerald-400",
     glowColor: "rgba(16, 185, 129, 0.15)",
   },
 ];
@@ -146,7 +146,7 @@ const Hero = () => {
                   </div>
 
                   {/* Micro Trend Indicator */}
-                  <div className="mt-1 sm:mt-2 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-emerald-600 dark:text-emerald-400 truncate">
+                  <div className="mt-1 sm:mt-2 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-emerald-700 dark:text-emerald-400 truncate">
                     <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
                     <span>{item.change}</span>
                   </div>

@@ -196,14 +196,14 @@ export default function Notifications() {
 
             Notifications
 
-            {unreadCount > 0 && (
+            {!isLoading && unreadCount > 0 && (
               <span className="inline-grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
                 {unreadCount}
               </span>
             )}
           </h1>
 
-          {unreadCount > 0 && (
+          {!isLoading && unreadCount > 0 && (
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => markAllAsRead()}
@@ -218,7 +218,11 @@ export default function Notifications() {
         </div>
 
         <p className="mb-6 text-sm text-stone-500 dark:text-slate-400">
-          {unreadCount} unread
+          {isLoading
+            ? "Loading your notifications..."
+            : isError
+              ? "Unable to load notifications"
+              : `${unreadCount} unread`}
         </p>
 
         {/* LOADING */}

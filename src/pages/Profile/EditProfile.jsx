@@ -199,8 +199,10 @@ export default function EditProfile() {
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please select an image");
+    const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      toast.error("Only JPG, PNG or WebP images are allowed");
       event.target.value = "";
       return;
     }
@@ -419,7 +421,7 @@ export default function EditProfile() {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/gif,image/webp"
+                accept="image/jpeg,image/png,image/webp"
                 onChange={handleAvatarChange}
                 className="hidden"
               />
@@ -431,7 +433,7 @@ export default function EditProfile() {
               </p>
 
               <p className="text-xs text-stone-400 dark:text-slate-500">
-                JPG, PNG, GIF or WebP. Max 2MB.
+                JPG, PNG or WebP. Max 2MB.
               </p>
 
               {avatarUrl && (

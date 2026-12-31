@@ -35,12 +35,15 @@ const Explore = () => {
 
   const { user, loading: authLoading } = useAuth();
 
+  // If user logs out while on a page > 1, fall back to page 1 immediately.
+  const effectivePage = !authLoading && !user && page > 1 ? 1 : page;
+
   const {
     data,
     isLoading,
     isError,
   } = useProblems({
-    page,
+    page: effectivePage,
     limit: ITEMS_PER_PAGE,
 
     search: debouncedSearch,
@@ -99,13 +102,6 @@ const Explore = () => {
     }
   };
 
-  // If user logs out while on a page > 1, immediately reset to page 1
-  useEffect(() => {
-    if (!authLoading && !user && page > 1) {
-      setPage(1);
-    }
-  }, [authLoading, user, page]);
-
   const handleSearchChange = (val) => {
     setSearch(val);
     setPage(1);
@@ -142,7 +138,7 @@ const Explore = () => {
           name="description"
           content="Browse community-submitted real-world technical problems, inspect verified solutions, upvote strong answers, and learn how experienced engineers solve complex bugs."
         />
-        <link rel="canonical" href="https://devtackle.in/explore" />
+        <link rel="canonical" href="https://www.devtackle.in/explore" />
       </Helmet>
 
       <Hero />
@@ -169,7 +165,7 @@ const Explore = () => {
 
             <p className="mt-2 max-w-2xl text-base text-stone-500 dark:text-slate-400">
               Showing{" "}
-              <span className="font-bold text-amber-500 dark:text-amber-400">
+              <span className="font-bold text-amber-700 dark:text-amber-400">
                 {totalItems}
               </span>{" "}
               problems from developers around the world.
@@ -208,7 +204,7 @@ const Explore = () => {
         {totalPages > 1 && (
           <div className="mt-14 pb-16">
             <Pagination
-              currentPage={page}
+              currentPage={effectivePage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
               isGuest={!user}

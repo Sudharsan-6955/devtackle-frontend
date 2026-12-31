@@ -1,4 +1,4 @@
-# robots.txt for DevTackle (https://devtackle.in)
+# robots.txt for DevTackle (https://www.devtackle.in)
 User-agent: *
 Allow: /
 Allow: /explore
@@ -16,4 +16,4 @@ Disallow: /verify-email/
 Disallow: /forgotpassword
 
 # XML Sitemap
-Sitemap: https://devtackle.in/sitemap.xml
+Sitemap: https://www.devtackle.in/sitemap.xml

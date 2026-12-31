@@ -33,6 +33,7 @@ import {
 } from "../../api/problemsApi/problem.api";
 import AICopilotCard from "./components/AICopilotCard";
 import MarkdownRenderer from "../../components/MarkdownRenderer/MarkdownRenderer";
+import { copyToClipboard } from "../../utils/clipboard";
 
 
 
@@ -46,16 +47,6 @@ import {
 
 
 
-
-const getInitials = (name = "") => {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-};
 
 const getTimeAgo = (date) => {
   if (!date) return "Recently";
@@ -912,7 +903,7 @@ const ProblemDetails = () => {
               : "Solve real-world bugs and explore verified coding solutions on DevTackle."
           }
         />
-        <link rel="canonical" href={`https://devtackle.in/problems/${problemId}`} />
+        <link rel="canonical" href={`https://www.devtackle.in/problems/${problemId}`} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={`${problem.title || "Problem"} — DevTackle`} />
         <meta
@@ -923,8 +914,8 @@ const ProblemDetails = () => {
               : "Solve real-world bugs and explore verified coding solutions on DevTackle."
           }
         />
-        <meta property="og:url" content={`https://devtackle.in/problems/${problemId}`} />
-        <meta property="og:image" content="https://devtackle.in/logo.png" />
+        <meta property="og:url" content={`https://www.devtackle.in/problems/${problemId}`} />
+        <meta property="og:image" content="https://www.devtackle.in/logo.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${problem.title || "Problem"} — DevTackle`} />
         <meta
@@ -1217,11 +1208,14 @@ const ProblemDetails = () => {
 
               <button
                 type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(
-                    window.location.href
-                  );
-                  toast.success("Problem link copied to clipboard! 📋");
+                onClick={async () => {
+                  const copied = await copyToClipboard(window.location.href);
+
+                  if (copied) {
+                    toast.success("Problem link copied to clipboard! 📋");
+                  } else {
+                    toast.error("Couldn't copy the link. Please copy it from the address bar.");
+                  }
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-100 dark:bg-slate-800 px-3 py-3 text-xs font-semibold text-stone-600 dark:text-slate-300 transition hover:bg-stone-200 dark:hover:bg-slate-700 sm:px-5 sm:text-sm cursor-pointer active:scale-95"
               >

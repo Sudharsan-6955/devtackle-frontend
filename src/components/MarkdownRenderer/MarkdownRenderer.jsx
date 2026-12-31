@@ -1,21 +1,21 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Check, Copy } from "lucide-react";
+import { copyToClipboard } from "../../utils/clipboard";
 
 /**
  * Reusable Copy-to-Clipboard Code Block Component
  */
 function CodeBlock({ language, codeString }) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState("idle");
+  const resetTimerRef = useRef(null);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(codeString);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy code:", err);
-    }
+    const copied = await copyToClipboard(codeString);
+    setCopyState(copied ? "copied" : "failed");
+
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = setTimeout(() => setCopyState("idle"), 2000);
   };
 
   return (
@@ -28,13 +28,16 @@ function CodeBlock({ language, codeString }) {
         <button
           type="button"
           onClick={handleCopy}
+          aria-live="polite"
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:bg-slate-700 hover:text-white"
         >
-          {copied ? (
+          {copyState === "copied" ? (
             <>
               <Check size={13} className="text-emerald-400" />
               <span className="text-emerald-400 font-semibold">Copied!</span>
             </>
+          ) : copyState === "failed" ? (
+            <span className="font-semibold text-rose-400">Copy failed</span>
           ) : (
             <>
               <Copy size={13} />

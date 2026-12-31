@@ -1,4 +1,4 @@
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { ArrowRight, Lock, Mail, Eye, EyeOff, AlertCircle, RefreshCw, Send, CheckCircle2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAuth } from "../../context/useAuth";
@@ -276,6 +276,19 @@ function LoginForm() {
 }
 
 const Login = () => {
+  const { user, authInitializing } = useAuth();
+  const location = useLocation();
+
+  if (!authInitializing && user) {
+    const from = location.state?.from?.pathname
+      ? `${location.state.from.pathname}${location.state.from.search || ""}`
+      : typeof location.state?.from === "string"
+        ? location.state.from
+        : "/dashboard";
+
+    return <Navigate to={from} replace />;
+  }
+
   return (
     <section className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] px-4 py-10 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-2">

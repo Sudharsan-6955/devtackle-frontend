@@ -57,7 +57,7 @@ const Pagination = ({
       <div className="flex flex-col items-center gap-1">
         <p className="text-sm text-stone-500 dark:text-slate-400">
           Page
-          <span className="mx-2 font-bold text-amber-600 dark:text-amber-400">
+          <span className="mx-2 font-bold text-amber-700 dark:text-amber-400">
             {currentPage}
           </span>
           of
@@ -67,7 +67,7 @@ const Pagination = ({
         </p>
 
         {isGuest && totalPages > 1 && (
-          <span className="text-xs font-medium text-amber-600 dark:text-amber-400/90">
+          <span className="text-xs font-medium text-amber-700 dark:text-amber-400/90">
             Sign in to unlock all pages
           </span>
         )}
@@ -79,6 +79,8 @@ const Pagination = ({
         <button
           type="button"
           disabled={currentPage === 1}
+          aria-label="Previous page"
+          title="Previous page"
           onClick={() =>
             onPageChange(currentPage - 1)
           }
@@ -143,6 +145,7 @@ const Pagination = ({
         <button
           type="button"
           disabled={currentPage === totalPages}
+          aria-label={isGuest ? "Sign in to view next page" : "Next page"}
           onClick={() =>
             onPageChange(currentPage + 1)
           }

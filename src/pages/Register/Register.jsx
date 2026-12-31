@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, Navigate } from "react-router-dom";
 import { ArrowRight, Lock, Mail, User, UserRound, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../../context/useAuth";
@@ -6,6 +6,12 @@ import toast from "react-hot-toast";
 import SocialAuthButtons from "../../components/auth/SocialAuthButtons";
 
 const Register = () => {
+  const { user, authInitializing } = useAuth();
+
+  if (!authInitializing && user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return (
     <section className="min-h-screen bg-[#fbfbfa] dark:bg-[#090b11] px-4 py-10 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-2">

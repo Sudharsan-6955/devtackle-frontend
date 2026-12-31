@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import useHomeAnimations from "../Home/hook/useInViewAnimation";
+import { useAuth } from "../../context/useAuth";
 
 const members = ["SC", "DP", "EV"];
 
@@ -121,6 +122,7 @@ const testimonials = [
 
 const Home = () => {
   const homeRef = useHomeAnimations();
+  const { user } = useAuth();
 
   return (
     <div
@@ -133,7 +135,7 @@ const Home = () => {
           name="description"
           content="DevTackle is a developer community platform to discover trending real-world coding problems, share verified solutions, track daily streaks, and build engineering authority."
         />
-        <link rel="canonical" href="https://devtackle.in/" />
+        <link rel="canonical" href="https://www.devtackle.in/" />
       </Helmet>
 
       {/* =====================================================
@@ -193,10 +195,10 @@ const Home = () => {
               className="home-fade-up home-delay-3 mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4"
             >
               <Link
-                to="/register"
+                to={user ? "/dashboard" : "/register"}
                 className="home-stagger-item inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-6 text-base font-bold text-stone-950 solar-glow-sm transition-all duration-300 hover:-translate-y-0.5 hover:solar-glow-md active:scale-[0.98] sm:h-14 sm:w-auto sm:min-w-56 sm:text-lg"
               >
-                Get Started Free
+                {user ? "Open Dashboard" : "Get Started Free"}
                 <ArrowRight
                   size={20}
                   className="sm:h-6 sm:w-6"
@@ -232,9 +234,9 @@ const Home = () => {
                     <CircleDot size={14} />
                   </span>
 
-                  <h3 className="text-base font-bold text-stone-900 dark:text-white">
+                  <p className="text-base font-bold text-stone-900 dark:text-white">
                     Solution Accepted!
-                  </h3>
+                  </p>
                 </div>
 
                 <p className="mt-2.5 text-sm leading-relaxed text-stone-500 dark:text-slate-400">
@@ -546,14 +548,16 @@ const Home = () => {
           </h2>
 
           <p className="mt-3 text-sm text-amber-100 sm:text-base">
-            Join 25,000+ developers building solutions together.
+            {user
+              ? "Pick up where you left off and keep your streak alive."
+              : "Join 25,000+ developers building solutions together."}
           </p>
 
           <Link
-            to="/register"
+            to={user ? "/dashboard" : "/register"}
             className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-amber-600 shadow-xl transition-all duration-200 hover:scale-[1.03] hover:shadow-2xl"
           >
-            Get Started Free
+            {user ? "Go to Dashboard" : "Get Started Free"}
             <ArrowRight size={16} />
           </Link>
         </div>

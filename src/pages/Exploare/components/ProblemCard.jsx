@@ -138,7 +138,7 @@ const ProblemCard = ({ problem }) => {
                   {problem.author?.username || "developer"}
                 </h3>
 
-                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-stone-400 dark:text-slate-500 sm:text-xs">
+                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-stone-500 dark:text-slate-400 sm:text-xs">
                   <Clock3 size={13} />
 
                   {formatDistanceToNow(
@@ -155,12 +155,12 @@ const ProblemCard = ({ problem }) => {
           {/* Status + Bookmark */}
           <div className="flex flex-wrap items-center gap-2 md:justify-end">
             {isSolved ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 sm:px-3.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 sm:px-3.5">
                 <CheckCircle2 size={13} className="text-emerald-500" />
                 Solved
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400 sm:px-3.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 dark:text-amber-400 sm:px-3.5">
                 <Clock3 size={13} className="text-amber-500" />
                 Open
               </span>
