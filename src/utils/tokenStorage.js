@@ -1,10 +1,21 @@
 const ACCESS_TOKEN_KEY = "devtackle_access_token";
 const LEGACY_REFRESH_TOKEN_KEY = "devtackle_refresh_token";
+const ACCESS_TOKEN_CHANGED_EVENT = "devtackle:access-token-changed";
 
 // Access token lives in memory + sessionStorage (per-tab) only.
 // The refresh token is NEVER stored in JS-accessible storage: it lives in an
 // httpOnly cookie managed by the backend.
 let accessToken = null;
+
+const notifyTokenChanged = () => {
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(ACCESS_TOKEN_CHANGED_EVENT));
+    }
+  } catch {
+    // Ignore event dispatch errors
+  }
+};
 
 const purgeLegacyStorage = () => {
   try {
@@ -28,6 +39,7 @@ export const setToken = (token) => {
   } catch {
     // Ignore storage errors
   }
+  notifyTokenChanged();
 };
 
 // Get current access token
@@ -56,6 +68,7 @@ export const clearToken = () => {
     // Ignore storage errors
   }
   purgeLegacyStorage();
+  notifyTokenChanged();
 };
 
 // User Profile Cache for instant Zero-Flicker Navbar Rendering

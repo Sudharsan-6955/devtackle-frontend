@@ -79,8 +79,8 @@ export default function SetUsername() {
       setError("Username cannot exceed 30 characters");
       return false;
     }
-    if (!/^[a-z0-9_]+$/.test(clean)) {
-      setError("Only lowercase letters, numbers, and underscores are allowed");
+    if (!/^[a-z0-9_.]+$/.test(clean)) {
+      setError("Only lowercase letters, numbers, underscores, and dots are allowed");
       return false;
     }
     setError("");
@@ -275,7 +275,7 @@ export default function SetUsername() {
                   </p>
                 ) : (
                   <p className="mt-1 text-[11px] text-stone-400 dark:text-slate-500">
-                    Letters, numbers, and underscores only. Min 3 characters.
+                    Letters, numbers, underscores, and dots only. Min 3 characters.
                   </p>
                 )}
               </div>

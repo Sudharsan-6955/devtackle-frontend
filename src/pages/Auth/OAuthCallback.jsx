@@ -21,7 +21,9 @@ export default function OAuthCallback() {
     const error = searchParams.get("error");
 
     if (error) {
-      toast.error(decodeURIComponent(error) || "Social login was canceled or failed.");
+      // URLSearchParams already decodes the query value; decoding again breaks
+      // messages that legitimately contain a "%" character.
+      toast.error(error || "Social login was canceled or failed.");
       navigate("/login", { replace: true });
       return;
     }

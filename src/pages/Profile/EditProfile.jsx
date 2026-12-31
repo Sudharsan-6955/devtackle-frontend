@@ -28,8 +28,8 @@ const schema = z.object({
     .string()
     .min(3, "At least 3 characters")
     .regex(
-      /^[a-z0-9_]+$/i,
-      "Letters, numbers, underscores only"
+      /^[a-z0-9_.]+$/i,
+      "Letters, numbers, underscores, and dots only"
     ),
 
   headline: z

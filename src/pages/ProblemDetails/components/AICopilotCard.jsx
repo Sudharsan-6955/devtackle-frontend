@@ -53,7 +53,30 @@ export default function AICopilotCard({
   const [isUnlocked, setIsUnlocked] = useState(Boolean(problem?.hasUnlockedHint));
   const [hint, setHint] = useState(problem?.aiHint || null);
   const [isLoadingHint, setIsLoadingHint] = useState(false);
+  const [hintError, setHintError] = useState("");
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+
+  const fetchHint = async () => {
+    if (!problem?._id) return;
+    setIsLoadingHint(true);
+    setHintError("");
+    try {
+      const res = await getProblemAiHintApi(problem._id);
+      if (res?.data) {
+        setHint(res.data);
+      } else {
+        setHintError("Could not load the AI hint. Please try again.");
+      }
+    } catch (err) {
+      console.warn("Could not fetch unlocked AI hint:", err);
+      setHintError(
+        err?.response?.data?.message ||
+          "The AI service is temporarily unavailable. Please try again in a moment."
+      );
+    } finally {
+      setIsLoadingHint(false);
+    }
+  };
 
   // Auto-fetch summary if not yet populated
   useEffect(() => {
@@ -78,19 +101,27 @@ export default function AICopilotCard({
   useEffect(() => {
     if (problem?._id && isUnlocked && (!hint || !hint.steps?.length)) {
       setIsLoadingHint(true);
+      setHintError("");
       getProblemAiHintApi(problem._id)
         .then((res) => {
           if (res?.data) {
             setHint(res.data);
+          } else {
+            setHintError("Could not load the AI hint. Please try again.");
           }
         })
         .catch((err) => {
           console.warn("Could not fetch unlocked AI hint:", err);
+          setHintError(
+            err?.response?.data?.message ||
+              "The AI service is temporarily unavailable. Please try again in a moment."
+          );
         })
         .finally(() => {
           setIsLoadingHint(false);
         });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [problem?._id, isUnlocked]);
 
   useEffect(() => {
@@ -98,6 +129,24 @@ export default function AICopilotCard({
       setIsUnlocked(Boolean(problem.hasUnlockedHint));
     }
   }, [problem?.hasUnlockedHint]);
+
+  // After a verification response error, check whether the backend already
+  // unlocked the hint (e.g. payment verified but AI generation temporarily
+  // failed with 503). If so, show the unlocked state instead of an error.
+  const syncUnlockedHint = async () => {
+    try {
+      const res = await getProblemAiHintApi(problem._id);
+      if (res?.data) {
+        setHint(res.data);
+        setIsUnlocked(true);
+        if (onUnlockSuccess) onUnlockSuccess(res.data);
+        return true;
+      }
+    } catch {
+      // Not unlocked yet
+    }
+    return false;
+  };
 
   // Handle Unlock using Razorpay (₹19)
   const handleUnlockWithPayment = async () => {
@@ -119,19 +168,31 @@ export default function AICopilotCard({
       // Handle Mock Sandbox Mode (for test/local environment when keys are pending)
       if (isMock) {
         toast.loading("Processing Sandbox Payment (₹19)...", { id: "razorpay_mock" });
-        const verifyRes = await verifyPaymentApi({
-          orderId,
-          paymentId: `pay_mock_${Date.now()}`,
-          signature: "sandbox_simulated_signature",
-          problemId: problem._id,
-        });
+        try {
+          const verifyRes = await verifyPaymentApi({
+            orderId,
+            paymentId: `pay_mock_${Date.now()}`,
+            signature: "sandbox_simulated_signature",
+            problemId: problem._id,
+          });
 
-        toast.dismiss("razorpay_mock");
-        if (verifyRes?.data) {
-          setHint(verifyRes.data);
-          setIsUnlocked(true);
-          toast.success("Payment verified! AI Debug Hint unlocked.");
-          if (onUnlockSuccess) onUnlockSuccess(verifyRes.data);
+          toast.dismiss("razorpay_mock");
+          if (verifyRes?.data) {
+            setHint(verifyRes.data);
+            setIsUnlocked(true);
+            toast.success("Payment verified! AI Debug Hint unlocked.");
+            if (onUnlockSuccess) onUnlockSuccess(verifyRes.data);
+          }
+        } catch (verifyErr) {
+          toast.dismiss("razorpay_mock");
+          const synced = await syncUnlockedHint();
+          if (synced) {
+            toast.success("Payment verified! AI Debug Hint unlocked.");
+          } else {
+            toast.error(
+              verifyErr.response?.data?.message || "Payment verification failed."
+            );
+          }
         }
         return;
       }
@@ -204,7 +265,12 @@ export default function AICopilotCard({
             }
           } catch (verifyErr) {
             toast.dismiss("rzp_verify");
-            toast.error(verifyErr.response?.data?.message || "Payment verification failed.");
+            const synced = await syncUnlockedHint();
+            if (synced) {
+              toast.success("Payment confirmed! AI Debug Hint unlocked.");
+            } else {
+              toast.error(verifyErr.response?.data?.message || "Payment verification failed.");
+            }
           }
         },
       };
@@ -365,6 +431,22 @@ export default function AICopilotCard({
                   <Loader2 size={28} className="animate-spin text-amber-500 mb-2" />
                   <p className="text-sm font-medium">Synthesizing step-by-step fix...</p>
                 </div>
+              ) : !hint ? (
+                <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-amber-500/20 bg-amber-500/5 px-4 py-8 text-center">
+                  <AlertTriangle size={22} className="text-amber-500" />
+                  <p className="max-w-md text-xs leading-6 text-stone-700 dark:text-slate-300 sm:text-sm">
+                    {hintError ||
+                      "The AI hint is not available right now. Your unlock is saved — please try again."}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={fetchHint}
+                    className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-stone-950 transition hover:bg-amber-400"
+                  >
+                    <Sparkles size={14} />
+                    Retry generating hint
+                  </button>
+                </div>
               ) : (
                 <>
                   {/* Steps Checklist */}
@@ -373,23 +455,19 @@ export default function AICopilotCard({
                       Actionable Debug Steps:
                     </h4>
                     <div className="space-y-3 text-xs leading-6 text-stone-700 dark:text-slate-200 sm:text-sm">
-                      {hint?.steps && hint.steps.length > 0 ? (
-                        hint.steps.map((step, idx) => (
-                          <div key={idx} className="flex items-start gap-3">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
-                              {idx + 1}
-                            </span>
-                            <span className="leading-relaxed">{step.replace(/^\d+\.\s*/, "")}</span>
-                          </div>
-                        ))
-                      ) : (
-                        <p>1. Check application configuration and credentials.</p>
-                      )}
+                      {hint.steps?.map((step, idx) => (
+                        <div key={idx} className="flex items-start gap-3">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5">
+                            {idx + 1}
+                          </span>
+                          <span className="leading-relaxed">{step.replace(/^\d+\.\s*/, "")}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
                   {/* Code Fix with Syntax Highlighter & Copy Button */}
-                  {hint?.codeFix && (
+                  {hint.codeFix && (
                     <div className="space-y-2">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                         Recommended Code Fix:
@@ -401,7 +479,7 @@ export default function AICopilotCard({
                   )}
 
                   {/* Pro Tip / Best Practice */}
-                  {hint?.explanation && (
+                  {hint.explanation && (
                     <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-500/10 p-4 text-xs leading-6 text-stone-700 dark:text-amber-200/90 sm:text-sm">
                       <strong className="text-amber-700 dark:text-amber-400 font-bold block mb-1">
                         💡 Architect Pro-Tip:

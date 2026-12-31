@@ -110,6 +110,15 @@ export function AuthProvider({ children }) {
       window.removeEventListener("devtackle:session-expired", handleSessionExpired);
   }, [queryClient]);
 
+  // Keep context `accessToken` in sync when the axios interceptor or the OAuth
+  // callback updates the token directly in tokenStorage.
+  useEffect(() => {
+    const syncToken = () => setAccessToken(getToken());
+    window.addEventListener("devtackle:access-token-changed", syncToken);
+    return () =>
+      window.removeEventListener("devtackle:access-token-changed", syncToken);
+  }, []);
+
   useEffect(() => {
     if (hasRestored.current) {
       return;
