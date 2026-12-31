@@ -48,8 +48,35 @@ api.interceptors.request.use(
 // ----------------------------
 // Response Interceptor
 // ----------------------------
+
+// Successful requests to these endpoints can record daily streak activity on
+// the backend. After such a response we notify the auth provider so the streak
+// query refetches immediately instead of showing a stale cached value.
+const STREAK_ACTION_URL = /^\/(problems|solutions|votes|bookmarks|ai|payments)(\/|$)/;
+const SOLUTIONS_READ_URL = /^\/problems\/[^/]+\/solutions$/;
+
+const isStreakAction = (method, url) => {
+  if (!url) return false;
+  const path = url.split("?")[0];
+  if (!STREAK_ACTION_URL.test(path)) return false;
+  const verb = (method || "get").toLowerCase();
+  if (verb !== "get") return true;
+  // Viewing solutions while signed in also counts as daily activity.
+  return SOLUTIONS_READ_URL.test(path);
+};
+
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const config = response.config || {};
+    if (isStreakAction(config.method, config.url) && getToken()) {
+      try {
+        window.dispatchEvent(new Event("devtackle:streak-activity"));
+      } catch {
+        // Ignore environments without window
+      }
+    }
+    return response;
+  },
 
   async (error) => {
     const originalRequest = error.config;

@@ -119,6 +119,22 @@ export function AuthProvider({ children }) {
       window.removeEventListener("devtackle:access-token-changed", syncToken);
   }, []);
 
+  // Refresh streak-related queries after any successful action that can record
+  // daily streak activity (like, solve, bookmark, read solutions, AI unlock).
+  useEffect(() => {
+    const handleStreakActivity = () => {
+      queryClient.invalidateQueries({ queryKey: ["user-streak"] });
+      queryClient.invalidateQueries({ queryKey: ["profile", "me"] });
+      queryClient.invalidateQueries({ queryKey: ["profile", "stats"] });
+    };
+    window.addEventListener("devtackle:streak-activity", handleStreakActivity);
+    return () =>
+      window.removeEventListener(
+        "devtackle:streak-activity",
+        handleStreakActivity
+      );
+  }, [queryClient]);
+
   useEffect(() => {
     if (hasRestored.current) {
       return;
